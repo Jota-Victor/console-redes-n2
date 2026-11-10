@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Console N2</title>
+<style>
+:root{--g:#0d4d38;--g2:#157a57;--bg:#f2f4f3;--tx:#1b2a24;--mut:#5d6b64;--bd:#d9dfdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+aside{width:220px;background:var(--g);color:#e8f2ee;padding:20px 10px;flex-shrink:0}
+aside h1{font-size:17px;margin:0 10px 22px;font-weight:600}
+aside h1 span{font-weight:400}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:11px 12px;border-radius:10px;cursor:pointer;margin-bottom:3px}
+.nav:hover{background:#ffffff14}
+.nav.on{background:#fff;color:var(--g);font-weight:600}
+.nav.off{opacity:.55;cursor:not-allowed}
+.sep{border-top:1px solid #ffffff26;margin:12px 6px}
+main{flex:1;min-width:0}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h2{margin:0;font-size:17px}
+.pill{border:1px solid var(--bd);border-radius:99px;padding:4px 11px;font-size:12px;background:#fff}
+.sp{flex:1}
+select,input,button.btn{font:inherit;font-size:13px}
+select,input[type=text]{border:1px solid var(--bd);border-radius:8px;padding:7px 9px;background:#fff}
+.btn{border:1px solid var(--g2);color:var(--g2);background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer}
+.btn.p{background:var(--g2);color:#fff}
+section.screen{display:none;padding:22px}
+section.screen.on{display:block}
+h3.t{margin:0 0 4px;font-size:19px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h4{margin:0 0 10px;font-size:15px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.big{font-size:26px;font-weight:700;margin:4px 0}
+.bar{height:7px;border-radius:9px;background:#e4e8e6;overflow:hidden}
+.bar i{display:block;height:100%;background:#e8590c}
+small,.mut{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:8px 6px}
+td{padding:10px 6px;border-top:1px solid var(--bd)}
+.ok{background:#e6f4ec;color:#1a7a45;border:1px solid #9fd3b5;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.bad{background:#fde8e8;color:#b32121;border:1px solid #efb1b1;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;vertical-align:middle;margin-left:8px}
+.b-f{background:#dff3e7;color:#146c3a}
+.b-d{background:#fff1cf;color:#8a5a00}
+.b-p{background:#e5e7ff;color:#3a3fa8}
+.legend{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--mut);margin:6px 0 16px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{border:0;background:none;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;font:inherit;font-size:14px;color:var(--mut)}
+.tab.on{border-color:var(--g2);color:var(--tx);font-weight:600}
+.mail{display:grid;grid-template-columns:300px 1fr;gap:14px}
+.msg{padding:10px;border-bottom:1px solid var(--bd);font-size:13px}
+.log{background:#10241c;color:#bfe3d0;border-radius:10px;padding:14px;font:12px/1.6 ui-monospace,monospace;overflow:auto}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+body.leitor .w{display:none!important}
+body.operador .a{display:none!important}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+svg text{font-family:system-ui,sans-serif;font-size:13px}
+@media(max-width:800px){aside{display:none}.mail{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="admin">
+<aside>
+ <h1>IFCE · <span>Console N2</span></h1>
+ <button class="nav on" data-s="visao">Visão geral</button>
+ <button class="nav" data-s="servicos">Serviços</button>
+ <button class="nav" data-s="arquivos">Arquivos</button>
+ <button class="nav" data-s="email">E-mail</button>
+ <button class="nav" data-s="ssh">Acesso SSH</button>
+ <button class="nav" data-s="logs">Logs técnicos</button>
+ <button class="nav off" disabled>Auditoria <span class="badge b-p">Parte 2</span></button>
+ <button class="nav off" disabled>Novos serviços <span class="badge b-p">Parte 2</span></button>
+ <div class="sep"></div>
+ <button class="nav" data-s="fluxo">Fluxo de navegação</button>
+</aside>
+<main>
+<header>
+ <h2>Console integrado de serviços</h2><span class="pill">N2 · Parte 1</span>
+ <span class="sp"></span>
+ <span class="pill">Servidor: Debian · 192.168.100.10</span>
+ <label class="mut">Perfil:
+  <select id="perfil">
+   <option value="admin">admin · administrador</option>
+   <option value="operador">operador1 · operador</option>
+   <option value="leitor">leitor1 · leitor</option>
+  </select></label>
+ <button class="btn">Sair</button>
+</header>
+
+<section class="screen on" id="visao">
+ <h3 class="t">Visão geral do servidor <span class="badge b-f">Funciona</span></h3>
+ <div class="legend"><span><span class="badge b-f" style="margin:0">Funciona</span> implementado e verificado</span><span><span class="badge b-d" style="margin:0">Em desenvolvimento</span> em construção</span><span><span class="badge b-p" style="margin:0">Parte 2</span> fora do escopo desta entrega</span></div>
+ <div class="grid4">
+  <div class="card"><small>CPU</small><div class="big">1 %</div><div class="bar"><i style="width:1%"></i></div></div>
+  <div class="card"><small>Memória</small><div class="big">394.7 MB / 1.9 GB</div><div class="bar"><i style="width:20%"></i></div><small>20 % em uso</small></div>
+  <div class="card"><small>Disco</small><div class="big">10.6 %</div><div class="bar"><i style="width:10.6%"></i></div><small>1.8 GB / 18.5 GB · ext4</small></div>
+  <div class="card"><small>Uptime</small><div class="big">2 h 48 min</div><small>Debian · 192.168.100.10</small></div>
+ </div>
+ <div class="grid4" style="grid-template-columns:1fr 1fr">
+  <div class="card"><h4>CPU e memória · últimos 15 min</h4><svg viewBox="0 0 300 100" width="100%"><polyline fill="none" stroke="#1d5fd1" stroke-width="2" points="0,95 60,94 90,88 120,95 180,94 210,80 240,95 300,94"/><polyline fill="none" stroke="#157a57" stroke-width="2" points="0,78 300,78"/></svg></div>
+  <div class="card"><h4>Latência HTTP · últimos 15 min</h4><div class="big">1.2 ms</div><svg viewBox="0 0 300 60" width="100%"><polyline fill="none" stroke="#8a5a00" stroke-width="2" points="0,40 30,25 50,45 80,20 110,42 140,28 170,44 200,22 230,40 260,30 300,38"/></svg></div>
+ </div>
+ <div class="card"><h4>Serviços</h4>
+  <table><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th></tr>
+  <tr><td>Apache · HTTP</td><td><span class="ok">Ativo</span></td><td>80</td><td>✔ 0.4 ms</td></tr>
+  <tr><td>vsftpd · FTP</td><td><span class="ok">Ativo</span></td><td>21</td><td>✔ login anônimo recusado</td></tr>
+  <tr><td>Postfix · SMTP</td><td><span class="ok">Ativo</span></td><td>25</td><td>✔ banner 220</td></tr>
+  <tr><td>Dovecot · IMAP</td><td><span class="ok">Ativo</span></td><td>143</td><td>✔ banner OK</td></tr>
+  <tr><td>OpenSSH</td><td><span class="ok">Ativo</span></td><td>22</td><td>✔ banner SSH-2.0</td></tr></table>
+ </div>
+</section>
+
+<section class="screen" id="servicos">
+ <h3 class="t">Serviços de Debian · 192.168.100.10 <span class="badge b-f">Funciona</span></h3>
+ <p class="mut">● Atualizado há 6 s</p>
+ <div class="tabs"><button class="tab on">HTTP</button><button class="tab">FTP</button><button class="tab">E-mail</button><button class="tab">SSH</button></div>
+ <div class="card"><h4>Apache · HTTP</h4>
+  <table><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th></tr>
+  <tr><td><b>Apache · HTTP</b><br><small>apache2.service</small></td><td><span class="ok">Ativo</span><br><small>active (running)</small></td><td>80</td><td>✔ 0.5 ms<br><small>HTTP/1.1 200 OK</small></td></tr></table>
+  <h4 style="margin-top:16px">Teste HTTP sob demanda</h4>
+  <button class="btn p">Testar agora</button> <button class="btn">Abrir o site</button> <button class="btn">Arquivos publicados</button>
+ </div>
+</section>
+
+<section class="screen" id="arquivos">
+ <h3 class="t">Arquivos (FTP) · Debian <span class="badge b-f">Funciona</span></h3>
+ <div class="card w"><h4>Enviar arquivo ao vsftpd</h4>
+  <p class="mut">Permitidos: .csv, .jpg, .pdf, .png, .txt · até 10 MB</p>
+  <input type="text" placeholder="Nenhum arquivo selecionado" style="width:70%"> <button class="btn p">Enviar por FTP</button></div>
+ <div class="card"><h4>Arquivos no servidor</h4>
+  <table><tr><th>Nome</th><th>Tamanho</th><th>Modificado</th><th>Ações</th></tr>
+  <tr><td>relatorio.pdf</td><td>31 B</td><td>01/10/2026</td><td><button class="btn">Baixar</button> <button class="btn">Verificar integridade</button></td></tr>
+  <tr><td>teste.txt</td><td>9 B</td><td>01/10/2026</td><td><button class="btn">Baixar</button> <button class="btn">Verificar integridade</button></td></tr>
+  <tr><td>verificacao_486a72.txt</td><td>10.5 KB</td><td>10/11/2026</td><td><button class="btn">Baixar</button> <button class="btn">Verificar integridade</button></td></tr></table>
+  <p class="note">Integridade: exibe os três hashes (MD5, SHA-1, SHA-256) e compara o download com o arquivo enviado.</p></div>
+</section>
+
+<section class="screen" id="email">
+ <h3 class="t">E-mail · SMTP e IMAP · Debian <span class="badge b-f">Funciona</span></h3>
+ <div class="row" style="margin-bottom:12px"><div><label>Conta de teste</label><select><option>aluno@empresa.test</option><option>suporte@empresa.test</option></select></div>
+  <div class="tabs" style="margin:0"><button class="tab on">Recebidas</button><button class="tab">Enviados</button></div><span class="sp"></span>
+  <button class="btn">Atualizar</button> <button class="btn p w">Nova mensagem</button></div>
+ <div class="mail">
+  <div class="card" style="padding:0"><div class="msg"><b>suporte@empresa.test</b><br>Re: Teste N2 dfb6ee<br><small>Mon, 09 Nov 2026 21:17:53</small></div><div class="msg"><b>suporte@empresa.test</b><br>Re: Teste N2 4b14b2<br><small>Sun, 08 Nov 2026 14:48:51</small></div></div>
+  <div class="card"><p class="mut">Selecione uma mensagem para ler.</p><p class="note">Ao enviar, o painel mostra as evidências: aceite do SMTP, entrega ao destinatário e cópia em Enviados. Destinatários fora do domínio são recusados.</p></div>
+ </div>
+</section>
+
+<section class="screen" id="ssh">
+ <h3 class="t">Acesso SSH · Debian · 192.168.100.10 <span class="badge b-f">Funciona</span></h3>
+ <div class="card"><h4>Identificação do usuário remoto e do servidor</h4><button class="btn">Identificar por SSH</button>
+  <p class="note">Conta técnica com comando forçado; confere a impressão digital da chave do servidor.</p></div>
+ <div class="card a"><h4>Nome estático do servidor (hostname)</h4>
+  <p>Atual: <b>debian-servidor</b> · arquivo /etc/hostname: <b>debian-servidor</b></p>
+  <label class="mut">Novo nome temporário</label><br><input type="text" placeholder="servidor-n2-teste" style="width:100%;margin:6px 0 10px">
+  <button class="btn p">Alterar…</button> <button class="btn">Restaurar nome original</button></div>
+ <div class="card"><h4>Últimas alterações</h4>
+  <table><tr><th>Original</th><th>Temporário</th><th>Alterado em</th><th>Restaurado em</th></tr>
+  <tr><td>debian-servidor</td><td>servidor-n2-teste</td><td>10/11/2026 00:17:55</td><td>10/11/2026 00:18:01</td></tr></table></div>
+</section>
+
+<section class="screen" id="logs">
+ <h3 class="t">Logs técnicos · Debian <span class="badge b-f">Funciona</span></h3>
+ <div class="card"><div class="row">
+  <div><label>Serviço</label><select><option>Apache (acesso)</option><option>Apache (erros)</option><option>vsftpd</option><option>Postfix</option><option>Dovecot</option><option>OpenSSH</option></select></div>
+  <div><label>Linhas (1 a 200)</label><input type="text" value="50" style="width:90px"></div>
+  <div style="flex:1"><label>Filtro de texto</label><input type="text" placeholder="ex.: Accepted, status=sent" style="width:100%"></div>
+  <button class="btn p">Consultar</button></div></div>
+ <div class="log">192.168.100.20 - - [10/Nov/2026:00:17:52] "GET / HTTP/1.1" 200 3180<br>192.168.100.20 - - [10/Nov/2026:00:17:53] "GET /arquivos/verificacao_486a72.txt HTTP/1.1" 200 10752<br>… (consulta somente leitura, limitada por linhas)</div>
+</section>
+
+<section class="screen" id="fluxo">
+ <h3 class="t">Fluxo de navegação</h3>
+ <div class="card"><svg viewBox="0 0 860 400" width="100%">
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9z" fill="#157a57"/></marker></defs>
+  <g fill="#fff" stroke="#157a57" stroke-width="1.5">
+   <rect x="20" y="170" width="120" height="50" rx="10"/><rect x="200" y="170" width="140" height="50" rx="10" fill="#e6f4ec"/>
+   <rect x="440" y="20" width="150" height="44" rx="10"/><rect x="440" y="90" width="150" height="44" rx="10"/><rect x="440" y="160" width="150" height="44" rx="10"/>
+   <rect x="440" y="230" width="150" height="44" rx="10"/><rect x="440" y="300" width="150" height="44" rx="10"/>
+   <rect x="680" y="120" width="150" height="44" rx="10" stroke-dasharray="6 4" stroke="#3a3fa8"/><rect x="680" y="200" width="150" height="44" rx="10" stroke-dasharray="6 4" stroke="#3a3fa8"/>
+   <rect x="20" y="320" width="150" height="44" rx="10" stroke="#b32121"/></g>
+  <g fill="none" stroke="#157a57" stroke-width="1.5" marker-end="url(#a)">
+   <path d="M140 195 H200"/><path d="M340 185 C390 150 390 50 440 42"/><path d="M340 190 C390 170 400 112 440 112"/><path d="M340 195 H440"/><path d="M340 205 C390 220 400 250 440 252"/><path d="M340 215 C390 250 390 320 440 322"/>
+   <path d="M95 320 V222" stroke="#b32121"/></g>
+  <g text-anchor="middle" fill="#1b2a24"><text x="80" y="200">Login</text><text x="270" y="190">Visão geral</text><text x="270" y="208" fill="#5d6b64">(entrada)</text>
+   <text x="515" y="47">Serviços</text><text x="515" y="117">Arquivos</text><text x="515" y="187">E-mail</text><text x="515" y="257">Acesso SSH</text><text x="515" y="327">Logs técnicos</text>
+   <text x="755" y="147" fill="#3a3fa8">Auditoria · Parte 2</text><text x="755" y="227" fill="#3a3fa8">Novos serviços · Parte 2</text>
+   <text x="95" y="347" fill="#b32121">Sair / sessão expirada</text></g>
+  <text x="20" y="390" fill="#5d6b64">Setas verdes: menu lateral. Seta vermelha: Sair ou sessão expirada leva de volta ao login. Tracejado: Parte 2.</text>
+ </svg></div>
+</section>
+</main>
+<script>
+const nav=document.querySelectorAll('.nav[data-s]'),scr=document.querySelectorAll('.screen');
+nav.forEach(b=>b.addEventListener('click',()=>{nav.forEach(n=>n.classList.toggle('on',n===b));scr.forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));}));
+document.getElementById('perfil').addEventListener('change',e=>{document.body.className=e.target.value;});
+document.querySelectorAll('.tabs').forEach(t=>t.addEventListener('click',e=>{if(e.target.classList.contains('tab')){t.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===e.target));}}));
+</script>
+</body>
+</html>
