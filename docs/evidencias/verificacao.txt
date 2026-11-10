@@ -1,0 +1,51 @@
+== Verificação do console em http://192.168.100.10:8000
+
+-- 1. Sessão e métricas reais
+PASS  API sem sessão responde 401  [401]
+PASS  login do perfil adm
+PASS  métricas CPU/memória/disco/uptime  [cpu=1.6% mem=19.6%]
+PASS  coleta atualizada (não desatualizada)  [idade=0.9s]
+PASS  5 serviços com estado e teste de protocolo
+
+-- 2. HTTP
+PASS  teste HTTP: código, duração, instante e ponto de medição  [200 1.0 ms 2026-11-08T17:48:49+00:00 Debian (backend) → http://site.empresa.test/]
+
+-- 3. FTP, download e publicação HTTP
+PASS  envio pelo painel (FTP real)  [226 Transfer complete.]
+PASS  arquivo aparece na listagem
+PASS  download idêntico ao enviado (SHA-256)
+PASS  publicação HTTP localizada e idêntica  [http://site.empresa.test/arquivos/verificacao_21e283.txt]
+PASS  tipo não permitido é recusado
+
+-- 4. E-mail: envio, leitura, resposta e Enviados
+PASS  SMTP aceitou, entregue ao destinatário e cópia em Enviados  [250 2.0.0 Ok: queued as EA64020661]
+PASS  IMAP lista a mensagem na caixa do suporte
+PASS  IMAP abre a mensagem
+PASS  resposta enviada
+PASS  login do perfil adm
+PASS  Enviados persiste após nova sessão
+PASS  destinatário fora do domínio é recusado
+
+-- 5. SSH: identificar, alterar e restaurar o hostname
+PASS  identificação por SSH (chave do servidor verificada)  [SHA256:XA5wMhWFXTbBSS44eSq6FT2RN2UXmpUTfakmKdaIkmg]
+PASS  hostname alterado e confirmado  [debian-servidor -> servidor-n2-teste]
+PASS  hostname restaurado ao valor original  [servidor-n2-teste -> debian-servidor]
+PASS  nome inválido é recusado
+
+-- 6. Logs e tratamento de erro
+PASS  logs do Apache (limite de linhas)  [/var/log/apache2/access.log]
+PASS  serviço de log inexistente é recusado sem detalhes internos
+
+-- 7. Permissões no backend (rotas acessadas diretamente)
+PASS  login do perfil lei
+PASS  login do perfil op
+PASS  leitor: upload => 403
+PASS  leitor: envio de e-mail => 403
+PASS  leitor: alterar hostname => 403
+PASS  leitor: conta de e-mail não autorizada => 403
+PASS  leitor: consulta permitida => 200
+PASS  operador: conta de e-mail não autorizada => 403
+PASS  operador: alterar hostname => 403
+PASS  POST sem token CSRF => 403
+
+RESUMO: 0 falha(s)
