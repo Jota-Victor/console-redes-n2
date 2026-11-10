@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+staticfiles/
+*.sqlite3
+.env
+*.env
+!config/console.env.example
+contas_email.json
+!config/contas_email.example.json
+*.pem
+*.key
+id_ed25519*
+console_ed25519*
