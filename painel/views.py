@@ -1,5 +1,8 @@
 """Backend do console: páginas e API JSON. Cada rota declara a permissão exigida."""
 
+import re
+from datetime import datetime, timedelta
+
 from django.conf import settings
 from django.contrib.auth import views as auth_views
 from django.http import FileResponse, HttpResponse, JsonResponse
@@ -7,10 +10,11 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
+from . import auditoria
 from .integracao import correio, ftp, logs, metricas, operacoes, servicos, ssh
 from .integracao.erros import ErroConsole
-from .models import AlteracaoHostname
-from .permissoes import contas_permitidas, exige
+from .models import AlteracaoHostname, EventoAuditoria
+from .permissoes import contas_permitidas, exige, papel
 
 SUFIXOS_502 = (
     "_indisponivel",
@@ -93,6 +97,11 @@ def pagina_ssh(request):
     return render(request, "painel/ssh.html", {"pagina": "ssh"})
 
 
+@exige(perfis=("administrador", "operador"))
+def pagina_auditoria(request):
+    return render(request, "painel/auditoria.html", {"pagina": "auditoria"})
+
+
 @exige()
 def pagina_logs(request):
     return render(request, "painel/logs.html", {"pagina": "logs", "fontes": logs.fontes()})
@@ -107,7 +116,7 @@ def api_visao_geral(request):
     return JsonResponse(dados)
 
 
-@exige()
+@exige(recurso="http", acao="testar")
 @require_GET
 def api_http_testar(request):
     with operacoes.registrar(_usuario(request), "http.teste", settings.HTTP_URL_TESTE) as op:
@@ -126,7 +135,7 @@ def api_operacoes(request):
 
 
 # --- Arquivos (FTP) ----------------------------------------------------------------
-@exige()
+@exige(recurso="ftp", acao="listar")
 @require_GET
 def api_arquivos_listar(request):
     try:
@@ -135,12 +144,13 @@ def api_arquivos_listar(request):
         return _erro(e)
 
 
-@exige("painel.enviar_arquivo")
+@exige("painel.enviar_arquivo", recurso="ftp", acao="enviar")
 @require_POST
 def api_arquivos_enviar(request):
     arq = request.FILES.get("arquivo")
     if arq is None:
         return JsonResponse({"erro": "arquivo", "mensagem": "Selecione um arquivo."}, status=400)
+    auditoria.anotar(request, f"arquivo={arq.name[:80]} tamanho={arq.size}")
     try:
         with operacoes.registrar(_usuario(request), "ftp.upload", arq.name[:80]) as op:
             if arq.size == 0 or arq.size > settings.ARQUIVOS_TAMANHO_MAX:
@@ -175,9 +185,10 @@ def api_arquivos_enviar(request):
     )
 
 
-@exige()
+@exige(recurso="ftp", acao="baixar")
 @require_GET
 def pagina_arquivo_baixar(request, nome):
+    auditoria.anotar(request, f"arquivo={nome[:80]}")
     try:
         with operacoes.registrar(_usuario(request), "ftp.download", nome[:80]):
             temporario = ftp.baixar(nome)
@@ -186,9 +197,10 @@ def pagina_arquivo_baixar(request, nome):
     return FileResponse(temporario, as_attachment=True, filename=nome)
 
 
-@exige()
+@exige(recurso="ftp", acao="verificar_integridade")
 @require_GET
 def api_arquivo_integridade(request, nome):
+    auditoria.anotar(request, f"arquivo={nome[:80]}")
     try:
         ftp.validar_nome(nome, checar_extensao=False)
         with operacoes.registrar(_usuario(request), "ftp.integridade", nome):
@@ -198,10 +210,11 @@ def api_arquivo_integridade(request, nome):
 
 
 # --- E-mail (SMTP/IMAP) ---------------------------------------------------------------
-@exige()
+@exige(recurso="email", acao="listar")
 @require_GET
 def api_email_mensagens(request):
     conta = request.GET.get("conta", "")
+    auditoria.anotar(request, f"conta={conta[:40]} pasta={request.GET.get('pasta', 'INBOX')[:40]}")
     if conta not in contas_permitidas(request.user):
         return _negar()
     try:
@@ -210,10 +223,11 @@ def api_email_mensagens(request):
         return _erro(e)
 
 
-@exige()
+@exige(recurso="email", acao="ler")
 @require_GET
 def api_email_mensagem(request):
     conta = request.GET.get("conta", "")
+    auditoria.anotar(request, f"conta={conta[:40]} pasta={request.GET.get('pasta', 'INBOX')[:40]}")
     if conta not in contas_permitidas(request.user):
         return _negar()
     try:
@@ -224,10 +238,11 @@ def api_email_mensagem(request):
         return _erro(e)
 
 
-@exige("painel.enviar_email")
+@exige("painel.enviar_email", recurso="email", acao="enviar")
 @require_POST
 def api_email_enviar(request):
     conta, p = request.POST.get("conta", ""), request.POST
+    auditoria.anotar(request, f"conta={conta[:40]}")  # nunca o corpo nem o assunto da mensagem
     if conta not in contas_permitidas(request.user):
         return _negar()
     try:
@@ -247,7 +262,7 @@ def api_email_enviar(request):
 
 
 # --- SSH --------------------------------------------------------------------------------
-@exige()
+@exige(recurso="ssh", acao="identificar")
 @require_GET
 def api_ssh_identificar(request):
     try:
@@ -257,7 +272,7 @@ def api_ssh_identificar(request):
         return _erro(e)
 
 
-@exige()
+@exige(recurso="ssh", acao="consultar_hostname")
 @require_GET
 def api_ssh_hostname(request):
     try:
@@ -277,7 +292,7 @@ def api_ssh_hostname(request):
     )
 
 
-@exige("painel.alterar_hostname")
+@exige("painel.alterar_hostname", recurso="ssh", acao="alterar_hostname")
 @require_POST
 def api_ssh_hostname_alterar(request):
     try:
@@ -300,6 +315,7 @@ def api_ssh_hostname_alterar(request):
                 raise
             atual, arquivo = ssh.hostname_estatico()
             op.atualizar(detalhe=f"{anterior} → {atual}")
+            auditoria.anotar(request, "hostname do servidor", {"hostname": {"de": anterior, "para": atual}})
             if atual != novo:
                 raise ErroConsole(
                     "O comando foi aceito, mas o nome lido de volta não confere.", "hostname_divergente"
@@ -309,7 +325,7 @@ def api_ssh_hostname_alterar(request):
     return JsonResponse({"anterior": anterior, "atual": atual, "arquivo": arquivo, "confirmado": True})
 
 
-@exige("painel.alterar_hostname")
+@exige("painel.alterar_hostname", recurso="ssh", acao="restaurar_hostname")
 @require_POST
 def api_ssh_hostname_restaurar(request):
     pendente = AlteracaoHostname.objects.filter(restaurado_em__isnull=True).order_by("-criado_em").first()
@@ -326,6 +342,9 @@ def api_ssh_hostname_restaurar(request):
             pendente.restaurado_em = timezone.now()
             pendente.save(update_fields=["restaurado_em"])
             op.atualizar(detalhe=f"{pendente.alterado_para} → {atual}")
+            auditoria.anotar(
+                request, "hostname do servidor", {"hostname": {"de": pendente.alterado_para, "para": atual}}
+            )
     except ErroConsole as e:
         return _erro(e)
     return JsonResponse(
@@ -334,9 +353,14 @@ def api_ssh_hostname_restaurar(request):
 
 
 # --- Logs --------------------------------------------------------------------------------
-@exige()
+@exige(recurso="logs", acao="consultar")
 @require_GET
 def api_logs(request):
+    auditoria.anotar(
+        request,
+        f"servico={request.GET.get('servico', '')[:30]} linhas={request.GET.get('linhas', '')[:5]}"
+        + (" com filtro" if request.GET.get("filtro") else ""),
+    )
     try:
         return JsonResponse(
             logs.consultar(
@@ -345,3 +369,76 @@ def api_logs(request):
         )
     except ErroConsole as e:
         return _erro(e)
+
+
+# --- Auditoria ---------------------------------------------------------------------------
+FILTRO_NOME = re.compile(r"^[\w.@+-]{1,150}$")
+FILTRO_ROTULO = re.compile(r"^[a-z0-9_.-]{1,60}$")
+FILTRO_CORRELACAO = re.compile(r"^[0-9a-f]{32}$")
+
+
+def _data(texto):
+    return timezone.make_aware(datetime.strptime(texto, "%Y-%m-%d"), timezone.get_current_timezone())
+
+
+@exige(recurso="auditoria", acao="consultar", perfis=("administrador", "operador"))
+@require_GET
+def api_auditoria(request):
+    """Administrador vê tudo; operador, somente as próprias ações; leitor não acessa."""
+    q, qs = request.GET, EventoAuditoria.objects.all()
+    global_ = papel(request.user) == "administrador"
+    if not global_:
+        qs = qs.filter(usuario=request.user.get_username())
+    try:
+        for campo, regex in (("usuario", FILTRO_NOME), ("recurso", FILTRO_ROTULO), ("acao", FILTRO_ROTULO)):
+            valor = q.get(campo, "").strip()
+            if not valor:
+                continue
+            if not regex.match(valor):
+                raise ValueError(campo)
+            if campo != "usuario" or global_:  # operador já está limitado às próprias ações
+                qs = qs.filter(**{campo: valor})
+        if q.get("resultado"):
+            if q["resultado"] not in dict(EventoAuditoria.RESULTADOS):
+                raise ValueError("resultado")
+            qs = qs.filter(resultado=q["resultado"])
+        if q.get("correlacao"):
+            if not FILTRO_CORRELACAO.match(q["correlacao"]):
+                raise ValueError("correlacao")
+            qs = qs.filter(correlacao=q["correlacao"])
+        if q.get("de"):
+            qs = qs.filter(instante__gte=_data(q["de"]))
+        if q.get("ate"):
+            qs = qs.filter(instante__lt=_data(q["ate"]) + timedelta(days=1))
+        pagina = max(1, int(q.get("pagina", 1)))
+        tamanho = min(100, max(1, int(q.get("tamanho", 25))))
+    except ValueError as e:
+        return JsonResponse({"erro": "filtro_invalido", "mensagem": f"Filtro inválido: {e}."}, status=400)
+    total = qs.count()
+    inicio = (pagina - 1) * tamanho
+    eventos = [
+        {
+            "id": e.id,
+            "instante": e.instante.isoformat(),
+            "usuario": e.usuario,
+            "perfil": e.perfil,
+            "recurso": e.recurso,
+            "acao": e.acao,
+            "resultado": e.resultado,
+            "correlacao": e.correlacao,
+            "ip_origem": e.ip_origem,
+            "detalhe": e.detalhe,
+            "diferenca": e.diferenca,
+        }
+        for e in qs[inicio : inicio + tamanho]
+    ]
+    return JsonResponse(
+        {
+            "escopo": "global" if global_ else "proprio",
+            "total": total,
+            "pagina": pagina,
+            "tamanho": tamanho,
+            "paginas": max(1, -(-total // tamanho)),
+            "eventos": eventos,
+        }
+    )

@@ -1,0 +1,100 @@
+{% extends "painel/base.html" %}
+{% block titulo %}Auditoria{% endblock %}
+{% block conteudo %}
+<h2>Auditoria · {{ servidor.nome }}</h2>
+<p class="mudo" id="escopo">
+  {% if papel == 'administrador' %}Escopo: todos os eventos (administrador).
+  {% else %}Escopo: somente as suas próprias ações ({{ papel }}).{% endif %}
+  Os eventos só podem ser consultados; não há edição nem exclusão.
+</p>
+<section class="card">
+  <form id="form-aud" class="linha">
+    {% if papel == 'administrador' %}
+    <div><label for="f-usuario">Usuário</label><input type="text" id="f-usuario" maxlength="150"></div>
+    {% endif %}
+    <div><label for="f-recurso">Recurso</label>
+      <input type="text" id="f-recurso" maxlength="60" placeholder="ex.: ftp, ssh, sessao"></div>
+    <div><label for="f-acao">Ação</label><input type="text" id="f-acao" maxlength="60" placeholder="ex.: enviar"></div>
+    <div><label for="f-resultado">Resultado</label>
+      <select id="f-resultado"><option value="">Todos</option><option value="sucesso">Sucesso</option>
+        <option value="falha">Falha</option><option value="negado">Negado</option></select></div>
+    <div><label for="f-de">De</label><input type="date" id="f-de"></div>
+    <div><label for="f-ate">Até</label><input type="date" id="f-ate"></div>
+    <div><label for="f-correlacao">Correlação</label>
+      <input type="text" id="f-correlacao" maxlength="32" placeholder="32 caracteres"></div>
+    <button class="btn" type="submit">Consultar</button>
+  </form>
+  <p class="campo-erro" id="erro-aud" role="alert"></p>
+</section>
+<section class="card" style="margin-top:12px">
+  <p class="mudo" id="meta-aud" role="status">Carregando…</p>
+  <div class="rolagem">
+    <table>
+      <thead><tr><th>Instante</th><th>Usuário</th><th>Perfil</th><th>Recurso · ação</th><th>Resultado</th>
+        <th>Detalhe</th><th>Correlação</th></tr></thead>
+      <tbody id="corpo-aud"></tbody>
+    </table>
+  </div>
+  <p class="linha" style="margin-top:10px">
+    <button class="btn sec pequeno" id="anterior" type="button">← Anterior</button>
+    <span id="pagina-aud" class="mudo" role="status"></span>
+    <button class="btn sec pequeno" id="proxima" type="button">Próxima →</button>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const RESULTADOS = {sucesso: ["✔ Sucesso", "ok"], falha: ["✖ Falha", "erro"], negado: ["⊘ Negado", "aviso"]};
+let pagina = 1, paginas = 1;
+const valor = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ""; };
+
+function celulaDetalhe(e) {
+  const partes = [e.detalhe || ""];
+  if (e.diferenca) {
+    for (const [campo, d] of Object.entries(e.diferenca)) {
+      partes.push(campo + ": " + (d && typeof d === "object" ? d.de + " → " + d.para : d));
+    }
+  }
+  return partes.filter(Boolean).join(" · ") || "—";
+}
+
+async function carregar() {
+  mostrarErroCampo("erro-aud", "");
+  const corpo = document.getElementById("corpo-aud"), meta = document.getElementById("meta-aud");
+  meta.textContent = "Carregando…";
+  const p = new URLSearchParams({pagina, tamanho: 25});
+  for (const [chave, id] of [["usuario", "f-usuario"], ["recurso", "f-recurso"], ["acao", "f-acao"],
+      ["resultado", "f-resultado"], ["de", "f-de"], ["ate", "f-ate"], ["correlacao", "f-correlacao"]]) {
+    if (valor(id)) p.set(chave, valor(id));
+  }
+  try {
+    const r = await api("/api/auditoria/?" + p);
+    paginas = r.paginas;
+    corpo.replaceChildren();
+    if (!r.eventos.length) {
+      corpo.append(h("tr", {}, h("td", {colspan: 7, class: "vazio"}, "Nenhum evento encontrado com esses filtros.")));
+    }
+    for (const e of r.eventos) {
+      const [texto, cor] = RESULTADOS[e.resultado] || [e.resultado, "neutro"];
+      corpo.append(h("tr", {},
+        h("td", {}, fmtData(e.instante)), h("td", {}, e.usuario), h("td", {}, e.perfil),
+        h("td", {}, e.recurso + " · " + e.acao), h("td", {}, h("span", {class: "selo " + cor}, texto)),
+        h("td", {}, celulaDetalhe(e)), h("td", {}, h("small", {}, e.correlacao.slice(0, 8)))));
+    }
+    meta.textContent = r.total + " evento(s) · consultado às " + fmtHora(Date.now());
+    document.getElementById("pagina-aud").textContent = "Página " + r.pagina + " de " + r.paginas;
+    document.getElementById("anterior").disabled = r.pagina <= 1;
+    document.getElementById("proxima").disabled = r.pagina >= r.paginas;
+  } catch (e) {
+    corpo.replaceChildren();
+    meta.textContent = "(sem dados)";
+    mostrarErroCampo("erro-aud", e.message);
+    notificar("erro", e.message);
+  }
+}
+document.getElementById("form-aud").addEventListener("submit", (ev) => { ev.preventDefault(); pagina = 1; carregar(); });
+document.getElementById("anterior").addEventListener("click", () => { if (pagina > 1) { pagina--; carregar(); } });
+document.getElementById("proxima").addEventListener("click", () => { if (pagina < paginas) { pagina++; carregar(); } });
+carregar();
+</script>
+{% endblock %}

@@ -12,6 +12,7 @@ urlpatterns = [
     path("arquivos/baixar/<str:nome>/", v.pagina_arquivo_baixar, name="arquivo-baixar"),
     path("email/", v.pagina_email, name="email"),
     path("ssh/", v.pagina_ssh, name="ssh"),
+    path("auditoria/", v.pagina_auditoria, name="auditoria"),
     path("logs/", v.pagina_logs, name="logs"),
     # API JSON (usada pelo JavaScript das páginas)
     path("api/visao-geral/", v.api_visao_geral),
@@ -28,4 +29,5 @@ urlpatterns = [
     path("api/ssh/hostname/alterar/", v.api_ssh_hostname_alterar),
     path("api/ssh/hostname/restaurar/", v.api_ssh_hostname_restaurar),
     path("api/logs/", v.api_logs),
+    path("api/auditoria/", v.api_auditoria),
 ]

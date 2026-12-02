@@ -8,6 +8,8 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import urlencode
 
+from . import auditoria
+
 PAPEIS = ("administrador", "operador", "leitor")
 
 
@@ -48,8 +50,12 @@ def _api(request):
     return request.path.startswith("/api/")
 
 
-def exige(permissao=None):
-    """Exige sessão válida, um perfil e (opcionalmente) a permissão da operação."""
+def exige(permissao=None, recurso=None, acao=None, perfis=None):
+    """Exige sessão válida, um perfil e (opcionalmente) a permissão ou o perfil da operação.
+
+    Com `recurso`, grava um evento de auditoria ao fim da requisição (sucesso, falha ou
+    negado). Recusas por falta de permissão são sempre auditadas.
+    """
 
     def decorador(view):
         @wraps(view)
@@ -65,13 +71,27 @@ def exige(permissao=None):
                 if request.COOKIES.get(settings.SESSION_COOKIE_NAME):
                     params["expirada"] = "1"  # havia cookie de sessão, mas não vale mais
                 return redirect(f"{reverse('login')}?{urlencode(params)}")
-            if papel(u) is None or (permissao and not u.has_perm(permissao)):
+            p = papel(u)
+            if p is None or (permissao and not u.has_perm(permissao)) or (perfis and p not in perfis):
+                exigido = permissao or "perfil " + "/".join(perfis or ())
+                auditoria.registrar(
+                    request, recurso or request.path.strip("/")[:60] or "raiz",
+                    acao or request.method.lower(), "negado", f"exige {exigido}",
+                )
                 if _api(request):
                     return JsonResponse(
                         {"erro": "negado", "mensagem": "Seu perfil não permite esta operação."}, status=403
                     )
                 return render(request, "painel/403.html", status=403)
-            return view(request, *args, **kwargs)
+            try:
+                resposta = view(request, *args, **kwargs)
+            except Exception:
+                if recurso:
+                    auditoria.registrar(request, recurso, acao or "executar", "falha", "erro interno")
+                raise
+            if recurso:
+                auditoria.da_resposta(request, recurso, acao or "executar", resposta)
+            return resposta
 
         return interno
 

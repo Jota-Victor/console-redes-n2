@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 class ContaAutorizada(models.Model):
@@ -34,3 +35,49 @@ class AlteracaoHostname(models.Model):
 
     def __str__(self):
         return f"{self.original} → {self.alterado_para}"
+
+
+class _AuditoriaQuerySet(models.QuerySet):
+    """A trilha de auditoria só aceita inclusão: nada é alterado ou apagado pelo ORM."""
+
+    def update(self, **kwargs):
+        raise PermissionError("A auditoria não pode ser alterada.")
+
+    def delete(self):
+        raise PermissionError("A auditoria não pode ser apagada.")
+
+
+class EventoAuditoria(models.Model):
+    """Um evento por ação iniciada por usuário. Somente anexação (ORM e gatilhos do SQLite)."""
+
+    RESULTADOS = (("sucesso", "Sucesso"), ("falha", "Falha"), ("negado", "Negado"))
+
+    instante = models.DateTimeField(default=timezone.now, db_index=True, editable=False)
+    # Texto, e não chave estrangeira: o histórico sobrevive à remoção do usuário.
+    usuario = models.CharField(max_length=150, db_index=True)
+    perfil = models.CharField(max_length=20)
+    recurso = models.CharField(max_length=60, db_index=True)
+    acao = models.CharField(max_length=40)
+    resultado = models.CharField(max_length=10, choices=RESULTADOS)
+    correlacao = models.CharField(max_length=32, db_index=True)
+    ip_origem = models.GenericIPAddressField(null=True, blank=True)
+    detalhe = models.CharField(max_length=255, blank=True)
+    diferenca = models.JSONField(null=True, blank=True)
+
+    objects = _AuditoriaQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-instante", "-id"]
+        verbose_name = "evento de auditoria"
+        verbose_name_plural = "eventos de auditoria"
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise PermissionError("A auditoria não pode ser alterada.")
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise PermissionError("A auditoria não pode ser apagada.")
+
+    def __str__(self):
+        return f"{self.instante:%Y-%m-%d %H:%M:%S} {self.usuario} {self.recurso}/{self.acao} {self.resultado}"
