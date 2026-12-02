@@ -30,4 +30,6 @@ urlpatterns = [
     path("api/ssh/hostname/restaurar/", v.api_ssh_hostname_restaurar),
     path("api/logs/", v.api_logs),
     path("api/auditoria/", v.api_auditoria),
+    path("api/tarefas/", v.api_tarefas),
+    path("api/tarefas/<int:tarefa_id>/", v.api_tarefa),
 ]

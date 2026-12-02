@@ -76,7 +76,8 @@ def exige(permissao=None, recurso=None, acao=None, perfis=None):
                 exigido = permissao or "perfil " + "/".join(perfis or ())
                 auditoria.registrar(
                     request, recurso or request.path.strip("/")[:60] or "raiz",
-                    acao or request.method.lower(), "negado", f"exige {exigido}",
+                    acao or ("consultar" if request.method in ("GET", "HEAD") else "executar"),
+                    "negado", f"exige {exigido}",
                 )
                 if _api(request):
                     return JsonResponse(

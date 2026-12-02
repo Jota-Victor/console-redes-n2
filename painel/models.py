@@ -81,3 +81,52 @@ class EventoAuditoria(models.Model):
 
     def __str__(self):
         return f"{self.instante:%Y-%m-%d %H:%M:%S} {self.usuario} {self.recurso}/{self.acao} {self.resultado}"
+
+
+class Tarefa(models.Model):
+    """Operação com identificador: registrada ANTES de executar e consultável depois."""
+
+    ESTADOS = (
+        ("solicitada", "Solicitada"),
+        ("em_execucao", "Em execução"),
+        ("concluida", "Concluída"),
+        ("falha", "Falha"),
+        ("resultado_desconhecido", "Resultado desconhecido"),
+    )
+    ATIVOS = ("solicitada", "em_execucao")
+
+    usuario = models.CharField(max_length=150, db_index=True)
+    tipo = models.CharField(max_length=40, db_index=True)  # ex.: ftp.upload, servico.reiniciar
+    recurso = models.CharField(max_length=60, db_index=True)  # o que a tarefa disputa (ex.: apache)
+    descricao = models.CharField(max_length=200, blank=True)
+    parametros = models.JSONField(null=True, blank=True)
+    estado = models.CharField(max_length=24, choices=ESTADOS, default="solicitada", db_index=True)
+    exclusivo = models.BooleanField(default=False)  # no máximo uma tarefa ativa por recurso
+    chave = models.CharField(max_length=64, blank=True)  # chave de idempotência (anti-repetição)
+    correlacao = models.CharField(max_length=32, blank=True, db_index=True)
+    progresso = models.PositiveSmallIntegerField(null=True, blank=True)
+    detalhe = models.CharField(max_length=255, blank=True)
+    resultado = models.JSONField(null=True, blank=True)
+    solicitada_em = models.DateTimeField(default=timezone.now, db_index=True)
+    iniciada_em = models.DateTimeField(null=True, blank=True)
+    concluida_em = models.DateTimeField(null=True, blank=True)
+    duracao_ms = models.PositiveIntegerField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-id"]
+        constraints = [
+            # O próprio banco impede duas tarefas exclusivas ativas no mesmo recurso.
+            models.UniqueConstraint(
+                fields=["recurso"],
+                condition=models.Q(exclusivo=True, estado__in=["solicitada", "em_execucao"]),
+                name="tarefa_uma_ativa_por_recurso",
+            ),
+            models.UniqueConstraint(
+                fields=["usuario", "chave"],
+                condition=~models.Q(chave=""),
+                name="tarefa_chave_unica_por_usuario",
+            ),
+        ]
+
+    def __str__(self):
+        return f"#{self.pk} {self.tipo} {self.recurso} [{self.estado}]"

@@ -108,18 +108,22 @@ const idade = (s) => s < 60 ? Math.round(s) + " s" : Math.round(s / 60) + " min"
 const SELOS = {
   ativo: ["●", "Ativo", "ok"], inativo: ["○", "Inativo", "neutro"], falha: ["✖", "Falha", "erro"],
   desconhecido: ["?", "Desconhecido", "aviso"], em_andamento: ["↻", "Em andamento", "info"],
-  concluida: ["✔", "Concluída", "ok"]};
+  concluida: ["✔", "Concluída", "ok"], solicitada: ["…", "Solicitada", "info"],
+  em_execucao: ["↻", "Em execução", "info"],
+  resultado_desconhecido: ["?", "Resultado desconhecido", "aviso"]};
 function selo(estado) {
   const [simbolo, texto, cor] = SELOS[estado] || SELOS.desconhecido;
   return h("span", {class: "selo " + cor}, simbolo + " " + texto);
 }
 function renderOperacoes(alvo, ops) {
   alvo.replaceChildren();
-  if (!ops.length) { alvo.append(h("li", {class: "vazio"}, "Nenhuma operação nesta sessão.")); return; }
+  if (!ops.length) { alvo.append(h("li", {class: "vazio"}, "Nenhuma operação registrada.")); return; }
   for (const o of ops) {
     alvo.append(h("li", {class: "op"},
-      h("div", {}, h("strong", {}, o.tipo), " ", o.descricao, h("br"), h("small", {}, o.detalhe || "")),
-      o.estado === "em_andamento" && o.progresso != null
+      h("div", {}, h("strong", {}, o.tipo), " ", o.descricao, h("br"),
+        h("small", {}, "#" + o.id + (o.detalhe ? " · " + o.detalhe : "") +
+          (o.duracao_ms != null ? " · " + o.duracao_ms + " ms" : ""))),
+      (o.estado === "em_andamento" || o.estado === "em_execucao") && o.progresso != null
         ? h("progress", {max: 100, value: o.progresso, "aria-label": "progresso"}) : null,
       h("div", {class: "op-dir"}, selo(o.estado), h("br"), h("small", {}, fmtHora(o.inicio)))));
   }

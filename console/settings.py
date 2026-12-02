@@ -134,6 +134,11 @@ SERVIDOR = {
     "nome": env("CONSOLE_SERVIDOR_NOME", "Debian"),
     "ip": env("CONSOLE_SERVIDOR_IP", "192.168.100.10"),
 }
+# Tarefas: execução em segundo plano com limites
+TAREFAS_EM_SEGUNDO_PLANO = env_bool("CONSOLE_TAREFAS_SEGUNDO_PLANO", True)
+TAREFAS_MAX_SIMULTANEAS = int(env("CONSOLE_TAREFAS_MAX", 3))  # as demais esperam como "solicitada"
+TAREFAS_MAX_ATIVAS_USUARIO = int(env("CONSOLE_TAREFAS_MAX_USUARIO", 5))
+TAREFAS_VALIDADE_S = int(env("CONSOLE_TAREFAS_VALIDADE_S", 600))  # tarefa ativa mais velha = vencida
 INTERVALO_COLETA = int(env("CONSOLE_INTERVALO_S", 5))  # métricas e estados
 INTERVALO_HTTP = int(env("CONSOLE_INTERVALO_HTTP_S", 15))  # teste HTTP periódico
 INTERVALO_PROTOCOLOS = int(env("CONSOLE_INTERVALO_PROTO_S", 30))  # banners TCP

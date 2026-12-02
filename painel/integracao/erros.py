@@ -8,3 +8,11 @@ class ErroConsole(Exception):
         super().__init__(mensagem)
         self.mensagem = mensagem
         self.codigo = codigo
+
+
+class ResultadoDesconhecido(ErroConsole):
+    """Houve timeout ou perda de contato quando a execução remota PODE ter ocorrido.
+    A tarefa fica como "resultado desconhecido": reconcilie o estado antes de repetir."""
+
+    def __init__(self, mensagem, codigo="resultado_desconhecido"):
+        super().__init__(mensagem, codigo)

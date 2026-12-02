@@ -10,3 +10,12 @@ application = get_wsgi_application()
 from painel.integracao import metricas  # noqa: E402  (precisa do Django já configurado)
 
 metricas.iniciar_coletor()
+
+from painel import tarefas  # noqa: E402
+
+try:
+    tarefas.reconciliar_na_partida()  # tarefas ativas de uma execução anterior viram "resultado desconhecido"
+except Exception:  # tabela ainda não migrada, por exemplo: o console sobe mesmo assim
+    import logging
+
+    logging.getLogger("painel.tarefas").exception("reconciliação na partida falhou")

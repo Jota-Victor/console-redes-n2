@@ -10,10 +10,10 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import auditoria
+from . import auditoria, tarefas
 from .integracao import correio, ftp, logs, metricas, operacoes, servicos, ssh
 from .integracao.erros import ErroConsole
-from .models import AlteracaoHostname, EventoAuditoria
+from .models import AlteracaoHostname, EventoAuditoria, Tarefa
 from .permissoes import contas_permitidas, exige, papel
 
 SUFIXOS_502 = (
@@ -32,6 +32,10 @@ SUFIXOS_502 = (
 def _status(codigo):
     if codigo.startswith("nao_encontrad"):
         return 404
+    if codigo == "ocupado":
+        return 409  # outra operação já ocupa o recurso
+    if codigo == "limite":
+        return 429
     if codigo.endswith(SUFIXOS_502) or codigo == "copia":
         return 502  # falha no serviço de trás (FTP, SMTP, IMAP, SSH...), não no pedido
     return 400
@@ -119,12 +123,15 @@ def api_visao_geral(request):
 @exige(recurso="http", acao="testar")
 @require_GET
 def api_http_testar(request):
-    with operacoes.registrar(_usuario(request), "http.teste", settings.HTTP_URL_TESTE) as op:
-        r = servicos.medir_http(settings.HTTP_URL_TESTE)
-        r["ponto"] = f"Debian (backend) → {r['url']}"
-        op.atualizar(
-            detalhe=f"HTTP {r['codigo']} em {r['duracao_ms']} ms" if r["codigo"] else f"erro: {r['erro']}"
-        )
+    try:
+        with operacoes.registrar(_usuario(request), "http.teste", settings.HTTP_URL_TESTE) as op:
+            r = servicos.medir_http(settings.HTTP_URL_TESTE)
+            r["ponto"] = f"Debian (backend) → {r['url']}"
+            op.atualizar(
+                detalhe=f"HTTP {r['codigo']} em {r['duracao_ms']} ms" if r["codigo"] else f"erro: {r['erro']}"
+            )
+    except ErroConsole as e:
+        return _erro(e)
     return JsonResponse(r)
 
 
@@ -297,7 +304,9 @@ def api_ssh_hostname(request):
 def api_ssh_hostname_alterar(request):
     try:
         novo = ssh.validar_hostname(request.POST.get("nome", "").strip().lower())
-        with operacoes.registrar(_usuario(request), "ssh.hostname", f"definir {novo}") as op:
+        with operacoes.registrar(
+            _usuario(request), "ssh.hostname", f"definir {novo}", recurso="ssh-hostname", exclusivo=True
+        ) as op:
             if AlteracaoHostname.objects.filter(restaurado_em__isnull=True).exists():
                 raise ErroConsole(
                     "Já existe uma alteração pendente: restaure o nome original antes.", "pendente"
@@ -334,7 +343,9 @@ def api_ssh_hostname_restaurar(request):
             {"erro": "nada", "mensagem": "Não há alteração pendente para restaurar."}, status=409
         )
     try:
-        with operacoes.registrar(_usuario(request), "ssh.hostname", f"restaurar {pendente.original}") as op:
+        with operacoes.registrar(
+            _usuario(request), "ssh.hostname", f"restaurar {pendente.original}", recurso="ssh-hostname", exclusivo=True
+        ) as op:
             ssh.executar("hostname-definir", pendente.original)
             atual, arquivo = ssh.hostname_estatico()
             if atual != pendente.original:
@@ -442,3 +453,52 @@ def api_auditoria(request):
             "eventos": eventos,
         }
     )
+
+
+# --- Tarefas (acompanhamento por identificador) ----------------------------------------------
+FILTRO_TIPO = re.compile(r"^[a-z0-9_.-]{1,40}$")
+
+
+def _tarefas_visiveis(request):
+    """Administrador vê todas; os demais perfis, apenas as próprias."""
+    qs = Tarefa.objects.all()
+    if papel(request.user) != "administrador":
+        qs = qs.filter(usuario=request.user.get_username())
+    return qs
+
+
+@exige()
+@require_GET
+def api_tarefas(request):
+    q, qs = request.GET, _tarefas_visiveis(request)
+    try:
+        if q.get("estado"):
+            if q["estado"] not in dict(Tarefa.ESTADOS):
+                raise ValueError("estado")
+            qs = qs.filter(estado=q["estado"])
+        if q.get("tipo"):
+            if not FILTRO_TIPO.match(q["tipo"]):
+                raise ValueError("tipo")
+            qs = qs.filter(tipo=q["tipo"])
+        pagina = max(1, int(q.get("pagina", 1)))
+        tamanho = min(100, max(1, int(q.get("tamanho", 25))))
+    except ValueError as e:
+        return JsonResponse({"erro": "filtro_invalido", "mensagem": f"Filtro inválido: {e}."}, status=400)
+    total, inicio = qs.count(), (pagina - 1) * tamanho
+    return JsonResponse(
+        {
+            "total": total,
+            "pagina": pagina,
+            "paginas": max(1, -(-total // tamanho)),
+            "tarefas": [tarefas.como_dict(t) for t in qs[inicio : inicio + tamanho]],
+        }
+    )
+
+
+@exige()
+@require_GET
+def api_tarefa(request, tarefa_id):
+    t = _tarefas_visiveis(request).filter(pk=tarefa_id).first()
+    if t is None:  # inexistente ou de outro usuário: mesma resposta, sem revelar a existência
+        return JsonResponse({"erro": "nao_encontrada", "mensagem": "Tarefa não encontrada."}, status=404)
+    return JsonResponse(tarefas.como_dict(t))
