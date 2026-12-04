@@ -18,6 +18,7 @@ class ContaAutorizada(models.Model):
             ("enviar_arquivo", "Pode enviar arquivos ao FTP"),
             ("enviar_email", "Pode enviar e-mail por SMTP"),
             ("alterar_hostname", "Pode alterar e restaurar o nome do servidor por SSH"),
+            ("operar_servico", "Pode iniciar, parar e reiniciar serviços"),
         ]
 
     def __str__(self):

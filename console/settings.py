@@ -134,6 +134,13 @@ SERVIDOR = {
     "nome": env("CONSOLE_SERVIDOR_NOME", "Debian"),
     "ip": env("CONSOLE_SERVIDOR_IP", "192.168.100.10"),
 }
+# Agente de controle (socket Unix local, independente do SSH)
+AGENTE = {
+    "socket": env("CONSOLE_AGENTE_SOCKET", "/run/console-agente/agente.sock"),
+    "timeout": 5,  # consultas (ping, status)
+    "timeout_acao": 45,  # iniciar, parar, reiniciar
+}
+
 # Tarefas: execução em segundo plano com limites
 TAREFAS_EM_SEGUNDO_PLANO = env_bool("CONSOLE_TAREFAS_SEGUNDO_PLANO", True)
 TAREFAS_MAX_SIMULTANEAS = int(env("CONSOLE_TAREFAS_MAX", 3))  # as demais esperam como "solicitada"

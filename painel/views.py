@@ -10,8 +10,8 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import auditoria, tarefas
-from .integracao import correio, ftp, logs, metricas, operacoes, servicos, ssh
+from . import auditoria, operacao_servicos, tarefas
+from .integracao import agente, correio, ftp, logs, metricas, operacoes, servicos, ssh
 from .integracao.erros import ErroConsole
 from .models import AlteracaoHostname, EventoAuditoria, Tarefa
 from .permissoes import contas_permitidas, exige, papel
@@ -502,3 +502,44 @@ def api_tarefa(request, tarefa_id):
     if t is None:  # inexistente ou de outro usuário: mesma resposta, sem revelar a existência
         return JsonResponse({"erro": "nao_encontrada", "mensagem": "Tarefa não encontrada."}, status=404)
     return JsonResponse(tarefas.como_dict(t))
+
+
+# --- Operação de serviços (iniciar, parar, reiniciar) -------------------------------------------
+@exige("painel.operar_servico", recurso="servico", acao="solicitar")
+@require_POST
+def api_servico_acao(request, chave, acao):
+    """Cria a tarefa e responde 202 com o identificador; o acompanhamento é por /api/tarefas/<id>/."""
+    perfil = papel(request.user)
+    auditoria.anotar(request, f"{acao} {chave}")
+    if chave == "ssh" and acao in ("parar", "reiniciar") and perfil != "administrador":
+        auditoria.anotar(request, f"{acao} {chave}: somente o administrador controla o canal SSH")
+        return _negar()
+    try:
+        t, criada = operacao_servicos.solicitar(request.user, perfil, chave, acao, request.POST.get("idem", ""))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"{acao} {chave} → tarefa #{t.id}" + ("" if criada else " (repetição ignorada)"))
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+@exige("painel.operar_servico", recurso="tarefas", acao="reconciliar")
+@require_POST
+def api_tarefa_reconciliar(request, tarefa_id):
+    t = _tarefas_visiveis(request).filter(pk=tarefa_id).first()
+    if t is None:
+        return JsonResponse({"erro": "nao_encontrada", "mensagem": "Tarefa não encontrada."}, status=404)
+    auditoria.anotar(request, f"tarefa #{t.id}")
+    try:
+        operacao_servicos.reconciliar(t)
+    except ErroConsole as e:
+        return _erro(e)
+    return JsonResponse(tarefas.como_dict(t))
+
+
+@exige()
+@require_GET
+def api_agente(request):
+    """Saúde do agente de controle (sempre 200: 'indisponível' é uma resposta, não um erro)."""
+    r = agente.ping()
+    r.update(instante=servicos.agora_iso(), medido="ida e volta do socket Unix local do agente")
+    return JsonResponse(r)

@@ -42,6 +42,7 @@ def contexto(request):
             "arquivo": u.has_perm("painel.enviar_arquivo"),
             "email": u.has_perm("painel.enviar_email"),
             "hostname": u.has_perm("painel.alterar_hostname"),
+            "servico": u.has_perm("painel.operar_servico"),
         },
     }
 

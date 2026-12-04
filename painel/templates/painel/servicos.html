@@ -11,7 +11,7 @@
 </div>
 <section class="card" data-painel="http">
   <h3>Apache · HTTP</h3>
-  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th>
+  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th><th>Operações</th>
     </tr></thead>
     <tbody data-tabela="http"></tbody></table></div>
   <h3 style="margin-top:14px">Teste HTTP sob demanda</h3>
@@ -22,14 +22,14 @@
 </section>
 <section class="card" data-painel="ftp" hidden>
   <h3>vsftpd · FTP</h3>
-  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th>
+  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th><th>Operações</th>
     </tr></thead>
     <tbody data-tabela="ftp"></tbody></table></div>
   <p><a class="btn" href="{% url 'arquivos' %}">Ir para Arquivos</a></p>
 </section>
 <section class="card" data-painel="email" hidden>
   <h3>Postfix (SMTP) e Dovecot (IMAP)</h3>
-  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th>
+  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th><th>Operações</th>
     </tr></thead>
     <tbody data-tabela="email"></tbody></table></div>
   <p class="mudo">Estado "ativo" não substitui o teste de protocolo: confira também o banner.</p>
@@ -37,15 +37,117 @@
 </section>
 <section class="card" data-painel="ssh" hidden>
   <h3>OpenSSH · SSH</h3>
-  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th>
+  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th><th>Operações</th>
     </tr></thead>
     <tbody data-tabela="ssh"></tbody></table></div>
   <p><a class="btn" href="{% url 'ssh' %}">Ir para Acesso SSH</a></p>
 </section>
+<section class="card" style="margin-top:12px">
+  <h3>Agente de controle</h3>
+  <p id="agente" class="status" role="status">Verificando o agente…</p>
+  <p class="mudo">Iniciar, parar e reiniciar passam por um agente local, independente do SSH:
+    é possível reiniciar o SSH sem perder o controle do servidor.</p>
+</section>
+<section class="card" style="margin-top:12px"><h3>Operações recentes</h3>
+  <ul class="ops" id="operacoes" aria-live="polite"></ul></section>
+<dialog id="confirmar-op" aria-labelledby="cop-titulo">
+  <h3 id="cop-titulo">Confirmar operação</h3>
+  <p id="cop-servidor"></p>
+  <p id="cop-conseq"></p>
+  <form method="dialog"><button class="btn sec" value="nao">Cancelar</button>
+    <button class="btn" id="cop-ok" value="sim">Confirmar</button></form>
+</dialog>
 {% endblock %}
 {% block scripts %}
 <script>
 let ultimo = null, recebidoEm = 0;
+const PODE = {{ pode.servico|yesno:"true,false" }}, PAPEL = "{{ papel }}", SERVIDOR = "{{ servidor.nome }} · {{ servidor.ip }}";
+const CONSEQ = {
+  iniciar: "O serviço será iniciado. Depois o console confirma o estado e se a porta responde.",
+  parar: "O serviço será PARADO: os clientes ficam sem acesso até ele ser iniciado de novo. Isto não é o mesmo que reiniciar.",
+  reiniciar: "O serviço será parado e iniciado em seguida: as conexões abertas serão interrompidas por instantes.",
+};
+let ocupados = new Set();
+function botoes(s) {
+  if (!PODE) return h("td", {}, h("small", {class: "mudo"}, "sem permissão"));
+  const restrito = s.chave === "ssh" && PAPEL !== "administrador";
+  const b = (acao, texto, extra) => h("button", {class: "btn pequeno " + (extra || "sec"), type: "button",
+    disabled: ocupados.has(s.chave) || (restrito && acao !== "iniciar"),
+    title: restrito && acao !== "iniciar" ? "Somente o administrador controla o canal SSH" : null,
+    onclick: () => pedir(s, acao)}, texto);
+  return h("td", {}, h("span", {class: "linha"}, b("iniciar", "Iniciar"), b("parar", "Parar", "perigo"),
+    b("reiniciar", "Reiniciar")));
+}
+function pedir(s, acao) {
+  const dlg = document.getElementById("confirmar-op");
+  document.getElementById("cop-titulo").textContent = acao.toUpperCase() + " · " + s.rotulo;
+  document.getElementById("cop-servidor").textContent = "Servidor: " + SERVIDOR + " · serviço: " + s.rotulo;
+  document.getElementById("cop-conseq").textContent = CONSEQ[acao] +
+    (s.chave === "ssh" ? " O console continua no controle pelo agente, mesmo com o SSH parado." : "");
+  dlg.returnValue = "nao";
+  dlg.onclose = () => { if (dlg.returnValue === "sim") executar(s, acao); };
+  dlg.showModal();
+}
+async function executar(s, acao) {
+  ocupados.add(s.chave);
+  const idem = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9_-]/g, "");
+  try {
+    const t = await api("/api/servicos/" + s.chave + "/" + acao + "/",
+      {metodo: "POST", corpo: new URLSearchParams({idem: idem.slice(0, 64).padEnd(8, "0")})});
+    notificar("info", "Tarefa #" + t.id + " solicitada: " + acao + " " + s.rotulo);
+    await acompanhar(t.id, s, acao);
+  } catch (e) { notificar("erro", e.message); }
+  finally { ocupados.delete(s.chave); if (ultimo) for (const a of ["http", "ftp", "email", "ssh"]) linhas(ultimo, a); atualizarOperacoes(); }
+}
+async function acompanhar(id, s, acao) {
+  for (let i = 0; i < 90; i++) {
+    const t = await api("/api/tarefas/" + id + "/");
+    if (["concluida", "falha", "resultado_desconhecido"].includes(t.estado)) {
+      const tipo = {concluida: "ok", falha: "erro", resultado_desconhecido: "aviso"}[t.estado];
+      notificar(tipo, "#" + id + " " + acao + " " + s.rotulo + ": " + t.detalhe);
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  notificar("aviso", "A tarefa #" + id + " ainda está em andamento; acompanhe em Operações recentes.");
+}
+async function atualizarOperacoes() {
+  const alvo = document.getElementById("operacoes");
+  const r = await api("/api/tarefas/?tamanho=8");
+  alvo.replaceChildren();
+  if (!r.tarefas.length) { alvo.append(h("li", {class: "vazio"}, "Nenhuma operação registrada.")); return; }
+  for (const o of r.tarefas) {
+    alvo.append(h("li", {class: "op"},
+      h("div", {}, h("strong", {}, "#" + o.id + " " + o.tipo), " ", o.descricao, h("br"),
+        h("small", {}, (o.usuario ? o.usuario + " · " : "") + (o.detalhe || "") +
+          (o.duracao_ms != null ? " · " + o.duracao_ms + " ms" : ""))),
+      selo(o.estado),
+      o.estado === "resultado_desconhecido" && PODE
+        ? h("button", {class: "btn pequeno sec", type: "button", onclick: () => reconciliar(o.id)}, "Reconciliar") : null));
+  }
+}
+async function reconciliar(id) {
+  try {
+    const t = await api("/api/tarefas/" + id + "/reconciliar/", {metodo: "POST"});
+    notificar(t.estado === "concluida" ? "ok" : "aviso", "#" + id + ": " + t.detalhe);
+  } catch (e) { notificar("erro", e.message); }
+  atualizarOperacoes();
+}
+let agenteAntes = null, agenteDesde = null;
+async function sondarAgente() {
+  const el = document.getElementById("agente");
+  const r = await api("/api/agente/");
+  if (agenteAntes === null || agenteAntes !== r.disponivel) {
+    if (agenteAntes === false && r.disponivel) notificar("ok", "Agente de controle restabelecido.");
+    if (agenteAntes === true && !r.disponivel) notificar("erro", "Agente de controle indisponível: iniciar/parar/reiniciar não funcionam.");
+    agenteDesde = Date.now();
+  }
+  agenteAntes = r.disponivel;
+  el.className = "status " + (r.disponivel ? "ok" : "erro");
+  el.textContent = r.disponivel
+    ? "● Agente disponível (" + r.ms + " ms no socket local) · desde " + fmtHora(agenteDesde)
+    : "✖ Agente indisponível desde " + fmtHora(agenteDesde) + " (" + (r.erro || "sem resposta") + ")";
+}
 function linhas(d, aba) {
   const corpo = document.querySelector('[data-tabela="' + aba + '"]');
   corpo.replaceChildren();
@@ -56,7 +158,8 @@ function linhas(d, aba) {
       h("td", {}, selo(s.estado), h("br"), h("small", {}, s.detalhe)),
       h("td", {}, s.porta),
       h("td", {}, t.ok ? "✔ " + t.ms + " ms" : "✖ " + (t.erro || "banner inesperado"),
-        h("br"), h("small", {}, "há " + idade(d.agora - s.teste_em) + " · " + (t.banner || "")))));
+        h("br"), h("small", {}, "há " + idade(d.agora - s.teste_em) + " · " + (t.banner || ""))),
+      botoes(s)));
   }
 }
 function status() {
@@ -93,6 +196,8 @@ document.getElementById("btn-http").addEventListener("click", async () => {
   } catch (e) { alvo.textContent = "Falha no teste: " + e.message; notificar("erro", e.message); }
 });
 sondar(atualizar, 5000);
+sondar(sondarAgente, 5000);
+sondar(atualizarOperacoes, 3000);
 setInterval(status, 1000);
 </script>
 {% endblock %}

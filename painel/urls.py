@@ -32,4 +32,7 @@ urlpatterns = [
     path("api/auditoria/", v.api_auditoria),
     path("api/tarefas/", v.api_tarefas),
     path("api/tarefas/<int:tarefa_id>/", v.api_tarefa),
+    path("api/tarefas/<int:tarefa_id>/reconciliar/", v.api_tarefa_reconciliar),
+    path("api/servicos/<str:chave>/<str:acao>/", v.api_servico_acao),
+    path("api/agente/", v.api_agente),
 ]

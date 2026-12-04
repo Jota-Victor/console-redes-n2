@@ -49,7 +49,8 @@ def anotar(request, detalhe=None, diferenca=None):
         dados["diferenca"] = diferenca
 
 
-def registrar(request, recurso, acao, resultado, detalhe="", diferenca=None, usuario=None, perfil=None):
+def registrar(request, recurso, acao, resultado, detalhe="", diferenca=None, usuario=None, perfil=None,
+              correlacao=None):
     from .permissoes import papel  # import tardio: permissoes também importa este módulo
 
     u = getattr(request, "user", None)
@@ -66,7 +67,7 @@ def registrar(request, recurso, acao, resultado, detalhe="", diferenca=None, usu
             recurso=limpar_texto(recurso, 60),
             acao=limpar_texto(acao, 40),
             resultado=resultado,
-            correlacao=getattr(request, "correlacao", None) or uuid.uuid4().hex,
+            correlacao=correlacao or getattr(request, "correlacao", None) or uuid.uuid4().hex,
             ip_origem=meta.get("REMOTE_ADDR") or None,
             detalhe=limpar_texto(detalhe),
             diferenca=sanitizar(diferenca) if diferenca else None,
