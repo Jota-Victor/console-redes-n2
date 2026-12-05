@@ -19,7 +19,7 @@ from .models import ConfiguracaoVersao
 CATALOGO = {
     "vsftpd.max_clients": {
         "servico": "vsftpd", "aba": "ftp", "rotulo": "Máximo de clientes simultâneos (vsftpd)",
-        "unidade": "conexões", "min": 1, "max": 100, "efeito": "o serviço será reiniciado",
+        "unidade": "conexões", "min": 1, "max": 2000, "efeito": "o serviço será reiniciado",
     },
     "postfix.message_size_limit": {
         "servico": "postfix", "aba": "email", "rotulo": "Tamanho máximo de mensagem (Postfix)",

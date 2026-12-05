@@ -43,7 +43,7 @@ ID_VALIDO = re.compile(r"^[a-z0-9-]{1,40}$")
 # Parâmetros alteráveis. Não existe campo livre: só estas chaves, nestes arquivos, nestas faixas.
 PARAMETROS = {
     "vsftpd.max_clients": {
-        "servico": "vsftpd", "minimo": 1, "maximo": 100, "tipo": "chave_valor",
+        "servico": "vsftpd", "minimo": 1, "maximo": 2000, "tipo": "chave_valor",
         "arquivo": "/etc/vsftpd.conf", "chave": "max_clients", "padrao": "2000",
         "validar": None,  # o vsftpd não tem verificador de sintaxe: o valor é um inteiro dentro da faixa
         "aplicar": ("systemctl", ["restart", "vsftpd.service"]),
