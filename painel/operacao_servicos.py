@@ -118,8 +118,12 @@ for _acao in ACOES:
 
 def reconciliar(t):
     """Confere o estado real de uma tarefa 'resultado desconhecido' antes de qualquer nova tentativa."""
-    if t.estado != "resultado_desconhecido" or not t.tipo.startswith("servico."):
-        raise ErroConsole("Só tarefas de serviço com resultado desconhecido podem ser reconciliadas.", "estado_invalido")
+    if t.estado != "resultado_desconhecido" or not t.tipo.startswith(("servico.", "config.")):
+        raise ErroConsole("Só tarefas de serviço ou de configuração com resultado desconhecido podem ser reconciliadas.", "estado_invalido")
+    if t.tipo.startswith("config."):
+        from . import configuracoes  # import tardio: configuracoes também importa este módulo
+
+        return configuracoes.reconciliar(t)
     p = t.parametros
     real = agente.chamar("status", p["servico"])["estado"]
     if real == p["esperado"]:

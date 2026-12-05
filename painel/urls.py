@@ -35,4 +35,7 @@ urlpatterns = [
     path("api/tarefas/<int:tarefa_id>/reconciliar/", v.api_tarefa_reconciliar),
     path("api/servicos/<str:chave>/<str:acao>/", v.api_servico_acao),
     path("api/agente/", v.api_agente),
+    path("api/configuracoes/<str:aba>/", v.api_configuracoes),
+    path("api/configuracao/<str:parametro>/", v.api_configuracao_alterar),
+    path("api/configuracao/<str:parametro>/restaurar/", v.api_configuracao_restaurar),
 ]

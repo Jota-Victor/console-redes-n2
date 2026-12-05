@@ -15,11 +15,12 @@ from .erros import ErroConsole, ResultadoDesconhecido
 LIMITE_RESPOSTA = 65536
 
 
-def chamar(operacao, servico=None, mutante=False):
+def chamar(operacao, servico=None, mutante=False, **campos):
     cfg = settings.AGENTE
     pedido = {"op": operacao}
     if servico:
         pedido["servico"] = servico
+    pedido.update(campos)  # parametro, valor, id (operações de configuração)
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     try:
         s.settimeout(cfg["timeout"])

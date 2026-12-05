@@ -19,6 +19,7 @@ class ContaAutorizada(models.Model):
             ("enviar_email", "Pode enviar e-mail por SMTP"),
             ("alterar_hostname", "Pode alterar e restaurar o nome do servidor por SSH"),
             ("operar_servico", "Pode iniciar, parar e reiniciar serviços"),
+            ("alterar_configuracao", "Pode alterar e restaurar configurações de serviços"),
         ]
 
     def __str__(self):
@@ -131,3 +132,44 @@ class Tarefa(models.Model):
 
     def __str__(self):
         return f"#{self.pk} {self.tipo} {self.recurso} [{self.estado}]"
+
+
+class ConfiguracaoVersao(models.Model):
+    """Histórico de versões de cada configuração. Uma recusada não substitui a versão válida (atual)."""
+
+    ESTADOS = (
+        ("aplicando", "Aplicando"),
+        ("atual", "Atual"),
+        ("anterior", "Anterior"),
+        ("recusada", "Recusada na validação"),
+        ("revertida", "Revertida após falha"),
+        ("incerta", "Resultado incerto"),
+    )
+
+    parametro = models.CharField(max_length=60, db_index=True)  # ex.: ssh.MaxAuthTries
+    servico = models.CharField(max_length=30)
+    versao = models.PositiveIntegerField()
+    valor = models.CharField(max_length=40)
+    estado = models.CharField(max_length=10, choices=ESTADOS)
+    origem = models.CharField(max_length=12, default="alteracao")  # original | alteracao | restauracao
+    restaura_versao = models.PositiveIntegerField(null=True, blank=True)
+    autor = models.CharField(max_length=150)
+    perfil = models.CharField(max_length=20, blank=True)
+    criada_em = models.DateTimeField(default=timezone.now)
+    aplicada_em = models.DateTimeField(null=True, blank=True)
+    validacao = models.CharField(max_length=255, blank=True)
+    backup_id = models.CharField(max_length=40, blank=True)  # cópia do arquivo anterior, guardada pelo agente
+    tarefa_id = models.PositiveIntegerField(null=True, blank=True)
+    correlacao = models.CharField(max_length=32, blank=True)
+
+    class Meta:
+        ordering = ["-versao"]
+        constraints = [
+            models.UniqueConstraint(fields=["parametro", "versao"], name="configuracao_versao_unica"),
+            models.UniqueConstraint(  # o banco garante uma única versão válida em vigor por parâmetro
+                fields=["parametro"], condition=models.Q(estado="atual"), name="configuracao_uma_atual"
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.parametro} v{self.versao}={self.valor} [{self.estado}]"

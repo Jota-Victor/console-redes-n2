@@ -68,6 +68,69 @@ const CONSEQ = {
   reiniciar: "O serviço será parado e iniciado em seguida: as conexões abertas serão interrompidas por instantes.",
 };
 let ocupados = new Set();
+const PODE_CFG = {{ pode.configuracao|yesno:"true,false" }};
+const ESTADOS_VERSAO = {atual: ["● Atual", "ok"], anterior: ["○ Anterior", "neutro"], recusada: ["✖ Recusada", "erro"],
+  revertida: ["↩ Revertida", "aviso"], incerta: ["? Incerta", "aviso"], aplicando: ["↻ Aplicando", "info"]};
+async function carregarConfig(aba) {
+  const painel = document.querySelector('[data-painel="' + aba + '"]');
+  let alvo = painel.querySelector("[data-config]");
+  if (!alvo) { alvo = h("div", {"data-config": aba, class: "config"}); painel.append(alvo); }
+  let r;
+  try { r = await api("/api/configuracoes/" + aba + "/"); } catch (e) { alvo.replaceChildren(h("p", {class: "campo-erro"}, e.message)); return; }
+  alvo.replaceChildren();
+  for (const c of r.itens) alvo.append(blocoConfig(aba, c));
+}
+function blocoConfig(aba, c) {
+  const entrada = h("input", {type: "number", min: c.min, max: c.max, step: 1, required: true,
+    "aria-label": c.rotulo, value: c.valor_efetivo != null ? c.valor_efetivo : ""});
+  const form = h("form", {class: "linha"}, entrada, h("span", {class: "mudo"}, "faixa " + c.min + " a " + c.max + " " + c.unidade),
+    h("button", {class: "btn pequeno", type: "submit"}, "Aplicar"));
+  form.addEventListener("submit", (ev) => { ev.preventDefault(); pedirConfig(aba, c, entrada.value.trim()); });
+  const linhasHist = c.historico.map((v) => h("tr", {},
+    h("td", {}, "v" + v.versao), h("td", {}, v.valor),
+    h("td", {}, h("span", {class: "selo " + (ESTADOS_VERSAO[v.estado] || ["", "neutro"])[1]}, (ESTADOS_VERSAO[v.estado] || [v.estado])[0])),
+    h("td", {}, v.origem + (v.restaura_versao ? " de v" + v.restaura_versao : "")),
+    h("td", {}, v.autor), h("td", {}, fmtData(v.criada_em)), h("td", {}, h("small", {}, v.validacao || "")),
+    h("td", {}, PODE_CFG && (v.estado === "anterior")
+      ? h("button", {class: "btn pequeno sec", type: "button", onclick: () => pedirRestauracao(aba, c, v)}, "Restaurar") : "")));
+  return h("div", {style: "margin-top:14px"},
+    h("h3", {}, "Configuração · " + c.rotulo),
+    h("p", {}, "Valor em vigor: ", h("strong", {}, c.valor_efetivo != null ? c.valor_efetivo + " " + c.unidade : "indisponível"),
+      c.versao_atual ? " (versão " + c.versao_atual + ")" : "", c.erro ? h("span", {class: "campo-erro"}, " · " + c.erro) : ""),
+    PODE_CFG ? form : h("p", {class: "mudo"}, "Somente o administrador altera configurações."),
+    h("div", {class: "rolagem"}, h("table", {},
+      h("thead", {}, h("tr", {}, ...["Versão", "Valor", "Estado", "Origem", "Autor", "Quando", "Validação", ""].map((t) => h("th", {}, t)))),
+      h("tbody", {}, ...linhasHist))));
+}
+function confirmarGenerico(titulo, servidor, conseq, aoConfirmar) {
+  const dlg = document.getElementById("confirmar-op");
+  document.getElementById("cop-titulo").textContent = titulo;
+  document.getElementById("cop-servidor").textContent = servidor;
+  document.getElementById("cop-conseq").textContent = conseq;
+  dlg.returnValue = "nao";
+  dlg.onclose = () => { if (dlg.returnValue === "sim") aoConfirmar(); };
+  dlg.showModal();
+}
+function pedirConfig(aba, c, valor) {
+  confirmarGenerico("ALTERAR · " + c.rotulo, "Servidor: " + SERVIDOR + " · parâmetro " + c.parametro,
+    "Valor: " + (c.valor_efetivo ?? "?") + " → " + valor + " " + c.unidade + ". Será feita uma cópia da configuração atual, a nova será validada e " +
+    c.efeito + ". Se a verificação falhar, a anterior é restaurada automaticamente.",
+    () => enviarConfig(aba, c, "/api/configuracao/" + c.parametro + "/", {valor}));
+}
+function pedirRestauracao(aba, c, v) {
+  confirmarGenerico("RESTAURAR · " + c.rotulo, "Servidor: " + SERVIDOR + " · parâmetro " + c.parametro,
+    "A versão " + v.versao + " (valor " + v.valor + ") voltará a valer como uma NOVA versão: " + c.efeito + ", com a mesma validação.",
+    () => enviarConfig(aba, c, "/api/configuracao/" + c.parametro + "/restaurar/", {versao: String(v.versao)}));
+}
+async function enviarConfig(aba, c, url, campos) {
+  const idem = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9_-]/g, "");
+  try {
+    const t = await api(url, {metodo: "POST", corpo: new URLSearchParams({...campos, idem: idem.slice(0, 64).padEnd(8, "0")})});
+    notificar("info", "Tarefa #" + t.id + " solicitada: " + c.rotulo);
+    await acompanhar(t.id, {rotulo: c.rotulo}, "configuração");
+  } catch (e) { notificar("erro", e.message); }
+  carregarConfig(aba); atualizarOperacoes();
+}
 function botoes(s) {
   if (!PODE) return h("td", {}, h("small", {class: "mudo"}, "sem permissão"));
   const restrito = s.chave === "ssh" && PAPEL !== "administrador";
@@ -196,6 +259,7 @@ document.getElementById("btn-http").addEventListener("click", async () => {
   } catch (e) { alvo.textContent = "Falha no teste: " + e.message; notificar("erro", e.message); }
 });
 sondar(atualizar, 5000);
+for (const a of ["ftp", "email", "ssh"]) carregarConfig(a);
 sondar(sondarAgente, 5000);
 sondar(atualizarOperacoes, 3000);
 setInterval(status, 1000);

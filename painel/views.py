@@ -10,7 +10,7 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import auditoria, operacao_servicos, tarefas
+from . import auditoria, configuracoes, operacao_servicos, tarefas
 from .integracao import agente, correio, ftp, logs, metricas, operacoes, servicos, ssh
 from .integracao.erros import ErroConsole
 from .models import AlteracaoHostname, EventoAuditoria, Tarefa
@@ -543,3 +543,43 @@ def api_agente(request):
     r = agente.ping()
     r.update(instante=servicos.agora_iso(), medido="ida e volta do socket Unix local do agente")
     return JsonResponse(r)
+
+
+# --- Configurações versionadas ---------------------------------------------------------------------
+@exige()
+@require_GET
+def api_configuracoes(request, aba):
+    if aba not in configuracoes.ABAS:
+        return JsonResponse({"erro": "nao_encontrada", "mensagem": "Aba desconhecida."}, status=404)
+    return JsonResponse({"itens": configuracoes.listar(aba)})
+
+
+@exige("painel.alterar_configuracao", recurso="configuracao", acao="solicitar")
+@require_POST
+def api_configuracao_alterar(request, parametro):
+    valor = request.POST.get("valor", "")
+    auditoria.anotar(request, f"{parametro[:60]} = {valor[:12]}")
+    try:
+        t, criada = configuracoes.solicitar(request.user, papel(request.user), parametro, valor, request.POST.get("idem", ""))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"{parametro} = {valor[:12]} → tarefa #{t.id}" + ("" if criada else " (repetição ignorada)"))
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+@exige("painel.alterar_configuracao", recurso="configuracao", acao="restaurar")
+@require_POST
+def api_configuracao_restaurar(request, parametro):
+    try:
+        versao = int(request.POST.get("versao", ""))
+    except ValueError:
+        return JsonResponse({"erro": "versao_invalida", "mensagem": "Informe o número da versão."}, status=400)
+    auditoria.anotar(request, f"{parametro[:60]} → versão {versao}")
+    try:
+        t, criada = configuracoes.solicitar_restauracao(
+            request.user, papel(request.user), parametro, versao, request.POST.get("idem", "")
+        )
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"{parametro} → versão {versao} → tarefa #{t.id}")
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)

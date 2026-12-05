@@ -2,7 +2,8 @@ from django.contrib.auth.models import Group, Permission
 from django.core.management.base import BaseCommand
 
 PERFIS = {
-    "administrador": ["enviar_arquivo", "enviar_email", "alterar_hostname", "operar_servico"],
+    "administrador": ["enviar_arquivo", "enviar_email", "alterar_hostname", "operar_servico",
+                      "alterar_configuracao"],
     "operador": ["enviar_arquivo", "enviar_email", "operar_servico"],
     "leitor": [],
 }

@@ -7,12 +7,13 @@ Type=simple
 ExecStart=/usr/bin/python3 /usr/local/sbin/console-agente
 RuntimeDirectory=console-agente
 RuntimeDirectoryMode=0750
+StateDirectory=console-agente
+StateDirectoryMode=0700
 Restart=always
 RestartSec=2
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectHome=yes
-ProtectSystem=full
 
 [Install]
 WantedBy=multi-user.target
