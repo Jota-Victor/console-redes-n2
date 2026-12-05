@@ -4,13 +4,14 @@ import re
 from datetime import datetime, timedelta
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.contrib.auth import views as auth_views
 from django.http import FileResponse, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import auditoria, configuracoes, operacao_servicos, tarefas
+from . import auditoria, configuracoes, limite_login, operacao_servicos, tarefas, usuarios
 from .integracao import agente, correio, ftp, logs, metricas, operacoes, servicos, ssh
 from .integracao.erros import ErroConsole
 from .models import AlteracaoHostname, EventoAuditoria, Tarefa
@@ -32,8 +33,10 @@ SUFIXOS_502 = (
 def _status(codigo):
     if codigo.startswith("nao_encontrad"):
         return 404
-    if codigo == "ocupado":
-        return 409  # outra operação já ocupa o recurso
+    if codigo in ("ocupado", "usuario_existe"):
+        return 409  # outra operação já ocupa o recurso / nome já usado
+    if codigo in ("protegido", "proprio_usuario"):
+        return 403
     if codigo == "limite":
         return 429
     if codigo.endswith(SUFIXOS_502) or codigo == "copia":
@@ -57,6 +60,17 @@ def _usuario(request):
 class Entrar(auth_views.LoginView):
     template_name = "painel/login.html"
     redirect_authenticated_user = True
+
+    def post(self, request, *args, **kwargs):
+        usuario, origem = request.POST.get("username", ""), limite_login.ip(request)
+        resta = limite_login.segundos_bloqueado(usuario, origem)
+        if resta:  # bloqueado: nem tenta autenticar, mesmo que a senha esteja certa (sem pista de conta)
+            auditoria.registrar(request, "sessao", "login", "negado", "bloqueado por excesso de tentativas",
+                                usuario=limite_login.nome(usuario), perfil="-")
+            contexto = self.get_context_data(form=self.get_form_class()(request=request),
+                                             bloqueado_min=max(1, -(-resta // 60)))
+            return self.render_to_response(contexto, status=429)
+        return super().post(request, *args, **kwargs)
 
 
 @exige()
@@ -583,3 +597,58 @@ def api_configuracao_restaurar(request, parametro):
         return _erro(e)
     auditoria.anotar(request, f"{parametro} → versão {versao} → tarefa #{t.id}")
     return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+# --- Usuários (somente administrador) ------------------------------------------------------------
+@exige(perfis=("administrador",))
+def pagina_usuarios(request):
+    return render(request, "painel/usuarios.html", {"pagina": "usuarios"})
+
+
+@exige(perfis=("administrador",), recurso="usuarios", acao="listar")
+@require_GET
+def api_usuarios(request):
+    return JsonResponse({"usuarios": usuarios.listar(), "perfis": list(usuarios.PAPEIS),
+                         "contas_disponiveis": sorted(settings.CONTAS_EMAIL)})
+
+
+@exige(perfis=("administrador",), recurso="usuarios", acao="criar")
+@require_POST
+def api_usuario_criar(request):
+    p = request.POST
+    auditoria.anotar(request, f"usuario={p.get('username', '')[:32]} perfil={p.get('perfil', '')[:15]}")
+    try:
+        u = usuarios.criar(p.get("username"), p.get("perfil"), p.get("senha"), p.getlist("contas"))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"usuario={u.username}", {"perfil": {"de": None, "para": papel(u)},
+                                                          "contas": {"de": [], "para": sorted(p.getlist("contas"))}})
+    return JsonResponse(usuarios.como_dict(u), status=201)
+
+
+@exige(perfis=("administrador",), recurso="usuarios", acao="alterar")
+@require_POST
+def api_usuario_alterar(request, uid):
+    alvo = get_user_model().objects.filter(pk=uid).first()
+    if alvo is None:
+        return JsonResponse({"erro": "nao_encontrado", "mensagem": "Usuário não encontrado."}, status=404)
+    acao, valor = request.POST.get("acao", ""), request.POST.get("valor", "")
+    auditoria.anotar(request, f"usuario={alvo.username} acao={acao[:12]}")
+    try:
+        if acao == "perfil":
+            diferenca = usuarios.alterar_perfil(request.user, alvo, valor)
+        elif acao == "ativo":
+            diferenca = usuarios.alterar_ativo(request.user, alvo, valor == "1")
+        elif acao == "contas":
+            diferenca = usuarios.alterar_contas(request.user, alvo, [c for c in valor.split(",") if c])
+        elif acao == "senha":
+            usuarios.redefinir_senha(request.user, alvo, valor)
+            diferenca = None  # a senha nunca vai para a auditoria
+        elif acao == "desbloquear":
+            diferenca = {"bloqueios": {"removidos": usuarios.desbloquear(alvo)}}
+        else:
+            return JsonResponse({"erro": "acao_invalida", "mensagem": "Ação desconhecida."}, status=400)
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"usuario={alvo.username} acao={acao}", diferenca)
+    return JsonResponse(usuarios.como_dict(get_user_model().objects.get(pk=alvo.pk)))

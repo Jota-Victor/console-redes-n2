@@ -13,6 +13,7 @@ urlpatterns = [
     path("email/", v.pagina_email, name="email"),
     path("ssh/", v.pagina_ssh, name="ssh"),
     path("auditoria/", v.pagina_auditoria, name="auditoria"),
+    path("usuarios/", v.pagina_usuarios, name="usuarios"),
     path("logs/", v.pagina_logs, name="logs"),
     # API JSON (usada pelo JavaScript das páginas)
     path("api/visao-geral/", v.api_visao_geral),
@@ -30,6 +31,9 @@ urlpatterns = [
     path("api/ssh/hostname/restaurar/", v.api_ssh_hostname_restaurar),
     path("api/logs/", v.api_logs),
     path("api/auditoria/", v.api_auditoria),
+    path("api/usuarios/", v.api_usuarios),
+    path("api/usuarios/novo/", v.api_usuario_criar),
+    path("api/usuarios/<int:uid>/", v.api_usuario_alterar),
     path("api/tarefas/", v.api_tarefas),
     path("api/tarefas/<int:tarefa_id>/", v.api_tarefa),
     path("api/tarefas/<int:tarefa_id>/reconciliar/", v.api_tarefa_reconciliar),

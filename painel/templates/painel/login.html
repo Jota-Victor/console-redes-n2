@@ -13,6 +13,8 @@
   {% if request.GET.expirada %}<div class="alerta aviso" role="alert">Sua sessão expirou. Entre
     novamente.</div>{% endif %}
   {% if request.GET.saiu %}<div class="alerta ok" role="status">Você saiu do console.</div>{% endif %}
+  {% if bloqueado_min %}<div class="alerta erro" role="alert">Muitas tentativas de entrada. Tente novamente
+    em cerca de {{ bloqueado_min }} minuto(s).</div>{% endif %}
   {% if form.errors %}<div class="alerta erro" role="alert">Usuário ou senha inválidos. Confira e tente
     novamente.</div>{% endif %}
   <form method="post">

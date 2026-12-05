@@ -351,6 +351,20 @@ class ConfiguracoesDoConsoleTestes(TestCase):
         self.assertEqual(v[2].estado, "anterior")
         self.assertEqual(self.a.ler("etc/postfix/main.cf").count("message_size_limit"), 1)
 
+    def test_restaurar_a_versao_original_do_vsftpd_valor_padrao_2000(self):
+        # regressão: o valor original (2000, padrão do vsftpd) precisa estar dentro da faixa editável
+        self.alterar("vsftpd.max_clients", "50")
+        self.assertIn("max_clients=50", self.a.ler("etc/vsftpd.conf"))
+        t, _ = configuracoes.solicitar_restauracao(self.adm, "administrador", "vsftpd.max_clients", 1)
+        self.assertEqual(t.estado, "concluida", t.detalhe)
+        self.assertIn("max_clients=2000", self.a.ler("etc/vsftpd.conf"))
+        self.assertEqual(self.versoes("vsftpd.max_clients")[3].valor, "2000")
+
+    def test_valores_originais_de_todos_os_parametros_cabem_na_faixa(self):
+        for parametro, original in (("vsftpd.max_clients", 2000), ("postfix.message_size_limit", 10240000),
+                                    ("dovecot.mail_max_userip_connections", 10), ("ssh.MaxAuthTries", 6)):
+            self.assertEqual(configuracoes.validar_valor(parametro, original), original)
+
     def test_so_restaura_versao_que_ja_esteve_em_vigor(self):
         configuracoes.garantir_base("ssh.MaxAuthTries")
         self.a.marcar("invalido-sshd")

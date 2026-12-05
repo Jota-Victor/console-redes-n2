@@ -173,3 +173,15 @@ class ConfiguracaoVersao(models.Model):
 
     def __str__(self):
         return f"{self.parametro} v{self.versao}={self.valor} [{self.estado}]"
+
+
+class TentativaLogin(models.Model):
+    """Contador de falhas de login por (usuário, origem) e por origem; guarda o bloqueio temporário."""
+
+    chave = models.CharField(max_length=200, unique=True)  # "u:<usuario>|<ip>" ou "ip:<ip>"
+    falhas = models.PositiveIntegerField(default=0)
+    primeira_em = models.DateTimeField(default=timezone.now)
+    bloqueado_ate = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.chave}: {self.falhas}"

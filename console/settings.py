@@ -52,6 +52,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "painel.sessao.ExpiracaoSessaoMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -102,8 +103,16 @@ STORAGES = {
 
 # --- Sessão e cookies --------------------------------------------------------
 HTTPS = env_bool("CONSOLE_HTTPS", False)
-SESSION_COOKIE_AGE = int(env("CONSOLE_SESSAO_SEGUNDOS", 1800))  # 30 min sem uso
-SESSION_SAVE_EVERY_REQUEST = True  # renova o prazo a cada requisição
+# Expiração: por inatividade (só conta ação do usuário, não a atualização automática da tela) e absoluta.
+SESSAO_OCIOSA_S = int(env("CONSOLE_SESSAO_OCIOSA_S", env("CONSOLE_SESSAO_SEGUNDOS", 900)))  # 15 min
+SESSAO_ABSOLUTA_S = int(env("CONSOLE_SESSAO_ABSOLUTA_S", 28800))  # 8 h
+SESSION_COOKIE_AGE = SESSAO_ABSOLUTA_S
+SESSION_SAVE_EVERY_REQUEST = False  # renovar a cada requisição manteria viva a sessão da tela que só atualiza sozinha
+# Limite de tentativas de login (por usuário+origem e por origem)
+LOGIN_MAX_FALHAS = int(env("CONSOLE_LOGIN_MAX_FALHAS", 5))
+LOGIN_MAX_FALHAS_ORIGEM = int(env("CONSOLE_LOGIN_MAX_FALHAS_ORIGEM", 20))
+LOGIN_JANELA_S = int(env("CONSOLE_LOGIN_JANELA_S", 900))
+LOGIN_BLOQUEIO_S = int(env("CONSOLE_LOGIN_BLOQUEIO_S", 900))
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"

@@ -6,4 +6,4 @@ class PainelConfig(AppConfig):
     name = "painel"
 
     def ready(self):
-        from . import auditoria, configuracoes, operacao_servicos  # noqa: F401  (sinais e executores de tarefas)
+        from . import auditoria, configuracoes, limite_login, operacao_servicos, sessao  # noqa: F401  (sinais e executores)

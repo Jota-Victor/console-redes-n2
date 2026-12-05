@@ -1,0 +1,140 @@
+{% extends "painel/base.html" %}
+{% block titulo %}Usuários{% endblock %}
+{% block conteudo %}
+<h2>Usuários · {{ servidor.nome }}</h2>
+<p class="mudo">Somente o administrador cria usuários e atribui perfis. Todas as alterações são auditadas;
+  senhas nunca aparecem na auditoria.</p>
+<section class="card">
+  <p class="linha"><button class="btn" id="btn-novo" type="button">Novo usuário</button>
+    <span class="mudo" id="meta-usr" role="status">Carregando…</span></p>
+  <p class="campo-erro" id="erro-usr" role="alert"></p>
+  <div class="rolagem">
+    <table>
+      <thead><tr><th>Usuário</th><th>Perfil</th><th>Estado</th><th>Contas de e-mail</th><th>Último acesso</th><th></th></tr></thead>
+      <tbody id="corpo-usr"></tbody>
+    </table>
+  </div>
+</section>
+
+<dialog id="dlg-novo" aria-labelledby="novo-titulo">
+  <h3 id="novo-titulo">Novo usuário</h3>
+  <form id="form-novo">
+    <label for="n-user">Usuário</label><input id="n-user" type="text" maxlength="32" required autocomplete="off">
+    <label for="n-perfil">Perfil</label><select id="n-perfil"></select>
+    <label for="n-senha">Senha inicial</label><input id="n-senha" type="password" autocomplete="new-password" required>
+    <fieldset><legend>Contas de e-mail de teste</legend><div id="n-contas"></div></fieldset>
+    <p class="campo-erro" id="erro-novo" role="alert"></p>
+    <p><button class="btn sec" type="button" data-fechar>Cancelar</button> <button class="btn" type="submit">Criar</button></p>
+  </form>
+</dialog>
+
+<dialog id="dlg-edit" aria-labelledby="edit-titulo">
+  <h3 id="edit-titulo">Editar usuário</h3>
+  <form id="form-edit">
+    <label for="e-perfil">Perfil</label><select id="e-perfil"></select>
+    <label><input type="checkbox" id="e-ativo"> Conta ativa</label>
+    <fieldset><legend>Contas de e-mail de teste</legend><div id="e-contas"></div></fieldset>
+    <p class="campo-erro" id="erro-edit" role="alert"></p>
+    <p><button class="btn sec" type="button" data-fechar>Fechar</button> <button class="btn" type="submit">Salvar</button></p>
+  </form>
+  <hr>
+  <form id="form-senha">
+    <label for="e-senha">Redefinir senha</label>
+    <input id="e-senha" type="password" autocomplete="new-password">
+    <p><button class="btn sec pequeno" type="submit">Redefinir senha</button>
+      <button class="btn sec pequeno" type="button" id="btn-desbloquear">Desbloquear login</button></p>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+let dados = null, alvo = null;
+const euMesmo = "{{ request.user.username }}";
+const caixas = (id, contas, marcadas) => {
+  const el = document.getElementById(id); el.replaceChildren();
+  for (const c of contas) {
+    const cb = h("input", {type: "checkbox", value: c}); cb.checked = marcadas.includes(c);
+    el.append(h("label", {style: "display:block"}, cb, " " + c));
+  }
+};
+const marcadas = (id) => [...document.querySelectorAll("#" + id + " input:checked")].map((c) => c.value);
+
+async function carregar() {
+  mostrarErroCampo("erro-usr", "");
+  try { dados = await api("/api/usuarios/"); } catch (e) { mostrarErroCampo("erro-usr", e.message); return; }
+  const corpo = document.getElementById("corpo-usr"); corpo.replaceChildren();
+  for (const u of dados.usuarios) {
+    corpo.append(h("tr", {},
+      h("td", {}, u.username + (u.username === euMesmo ? " (você)" : "")),
+      h("td", {}, u.perfil + (u.superusuario ? " · superusuário" : "")),
+      h("td", {}, h("span", {class: "selo " + (u.ativo ? "ok" : "neutro")}, u.ativo ? "● Ativo" : "○ Desativado"),
+        u.bloqueado ? h("span", {class: "selo aviso"}, "⊘ Login bloqueado") : null),
+      h("td", {}, u.contas.join(", ") || "—"), h("td", {}, fmtData(u.ultimo_login)),
+      h("td", {}, h("button", {class: "btn pequeno sec", type: "button", onclick: () => editar(u)}, "Editar"))));
+  }
+  document.getElementById("meta-usr").textContent = dados.usuarios.length + " usuário(s)";
+}
+function opcoes(sel, perfis, atual) {
+  sel.replaceChildren(...perfis.map((p) => h("option", {value: p, selected: p === atual}, p)));
+}
+document.getElementById("btn-novo").addEventListener("click", () => {
+  opcoes(document.getElementById("n-perfil"), dados.perfis, "leitor");
+  caixas("n-contas", dados.contas_disponiveis, []);
+  document.getElementById("form-novo").reset(); mostrarErroCampo("erro-novo", "");
+  document.getElementById("dlg-novo").showModal();
+});
+document.getElementById("form-novo").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); mostrarErroCampo("erro-novo", "");
+  const corpo = new URLSearchParams({username: document.getElementById("n-user").value,
+    perfil: document.getElementById("n-perfil").value, senha: document.getElementById("n-senha").value});
+  for (const c of marcadas("n-contas")) corpo.append("contas", c);
+  try {
+    const u = await api("/api/usuarios/novo/", {metodo: "POST", corpo});
+    document.getElementById("dlg-novo").close(); notificar("ok", "Usuário " + u.username + " criado.");
+    document.getElementById("n-senha").value = ""; carregar();
+  } catch (e) { mostrarErroCampo("erro-novo", e.message); }
+});
+function editar(u) {
+  alvo = u;
+  document.getElementById("edit-titulo").textContent = "Editar · " + u.username;
+  const travado = u.superusuario || u.username === euMesmo;  // o servidor também recusa
+  opcoes(document.getElementById("e-perfil"), dados.perfis, u.perfil);
+  document.getElementById("e-perfil").disabled = travado;
+  const ativo = document.getElementById("e-ativo"); ativo.checked = u.ativo; ativo.disabled = travado;
+  caixas("e-contas", dados.contas_disponiveis, u.contas);
+  document.getElementById("e-senha").value = ""; mostrarErroCampo("erro-edit", "");
+  document.getElementById("btn-desbloquear").disabled = !u.bloqueado;
+  document.getElementById("dlg-edit").showModal();
+}
+async function acao(acao, valor) {
+  return api("/api/usuarios/" + alvo.id + "/", {metodo: "POST", corpo: new URLSearchParams({acao, valor})});
+}
+document.getElementById("form-edit").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); mostrarErroCampo("erro-edit", "");
+  try {
+    const perfil = document.getElementById("e-perfil").value, ativo = document.getElementById("e-ativo").checked;
+    const contas = marcadas("e-contas");
+    if (!document.getElementById("e-perfil").disabled && perfil !== alvo.perfil) await acao("perfil", perfil);
+    if (!document.getElementById("e-ativo").disabled && ativo !== alvo.ativo) await acao("ativo", ativo ? "1" : "0");
+    if (contas.join() !== alvo.contas.join()) await acao("contas", contas.join());
+    document.getElementById("dlg-edit").close(); notificar("ok", "Usuário " + alvo.username + " atualizado."); carregar();
+  } catch (e) { mostrarErroCampo("erro-edit", e.message); }
+});
+document.getElementById("form-senha").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); mostrarErroCampo("erro-edit", "");
+  const senha = document.getElementById("e-senha").value;
+  if (!senha) { mostrarErroCampo("erro-edit", "Digite a nova senha."); return; }
+  try {
+    await acao("senha", senha); document.getElementById("e-senha").value = "";
+    notificar("ok", "Senha de " + alvo.username + " redefinida; as sessões abertas dessa conta foram encerradas.");
+  } catch (e) { mostrarErroCampo("erro-edit", e.message); }
+});
+document.getElementById("btn-desbloquear").addEventListener("click", async () => {
+  try { await acao("desbloquear", ""); notificar("ok", "Login de " + alvo.username + " desbloqueado.");
+    document.getElementById("dlg-edit").close(); carregar(); }
+  catch (e) { mostrarErroCampo("erro-edit", e.message); }
+});
+document.querySelectorAll("[data-fechar]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+carregar();
+</script>
+{% endblock %}

@@ -21,6 +21,8 @@
     <a href="{% url 'logs' %}" {% if pagina == 'logs' %}aria-current="page"{% endif %}>Logs técnicos</a>
     {% if papel == 'administrador' or papel == 'operador' %}<a href="{% url 'auditoria' %}"
       {% if pagina == 'auditoria' %}aria-current="page"{% endif %}>Auditoria</a>{% endif %}
+    {% if papel == 'administrador' %}<a href="{% url 'usuarios' %}"
+      {% if pagina == 'usuarios' %}aria-current="page"{% endif %}>Usuários</a>{% endif %}
     <span class="desativado" aria-disabled="true">Novos serviços <em>Parte 2</em></span>
   </nav>
   <header class="topo">
