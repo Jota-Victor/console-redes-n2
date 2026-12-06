@@ -181,7 +181,7 @@ cd /opt/console/app && git add -A && git status --short | head -20
 Confira que **não** aparece `CHECKPOINT`, `segredo`, `.env` nem `*.sqlite3` na lista. Se aparecer, **pare**.
 
 ```bash
-git commit -m "Fase 7: DNS, DHCP, laboratorio virtual, QoS exclusivo, documentacao e guias" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QEYe7FSrqFvxqcY4Ta8bdT"
+git commit -m "Fase 7: DNS, DHCP, laboratorio virtual, QoS exclusivo, documentacao e guias"
 ```
 
 ```bash
@@ -1003,7 +1003,7 @@ cd /opt/console/app && git add -A && git status --short | head -30
 Confira de novo que **não** há `CHECKPOINT`, `segredo`, `.env` ou `*.sqlite3`.
 
 ```bash
-git commit -m "Evidencias dos testes de aceitacao e resultados do experimento de QoS" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QEYe7FSrqFvxqcY4Ta8bdT"
+git commit -m "Evidencias dos testes de aceitacao e resultados do experimento de QoS"
 ```
 
 ```bash

@@ -351,7 +351,7 @@ LAB = {
     "prazo_desligar_s": 90,
     "intervalo_sondagem_s": 4,
     "catalogo_semente": {
-        "imagem": {"nome": "Linux Desktop (Xfce + xrdp)", "versao": "v1", "vm_base": "BASE-LINUX-v1", "sistema": "Ubuntu 25.04 + Xfce + xrdp",
+        "imagem": {"nome": "Linux Desktop (Xfce + xrdp)", "versao": "v1", "vm_base": "BASE-LINUX-v1", "sistema": "Ubuntu 26.04 LTS + Xfce + xrdp",
                    "disco_gib": 12, "porta_remota": 3389},
         "perfis": [
             {"nome": "leve", "vcpus": 1, "memoria_mib": 1024, "descricao": "1 vCPU · 1 GiB (cabe com Debian e Ubuntu ligados)"},

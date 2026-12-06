@@ -95,6 +95,7 @@ class AmbienteRede:
         cfg = ag.Configuracao()
         cfg.socket, cfg.raiz, cfg.backups = os.path.join(self.d, "agente.sock"), self.raiz, os.path.join(self.d, "backups")
         cfg.estado_dir, cfg.timeout_acao = os.path.join(self.d, "estado-agente"), 5
+        cfg.dhcp_usuario_teste = ""  # os binários falsos ficam em /tmp do usuário do teste: não trocar de usuário
         modelos = {"systemctl": SYSTEMCTL, "kea-dhcp4": KEA, "ip": IP, "ss": SS, "tc": TC}
         for nome, modelo in modelos.items():
             caminho = os.path.join(self.d, "bin", nome)

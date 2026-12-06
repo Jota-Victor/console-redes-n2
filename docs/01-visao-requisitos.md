@@ -19,7 +19,7 @@ reduzindo erro de operação e tornando cada ação reproduzível e auditável.
 | **Acrescentado na N2** | DNS (BIND9) · DHCP (Kea) · Laboratório virtual (VirtualBox + agente no host Windows) · QoS (tc/HTB) · tarefas persistentes com reconciliação · auditoria ampliada |
 | **Fora do escopo (limites assumidos)** | Alta disponibilidade, vários hosts de virtualização, capacidade para uma turma inteira, QoS das sessões do laboratório, IPv6, DNSSEC próprio, DHCP com failover |
 
-**Restrições:** ambiente de laboratório (1 notebook Windows 11 com 9,8 GiB de RAM e VirtualBox 7.2.8; Debian 13 e Ubuntu 25.04 em VMs);
+**Restrições:** ambiente de laboratório (1 notebook Windows 11 com 9,8 GiB de RAM e VirtualBox 7.2.8; Debian 13 e Ubuntu 26.04 LTS em VMs);
 sem Internet no Ubuntu-Cliente; console acessado pela rede interna `lab`; sem segredos no repositório.
 
 ## 1.3 Requisitos funcionais

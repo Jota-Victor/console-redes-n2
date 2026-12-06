@@ -58,7 +58,8 @@ chmod 0644 /etc/kea/kea-dhcp4.conf
 install -d -m 0750 /var/lib/kea
 if getent passwd _kea >/dev/null; then chown -R _kea:_kea /var/lib/kea; fi
 
-kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
+# O perfil AppArmor do kea-dhcp4 (Debian 13) impede o root de abrir /etc/kea (dono _kea, 0750): o teste roda como _kea.
+if getent passwd _kea >/dev/null; then runuser -u _kea -- kea-dhcp4 -t /etc/kea/kea-dhcp4.conf; else kea-dhcp4 -t /etc/kea/kea-dhcp4.conf; fi
 
 # habilita no boot, mas NÃO inicia agora: quem coloca no ar é o console, com a configuração validada e conferida
 systemctl enable kea-dhcp4-server.service

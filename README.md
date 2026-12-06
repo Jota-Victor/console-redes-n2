@@ -66,7 +66,7 @@ Nada disso substitui os testes no ambiente real (níveis B e C): ver [`docs/05-t
 ## Versões
 
 Debian 13 · Python 3.13 · Django 5.2.18 (todas as dependências fixadas em [`requirements.txt`](requirements.txt)) · BIND9 · Kea DHCPv4 2.x · `iproute2` (`tc`) ·
-VirtualBox 7.2.8 e Python ≥ 3.9 no Windows 11 · Ubuntu 25.04 (cliente e imagem-base) com Xfce + xrdp.
+VirtualBox 7.2.8 e Python ≥ 3.9 no Windows 11 · Ubuntu 26.04 LTS (cliente e imagem-base) com Xfce + xrdp.
 
 ## Segurança
 

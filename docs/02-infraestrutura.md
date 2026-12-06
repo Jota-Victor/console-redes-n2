@@ -18,7 +18,7 @@ flowchart LR
         SVC["Apache · vsftpd · Postfix · Dovecot · sshd<br/>BIND9 :53 · Kea DHCP :67"]
         CON -->|"socket + SO_PEERCRED"| AGR --> SVC
       end
-      UBU["Ubuntu-Cliente (25.04)<br/>navegador · dig · xfreerdp · qos_medidor"]
+      UBU["Ubuntu-Cliente (26.04 LTS)<br/>navegador · dig · xfreerdp · qos_medidor"]
       CL["Clones LAB-XXXXXXXX<br/>Xfce + xrdp :3389"]
     end
   end
@@ -55,7 +55,7 @@ flowchart LR
 | Item | Computador físico | Debian-Servidor | Ubuntu-Cliente | Clones `LAB-*` (por instância) | Base `BASE-LINUX-v1` |
 |---|---|---|---|---|---|
 | Papel | VirtualBox, agente, fornece recursos | console, API, banco, tarefas, DNS, DHCP, QoS, serviços da N1 | cliente de teste: navegador, `dig`, RDP, medidor | desktop individual | modelo versionado (desligada) |
-| Sistema | Windows 11, usuário `jvito` | Debian 13 (trixie), kernel 6.12.x | Ubuntu 25.04 (desktop, usuário `vboxuser`) | Ubuntu 25.04 + Xfce + xrdp | clone preparado do Ubuntu-Cliente |
+| Sistema | Windows 11, usuário `jvito` | Debian 13 (trixie), kernel 6.12.x | Ubuntu 26.04 LTS (desktop, usuário `vboxuser`) | Ubuntu 26.04 LTS + Xfce + xrdp | clone preparado do Ubuntu-Cliente |
 | vCPU | **«coletar»** | **«coletar»** | **«coletar»** | 1 (leve) ou 2 (padrão) | herdado; o agente reconfigura no clone |
 | RAM | ~9,8 GiB | 2048 MiB | 4096 MiB | 1024 ou 2048 MiB | herdada |
 | Disco | **«coletar»** | ~19 GiB | 25 GiB | copia a base (reserva de 12 GiB por instância) | 25 GiB virtuais |
@@ -112,7 +112,7 @@ flowchart TD
 1. **Debian-Servidor:** criar VM (Debian 64-bit, 2 GiB, 20 GiB); instalar Debian 13 mínimo + SSH; placa 1 NAT com redirecionamento
    `127.0.0.1:2222 → 22`; placa 2 rede interna `lab`; configurar `enp0s8` como `192.168.100.10/24`; instalar e configurar os serviços da N1
    (Apache, vsftpd, Postfix, Dovecot) conforme o roteiro da N1; depois seguir `docs/guia-execucao.md` (console, agente, DNS, DHCP, host-only).
-2. **Ubuntu-Cliente:** criar VM (Ubuntu 64-bit, 4 GiB, 25 GiB); instalar Ubuntu 25.04 desktop (usuário `vboxuser`); placa 1 rede interna `lab`;
+2. **Ubuntu-Cliente:** criar VM (Ubuntu 64-bit, 4 GiB, 25 GiB); instalar Ubuntu 26.04 LTS desktop (usuário `vboxuser`); placa 1 rede interna `lab`;
    importar o certificado do console; guardar a chave SSH usada para entrar no Debian.
 3. **Windows:** instalar VirtualBox 7.2.8 e Python 3.9+; `configurar-hostonly.ps1`, `instalar-agente.ps1`, `criar-base.ps1` (guia, seções 4–7).
 4. **Preservar o acesso pelo console da VM** antes de qualquer mudança de rede (a janela do VirtualBox continua funcionando sem rede).

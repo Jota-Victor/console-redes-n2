@@ -1,7 +1,9 @@
 """DHCP do console: agente real + Kea/systemctl/ip/ss de mentira (painel/tests/ambiente_rede.py)."""
 
 import json
+import pwd
 import time
+from unittest import mock
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -9,6 +11,7 @@ from django.contrib.auth.models import Group
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
+from agente import console_agente as ag
 from painel import dhcp_gestao, operacao_servicos
 from painel.integracao import agente, servicos
 from painel.integracao.erros import ErroConsole
@@ -86,6 +89,19 @@ class DhcpDoConsoleTestes(TestCase):
         self.assertEqual((nova.versao, nova.estado), (2, "atual"))
         self.assertEqual(DhcpVersao.objects.get(versao=1).estado, "recusada")
         self.assertIsNone(dhcp_gestao.inicializar())
+
+    def test_teste_de_sintaxe_do_kea_roda_como_o_usuario_do_servico_se_o_agente_e_root(self):
+        """Debian 13: o AppArmor do kea-dhcp4 nega dac_override, então root não abre /etc/kea (dono _kea, 0750)."""
+        srv = self.a.servidor
+        pw = pwd.struct_passwd(("_kea", "x", 1234, 1235, "", "/nonexistent", "/usr/sbin/nologin"))
+        with mock.patch.object(ag.os, "geteuid", return_value=0), mock.patch.object(ag.pwd, "getpwnam", return_value=pw), \
+                mock.patch.object(ag.subprocess, "run") as run:
+            srv._executar(("kea-dhcp4", ["-t", "/etc/kea/x.conf"]), usuario="_kea")
+        kw = run.call_args.kwargs
+        self.assertEqual((kw["user"], kw["group"], kw["extra_groups"]), (1234, 1235, []))
+        with mock.patch.object(ag.os, "geteuid", return_value=1000), mock.patch.object(ag.subprocess, "run") as run:
+            srv._executar(("kea-dhcp4", ["-t", "/etc/kea/x.conf"]), usuario="_kea")  # sem ser root não há como trocar
+        self.assertNotIn("user", run.call_args.kwargs)
 
     def test_original_do_kea_e_preservado_para_reversao(self):
         import os

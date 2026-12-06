@@ -138,6 +138,9 @@ class Configuracao:
             "ss": "/usr/bin/ss", "tc": "/usr/sbin/tc",
         }
         self.dhcp_ip = os.environ.get("AGENTE_DHCP_IP", "192.168.100.10")  # a interface é achada por este endereço
+        # O perfil AppArmor do kea-dhcp4 (Debian 13) nega dac_override/dac_read_search: como root ele não abre /etc/kea (dono _kea, 0750).
+        # O teste de sintaxe (kea-dhcp4 -t) roda, portanto, como o usuário do serviço. Vazio = não trocar de usuário.
+        self.dhcp_usuario_teste = os.environ.get("AGENTE_DHCP_USUARIO_TESTE", "_kea")
         self.dhcp_rede = ipaddress.ip_network(os.environ.get("AGENTE_DHCP_REDE", "192.168.100.0/24"))
         self.estado_dir = os.environ.get("AGENTE_ESTADO", "/var/lib/console-agente")
         self.dns_redes = [ipaddress.ip_network(r) for r in os.environ.get("AGENTE_DNS_REDES", ",".join(DNS_REDES)).split(",")]
@@ -210,14 +213,21 @@ class ServidorAgente(socketserver.ThreadingMixIn, socketserver.UnixStreamServer)
     def _arq(self, parametro):
         return self.cfg.raiz + PARAMETROS[parametro]["arquivo"]
 
-    def _executar(self, comando, timeout=20):
+    def _executar(self, comando, timeout=20, usuario=None):
         nome, args = comando
         binario = self.cfg.bins[nome]
         if not os.path.exists(binario):  # a distribuição pode instalar em /usr/bin ou /usr/sbin
             binario = shutil.which(os.path.basename(binario), path="/usr/sbin:/usr/bin:/sbin:/bin") or binario
+        trocar = {}
+        if usuario and os.geteuid() == 0:  # só root pode trocar; sem o usuário no sistema (ou nos testes), roda como está
+            try:
+                pw = pwd.getpwnam(usuario)
+                trocar = {"user": pw.pw_uid, "group": pw.pw_gid, "extra_groups": []}
+            except KeyError:
+                pass
         return subprocess.run(
             [binario, *args], capture_output=True, text=True, timeout=timeout, check=False,
-            env={"LC_ALL": "C", "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"},
+            env={"LC_ALL": "C", "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"}, **trocar,
         )
 
     @staticmethod
@@ -647,7 +657,7 @@ class ServidorAgente(socketserver.ThreadingMixIn, socketserver.UnixStreamServer)
                 shutil.copy2(destino, os.path.join(pasta, "kea-dhcp4.conf.bak"))
             tmp = os.path.join(os.path.dirname(destino), f".{os.path.basename(destino)}.console-tmp")
             self._gravar_atomico(tmp, self._dhcp_renderizar(config, interface), modelo=destino)
-            r = self._executar(("kea-dhcp4", ["-t", tmp]))
+            r = self._executar(("kea-dhcp4", ["-t", tmp]), usuario=self.cfg.dhcp_usuario_teste)
             if r.returncode != 0:
                 return {"ok": False, "erro": "validacao",
                         "mensagem": (r.stderr.strip() or r.stdout.strip() or "kea-dhcp4 -t recusou a configuração")[:300]}
