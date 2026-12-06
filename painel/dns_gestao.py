@@ -250,7 +250,8 @@ def atual():
 
 
 def inicializado():
-    return DnsVersao.objects.exists()
+    """Só versões que valeram (ou podem ter valido) contam: uma primeira aplicação recusada/revertida permite tentar de novo."""
+    return DnsVersao.objects.exclude(estado__in=("recusada", "revertida")).exists()
 
 
 def proximo_serial(servidor_atual=0):

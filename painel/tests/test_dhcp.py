@@ -79,6 +79,14 @@ class DhcpDoConsoleTestes(TestCase):
         self.assertEqual(EventoAuditoria.objects.get(recurso="dhcp", acao="inicializar").resultado, "sucesso")
         self.assertIsNone(dhcp_gestao.inicializar())  # repetir não cria outra versão
 
+    def test_primeira_aplicacao_recusada_nao_impede_nova_tentativa(self):
+        DhcpVersao.objects.update(estado="recusada")  # como se o kea-dhcp4 -t tivesse recusado a configuração inicial
+        self.assertFalse(dhcp_gestao.inicializado())
+        nova = dhcp_gestao.inicializar(mac_cliente=MAC_UBUNTU)
+        self.assertEqual((nova.versao, nova.estado), (2, "atual"))
+        self.assertEqual(DhcpVersao.objects.get(versao=1).estado, "recusada")
+        self.assertIsNone(dhcp_gestao.inicializar())
+
     def test_original_do_kea_e_preservado_para_reversao(self):
         import os
         copia = os.path.join(self.a.servidor.cfg.backups, "dhcp", "v1", "kea-dhcp4.conf.bak")

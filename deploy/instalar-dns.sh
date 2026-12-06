@@ -7,7 +7,9 @@ IP="${1:-192.168.100.10}"
 REDE="${2:-192.168.100.0/24}"
 export DEBIAN_FRONTEND=noninteractive
 
-apt-get install -y bind9 bind9-utils bind9-dnsutils
+# --force-confold: se o BIND já existia com arquivos de configuração alterados, mantém os do administrador
+# (o script os copia para *.orig-n2 antes de reescrevê-los) em vez de parar numa pergunta do dpkg.
+apt-get install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold bind9 bind9-utils bind9-dnsutils
 
 # cópias do que veio da distribuição (só na primeira execução; -n não sobrescreve)
 for f in named.conf.options named.conf.local; do

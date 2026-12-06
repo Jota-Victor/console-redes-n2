@@ -4,6 +4,7 @@ O servidor falso lê os arquivos de zona gerados pelo agente só depois do "rndc
 assim o teste cobre a geração da zona, a validação, o recarregamento e a verificação por consulta.
 """
 
+import ipaddress
 import json
 import os
 import re
@@ -12,16 +13,18 @@ import socket
 import socketserver
 import stat
 import struct
+import subprocess
 import tempfile
 import threading
-from unittest import mock
+import types
+from unittest import mock, skipUnless
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from agente import console_agente as ag
 from painel import dns_gestao, operacao_servicos, tarefas
@@ -422,6 +425,14 @@ class DnsDoConsoleTestes(TestCase):
         self.assertIsNone(dns_gestao.inicializar())
         self.assertEqual(DnsVersao.objects.count(), 1)
 
+    def test_primeira_aplicacao_recusada_nao_impede_nova_tentativa(self):
+        DnsVersao.objects.update(estado="recusada")  # como se a zona inicial tivesse sido recusada pelo named-checkzone
+        self.assertFalse(dns_gestao.inicializado())
+        nova = dns_gestao.inicializar()
+        self.assertEqual((nova.versao, nova.estado), (2, "atual"))
+        self.assertEqual(DnsVersao.objects.get(versao=1).estado, "recusada")  # o histórico continua mostrando a tentativa falha
+        self.assertIsNone(dns_gestao.inicializar())  # e agora, sim, repetir não cria outra
+
     def test_antes_de_inicializar_alterar_e_recusado(self):
         DnsVersao.objects.all().delete()
         with self.assertRaises(ErroConsole) as cm:
@@ -749,3 +760,28 @@ class ClienteDnsTestes(TestCase):
         with self.assertRaises(ErroConsole) as cm:
             dns.consultar("site.empresa.test", "A", "127.0.0.1", 1, "tcp", 1)
         self.assertEqual(cm.exception.codigo, "dns_indisponivel")
+
+
+class ZonaGeradaTestes(SimpleTestCase):
+    """O arquivo de zona que o agente escreve tem de ser aceito pelo BIND de verdade, não só pelo simulador dos outros testes."""
+
+    @staticmethod
+    def _zonas():
+        falso = types.SimpleNamespace(cfg=types.SimpleNamespace(dns_redes=[ipaddress.ip_network("192.168.100.0/24")]))
+        por_zona, erro = ag.ServidorAgente._dns_validar(falso, settings.DNS["semente"])
+        assert not erro, erro
+        return {z: ag.ServidorAgente._dns_renderizar(z, itens, 2026120501) for z, itens in por_zona.items()}
+
+    def test_zona_gerada_so_usa_comentarios_de_zona(self):
+        for zona, texto in self._zonas().items():
+            self.assertEqual([l for l in texto.splitlines() if l.lstrip().startswith("#")], [], zona)  # '#' vira registro no BIND
+            self.assertTrue(texto.startswith(";"), zona)
+
+    @skipUnless(shutil.which("named-checkzone"), "named-checkzone (bind9-utils) não instalado nesta máquina")
+    def test_zona_gerada_passa_no_named_checkzone_real(self):
+        for zona, texto in self._zonas().items():
+            with tempfile.NamedTemporaryFile("w", suffix=".zona") as f:
+                f.write(texto)
+                f.flush()
+                r = subprocess.run(["named-checkzone", ag.DNS_ZONAS[zona]["nome"], f.name], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

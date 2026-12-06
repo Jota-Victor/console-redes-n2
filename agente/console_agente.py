@@ -48,6 +48,7 @@ SERVICOS = {
 ACOES = ("start", "stop", "restart")
 LIMITE_PEDIDO = 65536  # cabe uma zona inteira (até DNS_MAX_REGISTROS registros)
 CABECALHO = "# Gerenciado pelo Console N2 (agente de controle). Não edite à mão.\n"
+CABECALHO_ZONA = "; " + CABECALHO[2:]  # arquivo de zona do BIND só aceita ';' como comentário ('#' vira registro e é recusado)
 ID_VALIDO = re.compile(r"^[a-z0-9-]{1,40}$")
 # Parâmetros alteráveis. Não existe campo livre: só estas chaves, nestes arquivos, nestas faixas.
 PARAMETROS = {
@@ -404,7 +405,7 @@ class ServidorAgente(socketserver.ThreadingMixIn, socketserver.UnixStreamServer)
     @staticmethod
     def _dns_renderizar(zona, itens, serial):
         z = DNS_ZONAS[zona]
-        linhas = [CABECALHO.rstrip("\n"), f"; zona {z['nome']}", f"$TTL {DNS_TTL_PADRAO}",
+        linhas = [CABECALHO_ZONA.rstrip("\n"), f"; zona {z['nome']}", f"$TTL {DNS_TTL_PADRAO}",
                   f"@ IN SOA {DNS_SOA['mname']} {DNS_SOA['rname']} (",
                   f"        {serial} ; serial", f"        {DNS_SOA['refresh']} ; refresh", f"        {DNS_SOA['retry']} ; retry",
                   f"        {DNS_SOA['expire']} ; expire", f"        {DNS_SOA['negativo']} ) ; negative cache",

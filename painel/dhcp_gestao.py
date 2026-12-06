@@ -212,7 +212,8 @@ def atual():
 
 
 def inicializado():
-    return DhcpVersao.objects.exists()
+    """Só versões que valeram (ou podem ter valido) contam: uma primeira aplicação recusada/revertida permite tentar de novo."""
+    return DhcpVersao.objects.exclude(estado__in=("recusada", "revertida")).exists()
 
 
 def _historico(v):

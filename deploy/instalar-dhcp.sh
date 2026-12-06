@@ -34,7 +34,7 @@ if ss -lunp 2>/dev/null | awk '$5 ~ /:67$/' | grep -v kea-dhcp4 | grep -q .; the
 fi
 
 # --- 3. instalar e preparar ------------------------------------------------------------------------------------------------
-apt-get install -y kea-dhcp4-server
+apt-get install -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold kea-dhcp4-server
 systemctl stop kea-dhcp4-server.service 2>/dev/null || true   # o pacote pode ter subido com a config de fábrica
 
 [ -e /etc/kea/kea-dhcp4.conf ] && cp -n /etc/kea/kea-dhcp4.conf /etc/kea/kea-dhcp4.conf.orig-n2
