@@ -118,8 +118,13 @@ for _acao in ACOES:
 
 def reconciliar(t):
     """Confere o estado real de uma tarefa 'resultado desconhecido' antes de qualquer nova tentativa."""
-    if t.estado != "resultado_desconhecido" or not t.tipo.startswith(("servico.", "config.")):
-        raise ErroConsole("Só tarefas de serviço ou de configuração com resultado desconhecido podem ser reconciliadas.", "estado_invalido")
+    if t.estado != "resultado_desconhecido" or not t.tipo.startswith(("servico.", "config.", "dns.", "dhcp.", "qos.", "lab.")):
+        raise ErroConsole("Só tarefas de serviço, configuração, DNS, DHCP, QoS ou laboratório com resultado desconhecido podem ser reconciliadas.", "estado_invalido")
+    if t.tipo.startswith(("dns.", "dhcp.", "qos.", "lab.")):
+        import importlib  # import tardio, como configuracoes
+
+        modulo = {"dns": "dns_gestao", "dhcp": "dhcp_gestao", "qos": "qos_gestao", "lab": "lab_gestao"}[t.tipo.split(".")[0]]
+        return importlib.import_module(f"painel.{modulo}").reconciliar(t)
     if t.tipo.startswith("config."):
         from . import configuracoes  # import tardio: configuracoes também importa este módulo
 

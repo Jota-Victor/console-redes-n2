@@ -205,6 +205,22 @@ SERVICOS = [
         "porta": 22,
         "proto": "ssh",
     },
+    {
+        "chave": "dns",
+        "rotulo": "BIND9 · DNS",
+        "aba": "dns",
+        "unidades": ["named.service", "bind9.service"],
+        "porta": 53,
+        "proto": "dns",
+    },
+    {
+        "chave": "dhcp",
+        "rotulo": "Kea · DHCPv4",
+        "aba": "dhcp",
+        "unidades": ["kea-dhcp4-server.service", "isc-kea-dhcp4-server.service"],
+        "porta": 67,
+        "proto": "dhcp",
+    },
 ]
 
 # FTP (usa o endereço do vsftpd da N1, mesmo com o backend no próprio Debian)
@@ -258,4 +274,88 @@ LOGS = {
     "postfix": {"rotulo": "Postfix", "unidade": "postfix@-.service", "arquivo": "/var/log/mail.log"},
     "dovecot": {"rotulo": "Dovecot", "unidade": "dovecot.service"},
     "ssh": {"rotulo": "OpenSSH", "unidade": "ssh.service"},
+    "dns": {"rotulo": "BIND9 (DNS)", "unidade": "named.service"},
+    "dhcp": {"rotulo": "Kea (DHCPv4)", "unidade": "kea-dhcp4-server.service"},
+    "agente": {"rotulo": "Agente de controle (DNS, DHCP, QoS)", "unidade": "console-agente.service"},
+}
+
+
+# DNS interno (BIND9). O console só envia registros estruturados ao agente; o agente gera as zonas.
+DNS = {
+    "servidor": env("CONSOLE_DNS_SERVIDOR", SERVIDOR["ip"]),
+    "porta": int(env("CONSOLE_DNS_PORTA", 53)),
+    "zona": env("CONSOLE_DNS_ZONA", "empresa.test"),
+    "reversa": env("CONSOLE_DNS_REVERSA", "100.168.192.in-addr.arpa"),
+    "redes": env_lista("CONSOLE_DNS_REDES", "192.168.100.0/24"),  # endereços A/PTR só dentro destas redes
+    "timeout": 3,
+    "max_registros": 100,
+    "ttl_padrao": 300,
+    # Registros da versão 1 ("original"), aplicados por `manage.py dns_inicializar`.
+    "semente": [
+        {"zona": "direta", "nome": "ns1", "tipo": "A", "valor": "192.168.100.10", "protegido": True},
+        {"zona": "direta", "nome": "site", "tipo": "A", "valor": "192.168.100.10"},
+        {"zona": "direta", "nome": "correio", "tipo": "A", "valor": "192.168.100.10"},
+        {"zona": "direta", "nome": "console", "tipo": "A", "valor": "192.168.100.10"},
+        {"zona": "direta", "nome": "cliente", "tipo": "A", "valor": "192.168.100.20"},
+        {"zona": "direta", "nome": "www", "tipo": "CNAME", "valor": "site.empresa.test."},
+        {"zona": "direta", "nome": "@", "tipo": "MX", "prio": 10, "valor": "correio.empresa.test."},
+        {"zona": "reversa", "nome": "10", "tipo": "PTR", "valor": "site.empresa.test."},
+        {"zona": "reversa", "nome": "20", "tipo": "PTR", "valor": "cliente.empresa.test."},
+    ],
+}
+
+
+# DHCP interno (Kea DHCPv4). Escuta só na interface da rede interna; o Debian não é anunciado como gateway.
+DHCP = {
+    "rede": env("CONSOLE_DHCP_REDE", "192.168.100.0/24"),
+    "infra": env_lista("CONSOLE_DHCP_INFRA", SERVIDOR["ip"]),  # endereços fixos: fora da faixa e das reservas
+    "prazo_verificacao": 8,
+    "max_reservas": 50,
+    "semente": {
+        "pool": [env("CONSOLE_DHCP_POOL_INICIO", "192.168.100.100"), env("CONSOLE_DHCP_POOL_FIM", "192.168.100.150")],
+        "validade_s": int(env("CONSOLE_DHCP_VALIDADE_S", 3600)),
+        "dns": env_lista("CONSOLE_DHCP_DNS", SERVIDOR["ip"]),
+        "dominio": env("CONSOLE_DHCP_DOMINIO", "empresa.test"),
+    },
+}
+
+# QoS (tc/HTB) na interface da rede interna: serviço exclusivo do projeto.
+QOS = {
+    "janela_padrao_s": int(env("CONSOLE_QOS_JANELA_S", 60)),  # sem confirmação nesse prazo, o agente reverte
+    "protegidas": [("tcp", "origem", 22), ("tcp", "origem", 8443)],  # respostas do SSH e do console: sempre na classe prioritária
+    "link_padrao_kbit": int(env("CONSOLE_QOS_LINK_KBIT", 20000)),
+    "prazo_verificacao": 6,
+}
+
+
+# Laboratório virtual sob demanda. O console (Debian) só fala com o agente do host físico por HTTP assinado
+# (HMAC) na rede host-only; quem executa o VBoxManage é o agente, nunca o console nem o navegador.
+LAB = {
+    "agente_url": env("CONSOLE_LAB_AGENTE_URL", "http://192.168.56.1:8765"),
+    "segredo": env("CONSOLE_LAB_SEGREDO", ""),  # mesmo valor do agente; fica em /etc/console/console.env (0600)
+    "timeout_s": 15,  # consultas
+    "timeout_acao_s": 600,  # clonar copia o disco: demora; estourou = resultado desconhecido
+    "rede_vbox": env("CONSOLE_LAB_REDE_VBOX", "lab"),  # rede interna do VirtualBox dos clones (a mesma do Debian e do Ubuntu)
+    "usuario_convidado_prefixo": "lab",
+    # Capacidade: o que sobra do host depois de reservar margem para Windows, Debian, Ubuntu-Cliente e serviços.
+    "reserva_host_mib": int(env("CONSOLE_LAB_RESERVA_HOST_MIB", 7168)),
+    "reserva_host_vcpus": int(env("CONSOLE_LAB_RESERVA_HOST_VCPUS", 2)),
+    "sobrecarga_vcpu": float(env("CONSOLE_LAB_SOBRECARGA_VCPU", 1.0)),  # vCPUs não equivalem a núcleos físicos
+    "margem_livre_mib": int(env("CONSOLE_LAB_MARGEM_LIVRE_MIB", 512)),  # memória livre real mínima após a reserva
+    "margem_disco_gib": 5,
+    "max_instancias": int(env("CONSOLE_LAB_MAX_INSTANCIAS", 2)),
+    "max_por_usuario": int(env("CONSOLE_LAB_MAX_POR_USUARIO", 1)),
+    "max_por_administrador": 2,
+    "cota_memoria_usuario_mib": int(env("CONSOLE_LAB_COTA_MEM_MIB", 4096)),
+    "prazo_prontidao_s": int(env("CONSOLE_LAB_PRAZO_PRONTIDAO_S", 420)),
+    "prazo_desligar_s": 90,
+    "intervalo_sondagem_s": 4,
+    "catalogo_semente": {
+        "imagem": {"nome": "Linux Desktop (Xfce + xrdp)", "versao": "v1", "vm_base": "BASE-LINUX-v1", "sistema": "Ubuntu 25.04 + Xfce + xrdp",
+                   "disco_gib": 12, "porta_remota": 3389},
+        "perfis": [
+            {"nome": "leve", "vcpus": 1, "memoria_mib": 1024, "descricao": "1 vCPU · 1 GiB (cabe com Debian e Ubuntu ligados)"},
+            {"nome": "padrao", "vcpus": 2, "memoria_mib": 2048, "descricao": "2 vCPUs · 2 GiB (exige margem: desligue o Ubuntu-Cliente)"},
+        ],
+    },
 }

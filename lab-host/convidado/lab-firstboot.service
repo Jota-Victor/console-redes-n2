@@ -1,0 +1,19 @@
+[Unit]
+Description=Identidade do clone do laboratório (primeiro boot)
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target network-pre.target NetworkManager.service systemd-networkd.service xrdp.service
+Wants=network-pre.target
+ConditionPathExists=!/var/lib/lab-firstboot/feito
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lab-firstboot
+RemainAfterExit=yes
+# o script lê a DMI e escreve só em /etc, /home e /var/lib/lab-firstboot
+ProtectHome=no
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=sysinit.target

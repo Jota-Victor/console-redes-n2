@@ -44,6 +44,10 @@ def contexto(request):
             "hostname": u.has_perm("painel.alterar_hostname"),
             "servico": u.has_perm("painel.operar_servico"),
             "configuracao": u.has_perm("painel.alterar_configuracao"),
+            "dns": u.has_perm("painel.gerir_dns"),
+            "dhcp": u.has_perm("painel.gerir_dhcp"),
+            "qos": u.has_perm("painel.gerir_qos"),
+            "lab": u.has_perm("painel.usar_lab"),
         },
     }
 

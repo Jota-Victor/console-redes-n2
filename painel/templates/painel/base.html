@@ -18,12 +18,15 @@
     <a href="{% url 'arquivos' %}" {% if pagina == 'arquivos' %}aria-current="page"{% endif %}>Arquivos</a>
     <a href="{% url 'email' %}" {% if pagina == 'email' %}aria-current="page"{% endif %}>E-mail</a>
     <a href="{% url 'ssh' %}" {% if pagina == 'ssh' %}aria-current="page"{% endif %}>Acesso SSH</a>
+    <a href="{% url 'dns' %}" {% if pagina == 'dns' %}aria-current="page"{% endif %}>DNS</a>
+    <a href="{% url 'dhcp' %}" {% if pagina == 'dhcp' %}aria-current="page"{% endif %}>DHCP</a>
+    <a href="{% url 'qos' %}" {% if pagina == 'qos' %}aria-current="page"{% endif %}>QoS</a>
+    <a href="{% url 'lab' %}" {% if pagina == 'lab' %}aria-current="page"{% endif %}>Laboratório</a>
     <a href="{% url 'logs' %}" {% if pagina == 'logs' %}aria-current="page"{% endif %}>Logs técnicos</a>
     {% if papel == 'administrador' or papel == 'operador' %}<a href="{% url 'auditoria' %}"
       {% if pagina == 'auditoria' %}aria-current="page"{% endif %}>Auditoria</a>{% endif %}
     {% if papel == 'administrador' %}<a href="{% url 'usuarios' %}"
       {% if pagina == 'usuarios' %}aria-current="page"{% endif %}>Usuários</a>{% endif %}
-    <span class="desativado" aria-disabled="true">Novos serviços <em>Parte 2</em></span>
   </nav>
   <header class="topo">
     <div><h1 class="titulo-app">Console integrado de serviços</h1><span class="etiqueta">N2 · Parte 1</span>

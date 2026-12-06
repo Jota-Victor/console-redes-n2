@@ -1,0 +1,186 @@
+{% extends "painel/base.html" %}
+{% block titulo %}Laboratório virtual{% endblock %}
+{% block conteudo %}
+<h2>Laboratórios virtuais · desktops sob demanda</h2>
+<p id="status" class="status" role="status">Carregando…</p>
+<section class="card">
+  <h3>Host físico e capacidade</h3>
+  <div class="rolagem"><table><tbody id="host"></tbody></table></div>
+  <p class="mudo" id="host-fonte"></p>
+  <p class="mudo">“Atribuído” é o que foi reservado pelo perfil; “medido” é o que o VirtualBox observa em uso agora. São coisas
+    diferentes e aparecem separadas abaixo. Os números do host são do computador físico, não do Debian virtualizado.</p>
+</section>
+{% if pode.lab %}
+<section class="card" style="margin-top:12px">
+  <h3>Solicitar um desktop</h3>
+  <form id="form-lab" class="linha" novalidate>
+    <label>Imagem<select id="l-imagem"></select></label>
+    <label>Perfil<select id="l-perfil"></select></label>
+    <button class="btn" type="submit" id="l-enviar">Solicitar…</button>
+  </form>
+  <p class="campo-erro" id="l-erro" role="alert"></p>
+  <p class="mudo" id="l-cota"></p>
+  <p class="mudo">O desktop é <strong>descartável</strong>: o disco da VM existe até a exclusão e nada é apagado ao encerrar a sessão;
+    excluir a instância apaga os dados que estão nela. Faça cópia do que precisar antes.</p>
+</section>
+{% else %}
+<p class="alerta aviso" style="margin-top:12px">Seu perfil ({{ papel }}) permite apenas consultar o laboratório.</p>
+{% endif %}
+<section class="card" style="margin-top:12px">
+  <h3>Instâncias</h3>
+  <div class="rolagem" style="max-height:480px"><table>
+    <thead><tr><th>Instância</th><th>Dono</th><th>Estado</th><th>Atribuído</th><th>Medido</th><th>Acesso</th><th>Ações</th></tr></thead>
+    <tbody id="instancias"></tbody></table></div>
+  <div id="conexao" class="card" style="margin-top:10px" hidden>
+    <h3>Dados de conexão</h3>
+    <p class="mudo">Exibidos só a você. A senha é gerada para esta instância e não fica gravada no banco; cada exibição é auditada.</p>
+    <table><tbody id="conexao-corpo"></tbody></table>
+    <p><button class="btn sec" type="button" id="conexao-fechar">Ocultar</button></p>
+  </div>
+</section>
+<section class="card" style="margin-top:12px"><h3>Operações recentes</h3>
+  <ul class="ops" id="operacoes" aria-live="polite"></ul></section>
+<dialog id="confirmar-lab" aria-labelledby="cl-titulo">
+  <h3 id="cl-titulo">Confirmar</h3>
+  <p id="cl-texto"></p>
+  <label class="check" id="cl-forcar-l" hidden><input type="checkbox" id="cl-forcar"> Forçar (equivale a tirar da tomada)</label>
+  <form method="dialog"><button class="btn sec" value="nao">Cancelar</button>
+    <button class="btn" value="sim">Confirmar</button></form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+const PODE = {{ pode.lab|yesno:"true,false" }};
+const ESTADOS = {solicitada: ["… Solicitada", "info"], em_criacao: ["↻ Em criação", "info"], iniciando: ["↻ Iniciando", "info"],
+  disponivel: ["● Disponível", "ok"], desligada: ["○ Desligada", "neutro"], falha: ["✖ Falha", "erro"], em_exclusao: ["↻ Em exclusão", "info"]};
+let resumo = null, ind = null, ocupado = false, indInstante = 0;
+const fmtMiB = (m) => m == null ? "—" : m >= 1024 ? (m / 1024).toFixed(1) + " GiB" : Math.round(m) + " MiB";
+
+async function carregar() {
+  try { resumo = await api("/api/lab/"); } catch (e) { document.getElementById("status").textContent = e.message; return; }
+  const ag = resumo.agente || {};
+  const st = document.getElementById("status");
+  st.className = "status " + (ag.disponivel ? "ok" : "erro");
+  st.textContent = ag.disponivel ? "● Agente do host físico disponível · VirtualBox " + (ag.virtualbox || "?") + " · agente v" + (ag.versao_agente || "?")
+    : "✖ Agente do host físico indisponível (" + (ag.erro || "sem resposta") + "): nenhuma instância pode ser criada ou operada agora.";
+  const sel = (id, itens, rot) => { const e = document.getElementById(id); if (!e) return; const v = e.value; e.replaceChildren(...itens.map((x) => h("option", {value: x.id}, rot(x)))); if (v) e.value = v; };
+  sel("l-imagem", resumo.catalogo.imagens, (x) => x.nome + " " + x.versao + " (" + x.sistema + ")");
+  sel("l-perfil", resumo.catalogo.perfis, (x) => x.nome + " — " + x.vcpus + " vCPU / " + fmtMiB(x.memoria_mib));
+  const co = document.getElementById("l-cota");
+  if (co) co.textContent = "Cota: até " + resumo.cotas.por_usuario + " instância(s) por usuário, " + fmtMiB(resumo.cotas.memoria_usuario_mib) +
+    " de memória por usuário e " + resumo.cotas.max_instancias + " instâncias no host.";
+  desenhar();
+}
+async function carregarIndicadores() {
+  try { ind = await api("/api/lab/indicadores/"); indInstante = Date.now(); } catch (e) { ind = null; }
+  desenharHost(); desenhar();
+}
+function desenharHost() {
+  const alvo = document.getElementById("host");
+  if (!ind) { alvo.replaceChildren(h("tr", {}, h("td", {class: "vazio"}, "Indicadores indisponíveis (agente do host sem resposta)."))); return; }
+  const idadeS = ind.instante ? Date.now() / 1000 - ind.instante : 0;
+  const velho = idadeS > 3 * (ind.intervalo_s || 5) + 5;
+  const c = ind.capacidade, hst = ind.host;
+  const linhas = [
+    ["CPU do host (medido)", (hst.cpu_pct != null ? hst.cpu_pct + " %" : "—")],
+    ["Memória do host (medido)", fmtMiB(hst.memoria_usada_mib) + " em uso de " + fmtMiB(hst.memoria_total_mib) + " · livre " + fmtMiB(hst.memoria_livre_mib)],
+    ["Disco livre no host", hst.disco_livre_gib + " GiB"]];
+  if (c) linhas.push(["Capacidade do laboratório (atribuído)", "memória " + fmtMiB(c.memoria_reservada_mib) + " de " + fmtMiB(c.memoria_limite_mib) + " reserváveis · vCPUs " + c.vcpus_reservadas + " de " + c.vcpus_limite +
+    " · instâncias " + c.instancias + " de " + c.instancias_limite], ["Host", (c.cpus_logicas || "?") + " CPUs lógicas · " + fmtMiB(c.memoria_total_mib) + " · " + c.sistema + " · VirtualBox " + c.virtualbox]);
+  alvo.replaceChildren(...linhas.map(([k, v]) => h("tr", {}, h("th", {scope: "row"}, k), h("td", {}, v))));
+  document.getElementById("host-fonte").textContent = (velho ? "⚠ Dados desatualizados (há " + Math.round(idadeS) + " s). " : "") +
+    "Fonte do host: " + ind.fonte_host + " · amostragem de " + ind.intervalo_s + " s. Fonte das VMs: " + ind.fonte_vms + ".";
+}
+function desenhar() {
+  const corpo = document.getElementById("instancias");
+  corpo.replaceChildren();
+  if (!resumo || !resumo.instancias.length) { corpo.append(h("tr", {}, h("td", {colspan: 7, class: "vazio"}, "Nenhuma instância."))); return; }
+  const medido = {};
+  if (ind) ind.instancias.forEach((x) => { medido[x.codigo] = x.medido; });
+  for (const i of resumo.instancias) {
+    const e = ESTADOS[i.estado] || [i.estado, "neutro"], m = medido[i.codigo] || {};
+    corpo.append(h("tr", {},
+      h("td", {}, h("strong", {}, i.nome_vm), h("br"), h("small", {}, i.imagem + " · " + i.perfil + " · host " + i.hostname)),
+      h("td", {}, i.dono + (i.meu ? " (você)" : "")),
+      h("td", {}, h("span", {class: "selo " + e[1]}, e[0]), h("br"), h("small", {}, i.detalhe || ""),
+        i.tempo_prontidao_s != null && i.estado === "disponivel" ? h("br") : "", i.tempo_prontidao_s != null && i.estado === "disponivel" ? h("small", {}, "pronta em " + i.tempo_prontidao_s + " s") : ""),
+      h("td", {}, i.vcpus + " vCPU · " + fmtMiB(i.memoria_mib)),
+      h("td", {}, m.cpu_pct != null || m.memoria_usada_mib != null ? (m.cpu_pct != null ? m.cpu_pct + " % CPU · " : "") + fmtMiB(m.memoria_usada_mib) + " RAM" : "—"),
+      h("td", {}, i.ip ? i.ip + ":3389" : "—"),
+      h("td", {}, h("span", {class: "linha"},
+        i.meu && i.estado === "disponivel" ? h("button", {class: "btn pequeno", type: "button", onclick: () => mostrarConexao(i)}, "Conexão") : "",
+        i.acoes.includes("iniciar") ? h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedir(i, "iniciar")}, "Iniciar") : "",
+        i.acoes.includes("desligar") ? h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedir(i, "desligar")}, "Desligar") : "",
+        i.acoes.includes("excluir") ? h("button", {class: "btn pequeno perigo", type: "button", disabled: ocupado, onclick: () => pedir(i, "excluir")}, "Excluir") : ""))));
+  }
+}
+const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64).padEnd(8, "0");
+async function acompanhar(t, rotulo) {
+  for (let n = 0; n < 600; n++) {
+    const s = await api("/api/tarefas/" + t.id + "/");
+    if (["concluida", "falha", "resultado_desconhecido"].includes(s.estado)) {
+      notificar({concluida: "ok", falha: "erro", resultado_desconhecido: "aviso"}[s.estado], "#" + t.id + " " + rotulo + ": " + s.detalhe);
+      return s;
+    }
+    if (n % 3 === 0) { await carregar(); atualizarOperacoes(); }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  notificar("aviso", "A tarefa #" + t.id + " segue em andamento; acompanhe em Operações recentes.");
+}
+async function enviar(url, campos, rotulo, erroId) {
+  ocupado = true; desenhar();
+  const er = document.getElementById(erroId || "l-erro");
+  if (er) er.textContent = "";
+  try {
+    const t = await post(url, {...campos, idem: idem()});
+    notificar("info", "Tarefa #" + t.id + " solicitada: " + rotulo);
+    await carregar(); atualizarOperacoes();
+    await acompanhar(t, rotulo);
+  } catch (e) { if (er) er.textContent = e.message; notificar("erro", e.message); }
+  ocupado = false; await carregar(); carregarIndicadores(); atualizarOperacoes();
+}
+function confirmar(titulo, texto, aoConfirmar, comForcar) {
+  const dlg = document.getElementById("confirmar-lab");
+  document.getElementById("cl-titulo").textContent = titulo;
+  document.getElementById("cl-texto").textContent = texto;
+  document.getElementById("cl-forcar-l").hidden = !comForcar;
+  document.getElementById("cl-forcar").checked = false;
+  dlg.returnValue = "nao";
+  dlg.onclose = () => { if (dlg.returnValue === "sim") aoConfirmar(document.getElementById("cl-forcar").checked); };
+  dlg.showModal();
+}
+function pedir(i, acao) {
+  const base = "/api/lab/instancias/" + i.codigo + "/" + acao + "/";
+  if (acao === "iniciar") confirmar("INICIAR " + i.nome_vm, "A reserva de " + i.vcpus + " vCPU e " + fmtMiB(i.memoria_mib) + " será refeita; se não houver capacidade, a partida é recusada.",
+    () => enviar(base, {}, "iniciar " + i.nome_vm));
+  else if (acao === "desligar") confirmar("DESLIGAR " + i.nome_vm, "O pedido vai por ACPI e o desligamento depende do sistema convidado; o console confirma o estado no hipervisor. CPU e memória são liberadas, o disco continua ocupado.",
+    (f) => enviar(base, {forcar: f ? "1" : "0"}, "desligar " + i.nome_vm), true);
+  else confirmar("EXCLUIR " + i.nome_vm, "A VM e o disco serão APAGADOS do host (proprietário e UUID são conferidos antes). Os dados dentro da instância se perdem. A imagem-base não é afetada.",
+    (f) => enviar(base, {forcar: f ? "1" : "0"}, "excluir " + i.nome_vm), i.estado === "disponivel");
+}
+async function mostrarConexao(i) {
+  try {
+    const d = await post("/api/lab/instancias/" + i.codigo + "/conexao/", {});
+    document.getElementById("conexao-corpo").replaceChildren(...[["Servidor RDP", d.host + ":" + d.porta], ["Usuário", d.usuario], ["Senha", d.senha], ["Nome da máquina", d.hostname],
+      ["Cliente (Ubuntu)", d.comando_cliente]].map(([k, v]) => h("tr", {}, h("th", {scope: "row"}, k), h("td", {}, h("code", {}, v)))));
+    document.getElementById("conexao").hidden = false;
+  } catch (e) { notificar("erro", e.message); }
+}
+document.getElementById("conexao-fechar").addEventListener("click", () => { document.getElementById("conexao").hidden = true; document.getElementById("conexao-corpo").replaceChildren(); });
+if (PODE) document.getElementById("form-lab").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const imagem = document.getElementById("l-imagem"), perfil = document.getElementById("l-perfil");
+  if (!imagem.value || !perfil.value) { document.getElementById("l-erro").textContent = "Escolha uma imagem e um perfil."; return; }
+  confirmar("SOLICITAR desktop", "Imagem " + imagem.selectedOptions[0].textContent + " com o perfil " + perfil.selectedOptions[0].textContent +
+    ". A capacidade é reservada agora; se não houver, a solicitação é recusada. O acesso só é liberado depois que o desktop remoto responder.",
+    () => enviar("/api/lab/instancias/", {imagem: imagem.value, perfil: perfil.value}, "criar desktop"));
+});
+async function atualizarOperacoes() {
+  try {
+    const r = await api("/api/tarefas/?tamanho=25");
+    renderOperacoes(document.getElementById("operacoes"), r.tarefas.filter((o) => o.tipo.startsWith("lab")));
+  } catch (e) { /* aviso já mostrado */ }
+}
+carregar(); carregarIndicadores(); atualizarOperacoes(); sondar(carregar, 5000); sondar(carregarIndicadores, 5000);
+</script>
+{% endblock %}

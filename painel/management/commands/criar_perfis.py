@@ -3,8 +3,8 @@ from django.core.management.base import BaseCommand
 
 PERFIS = {
     "administrador": ["enviar_arquivo", "enviar_email", "alterar_hostname", "operar_servico",
-                      "alterar_configuracao"],
-    "operador": ["enviar_arquivo", "enviar_email", "operar_servico"],
+                      "alterar_configuracao", "gerir_dns", "gerir_dhcp", "gerir_qos", "usar_lab"],
+    "operador": ["enviar_arquivo", "enviar_email", "operar_servico", "gerir_dns", "gerir_dhcp", "usar_lab"],
     "leitor": [],
 }
 

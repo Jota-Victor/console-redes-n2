@@ -58,8 +58,51 @@ def estado_servico(unidades):
         return {"unidade": unidades[0], "estado": "desconhecido", "detalhe": "falha ao consultar o systemd"}
 
 
+def _teste_dns(host, porta, timeout):
+    """DNS não tem banner: o teste é uma consulta SOA da zona do laboratório, por UDP."""
+    from django.conf import settings
+
+    from . import dns
+    from .erros import ErroConsole
+
+    resultado = {"porta": porta, "instante": agora_iso(), "ok": False, "ms": None, "banner": ""}
+    try:
+        r = dns.consultar(settings.DNS["zona"], "SOA", host, porta, "udp", timeout)
+    except ErroConsole as e:
+        resultado["erro"] = e.codigo
+        return resultado
+    resultado["ms"] = r["ms"]
+    resultado["ok"] = r["rcode"] == "NOERROR" and any(i["tipo"] == "SOA" for i in r["respostas"])
+    resultado["banner"] = f"SOA {settings.DNS['zona']} {r['rcode']}"
+    return resultado
+
+
+def _teste_dhcp(porta):
+    """DHCP não aceita conexão TCP e responder de verdade exigiria um cliente na mesma rede: o teste pergunta ao
+    agente se o Kea está ativo e escutando UDP/67 (o teste ponta a ponta é feito pelo cliente, na demonstração)."""
+    from .erros import ErroConsole
+
+    resultado = {"porta": porta, "instante": agora_iso(), "ok": False, "ms": None, "banner": ""}
+    t0 = time.perf_counter()
+    try:
+        from . import agente
+
+        e = agente.chamar("dhcp_estado")
+    except ErroConsole as err:
+        resultado["erro"] = err.codigo
+        return resultado
+    resultado["ms"] = round((time.perf_counter() - t0) * 1000, 1)
+    resultado["ok"] = bool(e.get("ativo") and e.get("escutando_udp67"))
+    resultado["banner"] = f"Kea {e.get('estado')} · UDP/67 {'escutando' if e.get('escutando_udp67') else 'sem socket'}"
+    return resultado
+
+
 def teste_protocolo(host, porta, proto, timeout=3):
     """Conecta, mede o tempo e confere o banner. Não autentica nem envia dados úteis."""
+    if proto == "dns":
+        return _teste_dns(host, porta, timeout)
+    if proto == "dhcp":
+        return _teste_dhcp(porta)
     t0 = time.perf_counter()
     resultado = {"porta": porta, "instante": agora_iso(), "ok": False, "ms": None, "banner": ""}
     try:

@@ -19,3 +19,12 @@ except Exception:  # tabela ainda não migrada, por exemplo: o console sobe mesm
     import logging
 
     logging.getLogger("painel.tarefas").exception("reconciliação na partida falhou")
+
+try:
+    from painel import lab_gestao
+
+    lab_gestao.reconciliar_orfas()  # instâncias 'solicitadas' cuja tarefa se perdeu no reinício viram 'falha' (nada foi criado)
+except Exception:
+    import logging
+
+    logging.getLogger("painel.tarefas").exception("reconciliação do laboratório na partida falhou")

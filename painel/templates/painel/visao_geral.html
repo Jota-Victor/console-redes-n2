@@ -32,6 +32,8 @@
     <button role="tab" data-aba="ftp" aria-selected="false">FTP</button>
     <button role="tab" data-aba="email" aria-selected="false">E-mail</button>
     <button role="tab" data-aba="ssh" aria-selected="false">SSH</button>
+    <button role="tab" data-aba="dns" aria-selected="false">DNS</button>
+    <button role="tab" data-aba="dhcp" aria-selected="false">DHCP</button>
   </div>
   <div class="rolagem"><table>
     <thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th></tr></thead>
@@ -88,7 +90,7 @@ function desenharServicos(d) {
   corpo.replaceChildren();
   for (const s of d.servicos.filter((x) => aba === "todos" || x.aba === aba)) {
     const t = s.teste || {};
-    const teste = t.ok ? "✔ " + t.ms + " ms" : "✖ " + (t.erro || "banner inesperado");
+    const teste = t.ok ? "✔ " + t.ms + " ms" : "✖ " + (t.erro || (["dns", "dhcp"].includes(s.aba) ? "resposta inesperada" : "banner inesperado"));
     corpo.append(h("tr", {},
       h("td", {}, h("strong", {}, s.rotulo), h("br"), h("small", {}, s.unidade)),
       h("td", {}, selo(s.estado), h("br"), h("small", {}, s.detalhe)),

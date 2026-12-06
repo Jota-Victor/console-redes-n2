@@ -1,0 +1,31 @@
+# Evidência nível A — suíte automática (executada no ambiente de desenvolvimento)
+# data: 2026-12-05T13:28:13-03:00
+# comando: CONSOLE_SECRET_KEY=x python manage.py test painel -v 1
+# versão do código: working tree da entrega (hash definido no commit/tag entrega-final-n2)
+
+## manage check
+System check identified no issues (0 silenced).
+
+## manage makemigrations --check --dry-run
+No changes detected
+
+## Saída final do 'test painel' (log completo da execução de 2026-12-05):
+Ran 296 tests in 273.256s
+OK
+Destroying test database for alias 'default'...
+
+## Testes por módulo (def test_):
+test_acesso.py                     28
+test_agente_rede.py                23
+test_auditoria.py                  16
+test_configuracoes.py              26
+test_convidado.py                  22
+test_dhcp.py                       21
+test_dns.py                        44
+test_lab.py                        46
+test_qos.py                        19
+test_qos_medidor.py                9
+test_servicos_ctl.py               23
+test_tarefas.py                    17
+test_verificar_lab.py              2
+total: 296 (igual ao "Ran 296 tests" do runner)

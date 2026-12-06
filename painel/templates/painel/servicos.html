@@ -8,6 +8,8 @@
   <button role="tab" data-aba="ftp" aria-selected="false">FTP</button>
   <button role="tab" data-aba="email" aria-selected="false">E-mail</button>
   <button role="tab" data-aba="ssh" aria-selected="false">SSH</button>
+  <button role="tab" data-aba="dns" aria-selected="false">DNS</button>
+  <button role="tab" data-aba="dhcp" aria-selected="false">DHCP</button>
 </div>
 <section class="card" data-painel="http">
   <h3>Apache · HTTP</h3>
@@ -41,6 +43,23 @@
     </tr></thead>
     <tbody data-tabela="ssh"></tbody></table></div>
   <p><a class="btn" href="{% url 'ssh' %}">Ir para Acesso SSH</a></p>
+</section>
+<section class="card" data-painel="dns" hidden>
+  <h3>BIND9 · DNS</h3>
+  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th><th>Operações</th>
+    </tr></thead>
+    <tbody data-tabela="dns"></tbody></table></div>
+  <p class="mudo">O teste do DNS é uma consulta SOA da zona; a porta 53 responde em UDP e TCP.</p>
+  <p><a class="btn" href="{% url 'dns' %}">Ir para DNS</a></p>
+</section>
+<section class="card" data-painel="dhcp" hidden>
+  <h3>Kea · DHCPv4</h3>
+  <div class="rolagem"><table><thead><tr><th>Serviço</th><th>Estado</th><th>Porta</th><th>Último teste</th><th>Operações</th>
+    </tr></thead>
+    <tbody data-tabela="dhcp"></tbody></table></div>
+  <p class="mudo">O teste do DHCP confirma que o Kea está ativo e escutando em UDP/67; a prova ponta a ponta (cliente recebe endereço)
+    é feita na página DHCP e na demonstração.</p>
+  <p><a class="btn" href="{% url 'dhcp' %}">Ir para DHCP</a></p>
 </section>
 <section class="card" style="margin-top:12px">
   <h3>Agente de controle</h3>
@@ -160,7 +179,7 @@ async function executar(s, acao) {
     notificar("info", "Tarefa #" + t.id + " solicitada: " + acao + " " + s.rotulo);
     await acompanhar(t.id, s, acao);
   } catch (e) { notificar("erro", e.message); }
-  finally { ocupados.delete(s.chave); if (ultimo) for (const a of ["http", "ftp", "email", "ssh"]) linhas(ultimo, a); atualizarOperacoes(); }
+  finally { ocupados.delete(s.chave); if (ultimo) for (const a of ["http", "ftp", "email", "ssh", "dns", "dhcp"]) linhas(ultimo, a); atualizarOperacoes(); }
 }
 async function acompanhar(id, s, acao) {
   for (let i = 0; i < 90; i++) {
@@ -220,7 +239,7 @@ function linhas(d, aba) {
       h("td", {}, h("strong", {}, s.rotulo), h("br"), h("small", {}, s.unidade)),
       h("td", {}, selo(s.estado), h("br"), h("small", {}, s.detalhe)),
       h("td", {}, s.porta),
-      h("td", {}, t.ok ? "✔ " + t.ms + " ms" : "✖ " + (t.erro || "banner inesperado"),
+      h("td", {}, t.ok ? "✔ " + t.ms + " ms" : "✖ " + (t.erro || (["dns", "dhcp"].includes(s.aba) ? "resposta inesperada" : "banner inesperado")),
         h("br"), h("small", {}, "há " + idade(d.agora - s.teste_em) + " · " + (t.banner || ""))),
       botoes(s)));
   }
@@ -236,7 +255,7 @@ function status() {
 }
 async function atualizar() {
   ultimo = await api("/api/visao-geral/"); recebidoEm = Date.now();
-  for (const a of ["http", "ftp", "email", "ssh"]) linhas(ultimo, a);
+  for (const a of ["http", "ftp", "email", "ssh", "dns", "dhcp"]) linhas(ultimo, a);
   status();
 }
 for (const b of document.querySelectorAll("[data-aba]")) {

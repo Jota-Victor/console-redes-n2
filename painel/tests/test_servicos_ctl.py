@@ -78,8 +78,14 @@ class AgenteFalso:
 def bruto(sock, texto):
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     s.connect(sock)
-    s.sendall(texto)
-    dados = s.recv(65536)
+    try:
+        s.sendall(texto)
+    except (BrokenPipeError, ConnectionResetError):
+        pass  # o agente recusou a origem e fechou sem ler o pedido; a resposta já está na fila de leitura
+    try:
+        dados = s.recv(65536)
+    except ConnectionResetError:
+        dados = b""
     s.close()
     return json.loads(dados) if dados else None
 
@@ -122,7 +128,7 @@ class ProtocoloDoAgenteTestes(TestCase):
     def test_pedido_invalido_ou_grande(self):
         self.assertEqual(bruto(self.a.sock, b"isto nao e json\n")["erro"], "pedido_invalido")
         self.assertEqual(bruto(self.a.sock, b"[1,2]\n")["erro"], "pedido_invalido")
-        self.assertEqual(bruto(self.a.sock, b"x" * 5000 + b"\n")["erro"], "pedido_grande")
+        self.assertEqual(bruto(self.a.sock, b"x" * 70000 + b"\n")["erro"], "pedido_grande")
 
     def test_unidade_ausente_e_falha_do_systemctl(self):
         self.a.marcar("ausente-dovecot.service")

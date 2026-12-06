@@ -12,3 +12,18 @@ contas_email.json
 *.key
 id_ed25519*
 console_ed25519*
+
+# Nunca versionar: checkpoints e anotações de sessão (contêm senhas do laboratório), segredos e dados de execução
+CHECKPOINT*
+checkpoint*
+segredo*.txt
+lab-segredo*
+agente-lab.json
+python-caminho.txt
+*.log
+*.bak
+*.orig-n2
+db-*.sqlite3
+.env
+# Backups de reescrita do git
+.git-rewrite/

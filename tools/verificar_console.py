@@ -2,12 +2,14 @@
 
 Variáveis de ambiente: CONSOLE_URL (padrão http://192.168.100.10:8000), ADM_USER/ADM_PASS,
 OP_USER/OP_PASS, LEI_USER/LEI_PASS. As senhas nunca ficam no código.
+CONSOLE_INSEGURO=1 não valida o certificado (o do laboratório é autoassinado; use só se ele não estiver instalado no sistema).
 """
 
 import hashlib
 import http.cookiejar
 import json
 import os
+import ssl
 import sys
 import time
 import urllib.error
@@ -32,9 +34,13 @@ class Cliente:
             def redirect_request(self, *args, **kwargs):
                 return None
 
-        self.abridor = urllib.request.build_opener(
-            urllib.request.HTTPCookieProcessor(self.jar), SemRedirecionar
-        )
+        manipuladores = [urllib.request.HTTPCookieProcessor(self.jar), SemRedirecionar]
+        if os.environ.get("CONSOLE_INSEGURO") == "1":
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            manipuladores.append(urllib.request.HTTPSHandler(context=ctx))
+        self.abridor = urllib.request.build_opener(*manipuladores)
 
     def token(self):
         return next((c.value for c in self.jar if c.name == "csrftoken"), "")

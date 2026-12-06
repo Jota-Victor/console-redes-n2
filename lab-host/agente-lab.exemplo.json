@@ -1,0 +1,13 @@
+{
+  "bind": "192.168.56.1",
+  "porta": 8765,
+  "origens": ["192.168.56.10"],
+  "vboxmanage": "C:\\Program Files\\Oracle\\VirtualBox\\VBoxManage.exe",
+  "bases": ["BASE-LINUX-v1"],
+  "redes": ["lab"],
+  "max_cpus": 2,
+  "max_memoria_mib": 4096,
+  "dir_vms": "C:\\Users\\SEU_USUARIO\\VirtualBox VMs",
+  "segredo_arquivo": "segredo.txt",
+  "log": "lab-agente.log"
+}

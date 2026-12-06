@@ -11,8 +11,9 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import auditoria, configuracoes, limite_login, operacao_servicos, tarefas, usuarios
-from .integracao import agente, correio, ftp, logs, metricas, operacoes, servicos, ssh
+from . import (auditoria, configuracoes, dhcp_gestao, dns_gestao, lab_gestao, limite_login, operacao_servicos, qos_gestao,
+               tarefas, usuarios)
+from .integracao import agente, correio, dns, ftp, logs, metricas, operacoes, servicos, ssh
 from .integracao.erros import ErroConsole
 from .models import AlteracaoHostname, EventoAuditoria, Tarefa
 from .permissoes import contas_permitidas, exige, papel
@@ -33,9 +34,9 @@ SUFIXOS_502 = (
 def _status(codigo):
     if codigo.startswith("nao_encontrad"):
         return 404
-    if codigo in ("ocupado", "usuario_existe"):
+    if codigo in ("ocupado", "usuario_existe", "duplicado", "conflito", "em_uso", "conflito_concessao", "pendente", "nada_pendente", "capacidade", "cota"):
         return 409  # outra operação já ocupa o recurso / nome já usado
-    if codigo in ("protegido", "proprio_usuario"):
+    if codigo in ("protegido", "proprio_usuario", "acesso_negado"):
         return 403
     if codigo == "limite":
         return 429
@@ -597,6 +598,285 @@ def api_configuracao_restaurar(request, parametro):
         return _erro(e)
     auditoria.anotar(request, f"{parametro} → versão {versao} → tarefa #{t.id}")
     return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+# --- DNS ---------------------------------------------------------------------------------------------
+@exige()
+def pagina_dns(request):
+    return render(request, "painel/dns.html", {"pagina": "dns"})
+
+
+@exige()
+@require_GET
+def api_dns(request):
+    return JsonResponse(dns_gestao.resumo())
+
+
+def _acao_dns(request, acao, **extra):
+    p = request.POST
+    entrada = {k: p.get(k, "") for k in ("nome", "tipo", "valor", "prio", "ttl")}
+    auditoria.anotar(request, f"{acao} {entrada['nome'][:40]} {entrada['tipo'][:6]} {entrada['valor'][:60]}".strip())
+    try:
+        t, criada = dns_gestao.solicitar(request.user, papel(request.user), acao, entrada, idem=p.get("idem", ""), **extra)
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"DNS {acao} → tarefa #{t.id}" + ("" if criada else " (repetição ignorada)"))
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+@exige("painel.gerir_dns", recurso="dns", acao="criar")
+@require_POST
+def api_dns_criar(request):
+    return _acao_dns(request, "criar")
+
+
+@exige("painel.gerir_dns", recurso="dns", acao="alterar")
+@require_POST
+def api_dns_alterar(request, registro_id):
+    return _acao_dns(request, "alterar", id_=registro_id)
+
+
+@exige("painel.gerir_dns", recurso="dns", acao="remover")
+@require_POST
+def api_dns_remover(request, registro_id):
+    return _acao_dns(request, "remover", id_=registro_id)
+
+
+@exige("painel.gerir_dns", recurso="dns", acao="restaurar")
+@require_POST
+def api_dns_restaurar(request):
+    try:
+        versao = int(request.POST.get("versao", ""))
+    except ValueError:
+        return JsonResponse({"erro": "versao_invalida", "mensagem": "Informe o número da versão."}, status=400)
+    auditoria.anotar(request, f"restaurar versão {versao}")
+    try:
+        t, criada = dns_gestao.solicitar(request.user, papel(request.user), "restaurar", versao=versao,
+                                         idem=request.POST.get("idem", ""))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"DNS restaurar v{versao} → tarefa #{t.id}")
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+@exige(recurso="dns", acao="consultar")
+@require_POST
+def api_dns_consultar(request):
+    nome, tipo, proto = request.POST.get("nome", ""), request.POST.get("tipo", "A").upper(), request.POST.get("proto", "udp")
+    auditoria.anotar(request, f"{nome[:60]} {tipo[:6]} {proto[:3]}")
+    try:
+        r = dns_gestao.consultar(nome, tipo, proto)
+    except ErroConsole as e:
+        return _erro(e)
+    return JsonResponse(r)
+
+
+# --- DHCP --------------------------------------------------------------------------------------------
+@exige()
+def pagina_dhcp(request):
+    return render(request, "painel/dhcp.html", {"pagina": "dhcp"})
+
+
+@exige()
+@require_GET
+def api_dhcp(request):
+    return JsonResponse(dhcp_gestao.resumo())
+
+
+def _acao_dhcp(request, acao, **extra):
+    p = request.POST
+    chaves = ("mac", "ip", "hostname", "pool_inicio", "pool_fim", "validade_s", "dns", "dominio")
+    entrada = {k: p.get(k, "") for k in chaves}
+    auditoria.anotar(request, f"{acao} {entrada['mac'][:17]} {entrada['ip'][:15]}".strip())
+    try:
+        t, criada = dhcp_gestao.solicitar(request.user, papel(request.user), acao, entrada, idem=p.get("idem", ""), **extra)
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"DHCP {acao} → tarefa #{t.id}" + ("" if criada else " (repetição ignorada)"))
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+@exige("painel.gerir_dhcp", recurso="dhcp", acao="criar_reserva")
+@require_POST
+def api_dhcp_reserva_criar(request):
+    return _acao_dhcp(request, "criar_reserva")
+
+
+@exige("painel.gerir_dhcp", recurso="dhcp", acao="alterar_reserva")
+@require_POST
+def api_dhcp_reserva_alterar(request, reserva_id):
+    return _acao_dhcp(request, "alterar_reserva", id_=reserva_id)
+
+
+@exige("painel.gerir_dhcp", recurso="dhcp", acao="remover_reserva")
+@require_POST
+def api_dhcp_reserva_remover(request, reserva_id):
+    return _acao_dhcp(request, "remover_reserva", id_=reserva_id)
+
+
+@exige("painel.gerir_dhcp", recurso="dhcp", acao="parametros")
+@require_POST
+def api_dhcp_parametros(request):
+    return _acao_dhcp(request, "parametros")
+
+
+@exige("painel.gerir_dhcp", recurso="dhcp", acao="restaurar")
+@require_POST
+def api_dhcp_restaurar(request):
+    try:
+        versao = int(request.POST.get("versao", ""))
+    except ValueError:
+        return JsonResponse({"erro": "versao_invalida", "mensagem": "Informe o número da versão."}, status=400)
+    auditoria.anotar(request, f"restaurar versão {versao}")
+    try:
+        t, criada = dhcp_gestao.solicitar(request.user, papel(request.user), "restaurar", versao=versao,
+                                          idem=request.POST.get("idem", ""))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"DHCP restaurar v{versao} → tarefa #{t.id}")
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+# --- QoS (serviço exclusivo) -------------------------------------------------------------------------
+@exige()
+def pagina_qos(request):
+    return render(request, "painel/qos.html", {"pagina": "qos"})
+
+
+@exige()
+@require_GET
+def api_qos(request):
+    return JsonResponse(qos_gestao.resumo())
+
+
+def _tarefa_qos(request, acao, **extra):
+    try:
+        t, criada = qos_gestao.solicitar(request.user, papel(request.user), acao, idem=request.POST.get("idem", ""), **extra)
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"QoS {acao} → tarefa #{t.id}" + ("" if criada else " (repetição ignorada)"))
+    return JsonResponse(tarefas.como_dict(t), status=202 if criada else 200)
+
+
+@exige("painel.gerir_qos", recurso="qos", acao="aplicar")
+@require_POST
+def api_qos_aplicar(request):
+    p = request.POST
+    entrada = {k: p.get(k, "") for k in ("preset", "link_kbit", "prioritaria_kbit", "volume_teto_kbit", "sem_janela")}
+    auditoria.anotar(request, f"preset={entrada['preset'][:12]} link={entrada['link_kbit'][:8]}")
+    return _tarefa_qos(request, "aplicar", entrada=entrada)
+
+
+@exige("painel.gerir_qos", recurso="qos", acao="remover")
+@require_POST
+def api_qos_remover(request):
+    return _tarefa_qos(request, "remover")
+
+
+@exige("painel.gerir_qos", recurso="qos", acao="restaurar")
+@require_POST
+def api_qos_restaurar(request):
+    try:
+        versao = int(request.POST.get("versao", ""))
+    except ValueError:
+        return JsonResponse({"erro": "versao_invalida", "mensagem": "Informe o número da versão."}, status=400)
+    auditoria.anotar(request, f"restaurar versão {versao}")
+    return _tarefa_qos(request, "restaurar", versao=versao)
+
+
+@exige("painel.gerir_qos", recurso="qos", acao="confirmar")
+@require_POST
+def api_qos_confirmar(request):
+    try:
+        v = qos_gestao.confirmar(request.user, papel(request.user))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"política v{v.versao} confirmada")
+    return JsonResponse({"versao": v.versao, "estado": v.estado})
+
+
+# --- Laboratório virtual -----------------------------------------------------------------------------
+@exige()
+def pagina_lab(request):
+    return render(request, "painel/lab.html", {"pagina": "lab"})
+
+
+@exige()
+@require_GET
+def api_lab(request):
+    return JsonResponse(lab_gestao.resumo(request.user, papel(request.user)))
+
+
+@exige(recurso="lab", acao="indicadores")
+@require_GET
+def api_lab_indicadores(request):
+    try:
+        return JsonResponse(lab_gestao.indicadores(request.user, papel(request.user)))
+    except ErroConsole as e:
+        return _erro(e)
+
+
+def _resposta_lab(request, acao, t):
+    auditoria.anotar(request, f"lab {acao} → tarefa #{t.id}")
+    return JsonResponse(tarefas.como_dict(t), status=202)
+
+
+@exige("painel.usar_lab", recurso="lab", acao="solicitar")
+@require_POST
+def api_lab_criar(request):
+    p = request.POST
+    try:
+        imagem, perfil = int(p.get("imagem", "")), int(p.get("perfil", ""))
+    except ValueError:
+        return JsonResponse({"erro": "entrada_invalida", "mensagem": "Escolha uma imagem e um perfil."}, status=400)
+    auditoria.anotar(request, f"imagem={imagem} perfil={perfil}")
+    try:
+        t, i, nova = lab_gestao.solicitar_criacao(request.user, papel(request.user), imagem, perfil, p.get("idem", ""))
+    except ErroConsole as e:
+        return _erro(e)
+    auditoria.anotar(request, f"{i.nome_vm} → tarefa #{t.id}" + ("" if nova else " (repetição ignorada)"))
+    return JsonResponse({**tarefas.como_dict(t), "instancia": i.codigo}, status=202 if nova else 200)
+
+
+def _acao_lab(request, codigo, acao, funcao, **extra):
+    p = request.POST
+    auditoria.anotar(request, f"{acao} {codigo[:12]}")
+    try:
+        t, i = funcao(request.user, papel(request.user), codigo, idem=p.get("idem", ""), **extra)
+    except ErroConsole as e:
+        return _erro(e)
+    return _resposta_lab(request, f"{acao} {i.nome_vm}", t)
+
+
+@exige("painel.usar_lab", recurso="lab", acao="iniciar")
+@require_POST
+def api_lab_iniciar(request, codigo):
+    return _acao_lab(request, codigo, "iniciar", lab_gestao.solicitar_iniciar)
+
+
+@exige("painel.usar_lab", recurso="lab", acao="desligar")
+@require_POST
+def api_lab_desligar(request, codigo):
+    return _acao_lab(request, codigo, "desligar", lab_gestao.solicitar_desligar, forcar=request.POST.get("forcar") == "1")
+
+
+@exige("painel.usar_lab", recurso="lab", acao="excluir")
+@require_POST
+def api_lab_excluir(request, codigo):
+    return _acao_lab(request, codigo, "excluir", lab_gestao.solicitar_exclusao, forcar=request.POST.get("forcar") == "1")
+
+
+@exige("painel.usar_lab", recurso="lab", acao="revelar_conexao")
+@require_POST
+def api_lab_conexao(request, codigo):
+    auditoria.anotar(request, f"dados de conexão de {codigo[:12]}")
+    try:
+        dados = lab_gestao.conexao(request.user, papel(request.user), codigo)
+    except ErroConsole as e:
+        return _erro(e)
+    r = JsonResponse(dados)
+    r["Cache-Control"] = "no-store"
+    return r
 
 
 # --- Usuários (somente administrador) ------------------------------------------------------------

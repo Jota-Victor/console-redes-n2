@@ -1,0 +1,226 @@
+{% extends "painel/base.html" %}
+{% block titulo %}DNS{% endblock %}
+{% block conteudo %}
+<h2>DNS interno · {{ servidor.nome }} · {{ servidor.ip }}</h2>
+<p id="status" class="status" role="status">Carregando…</p>
+<section class="card">
+  <h3>Resumo</h3>
+  <div class="rolagem"><table><tbody id="resumo"></tbody></table></div>
+  <p class="mudo">Cada alteração gera uma nova versão com todos os registros, valida as zonas com
+    <code>named-checkzone</code>, recarrega o BIND e só é confirmada depois que o servidor responde
+    como esperado (UDP e TCP). O serial SOA sempre aumenta.</p>
+</section>
+<section class="card" style="margin-top:12px">
+  <h3>Registros em vigor</h3>
+  <div class="rolagem" style="max-height:520px"><table>
+    <thead><tr><th>Nome</th><th>Tipo</th><th>Valor</th><th>TTL</th><th>Ações</th></tr></thead>
+    <tbody id="registros"></tbody></table></div>
+  {% if pode.dns %}
+  <h3 style="margin-top:14px" id="form-titulo">Novo registro</h3>
+  <form id="form-reg" class="linha" novalidate>
+    <label>Nome<input type="text" id="r-nome" maxlength="100" placeholder="teste" autocomplete="off"></label>
+    <label>Tipo<select id="r-tipo"><option>A</option><option>CNAME</option><option>MX</option>
+      <option>TXT</option><option>PTR</option></select></label>
+    <label>Valor<input type="text" id="r-valor" maxlength="200" placeholder="192.168.100.50" autocomplete="off"></label>
+    <label id="l-prio" hidden>Prioridade<input id="r-prio" type="number" min="0" max="65535" value="10"></label>
+    <label>TTL (s)<input id="r-ttl" type="number" min="60" max="86400" value="300"></label>
+    <button class="btn" type="submit" id="r-enviar">Criar…</button>
+    <button class="btn sec" type="button" id="r-cancelar" hidden>Cancelar edição</button>
+  </form>
+  <p class="mudo" id="r-ajuda">A: endereço IPv4 da rede do laboratório · CNAME/MX/PTR: nome da zona
+    (ex.: <code>site</code>) · PTR: nome = último número do IP.</p>
+  <p class="campo-erro" id="r-erro" role="alert"></p>
+  {% else %}
+  <p class="alerta aviso">Seu perfil ({{ papel }}) permite apenas consultar o DNS.</p>
+  {% endif %}
+</section>
+<section class="card" style="margin-top:12px">
+  <h3>Consultar o servidor DNS</h3>
+  <form id="form-consulta" class="linha" novalidate>
+    <label>Nome<input type="text" id="c-nome" value="site.empresa.test" autocomplete="off"></label>
+    <label>Tipo<select id="c-tipo"><option>A</option><option>MX</option><option>PTR</option>
+      <option>CNAME</option><option>TXT</option><option>NS</option><option>SOA</option></select></label>
+    <label>Protocolo<select id="c-proto"><option value="udp">UDP</option><option value="tcp">TCP</option></select></label>
+    <button class="btn sec" type="submit">Consultar</button>
+  </form>
+  <p class="mudo">A consulta vai direto ao BIND do laboratório, sem passar por cache nem pelo arquivo hosts.</p>
+  <div id="c-res" role="status"></div>
+</section>
+<section class="card" style="margin-top:12px">
+  <h3>Versões</h3>
+  <div class="rolagem"><table>
+    <thead><tr><th>Versão</th><th>Serial</th><th>Estado</th><th>Origem</th><th>Mudança</th><th>Autor</th>
+      <th>Quando</th><th>Validação</th><th></th></tr></thead>
+    <tbody id="versoes"></tbody></table></div>
+</section>
+<section class="card" style="margin-top:12px"><h3>Operações recentes</h3>
+  <ul class="ops" id="operacoes" aria-live="polite"></ul>
+  <p><a class="btn sec" href="{% url 'logs' %}">Ver logs do BIND</a></p></section>
+<dialog id="confirmar-dns" aria-labelledby="cd-titulo">
+  <h3 id="cd-titulo">Confirmar</h3>
+  <p id="cd-texto"></p>
+  <form method="dialog"><button class="btn sec" value="nao">Cancelar</button>
+    <button class="btn" value="sim">Confirmar</button></form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+const PODE = {{ pode.dns|yesno:"true,false" }};
+const ESTADOS_VERSAO = {atual: ["● Atual", "ok"], anterior: ["○ Anterior", "neutro"], recusada: ["✖ Recusada", "erro"],
+  revertida: ["↩ Revertida", "aviso"], incerta: ["? Incerta", "aviso"], aplicando: ["↻ Aplicando", "info"]};
+let dados = null, editando = null, ocupado = false;
+
+async function carregar() {
+  try { dados = await api("/api/dns/"); } catch (e) { document.getElementById("status").textContent = e.message; return; }
+  document.getElementById("status").textContent = dados.inicializado
+    ? "Versão " + dados.versao_atual + " em vigor · serial " + dados.serial_atual
+    : "O DNS ainda não foi inicializado: execute 'manage.py dns_inicializar' no servidor.";
+  const ag = dados.agente || {};
+  const linhas = [
+    ["Zona direta", dados.zona], ["Zona reversa", dados.reversa],
+    ["Servidor e porta", dados.servidor + ":" + dados.porta + " (UDP e TCP)"],
+    ["Redes autorizadas (A/PTR)", dados.redes.join(", ")],
+    ["Serial nos arquivos", ag.erro ? "indisponível (" + ag.erro + ")" : ag.serial_direta + " (direta) · " + ag.serial_reversa + " (reversa)"],
+    ["named-checkconf", ag.checkconf ? (ag.checkconf.ok ? "configuração válida" : "ERRO: " + ag.checkconf.mensagem) : "—"],
+  ];
+  document.getElementById("resumo").replaceChildren(...linhas.map(([k, v]) => h("tr", {}, h("th", {scope: "row"}, k), h("td", {}, v))));
+  desenharRegistros(); desenharVersoes();
+}
+function desenharRegistros() {
+  const corpo = document.getElementById("registros");
+  corpo.replaceChildren();
+  if (!dados.registros.length) { corpo.append(h("tr", {}, h("td", {colspan: 5, class: "vazio"}, "Sem registros."))); return; }
+  for (const r of dados.registros) {
+    corpo.append(h("tr", {}, h("td", {}, r.fqdn), h("td", {}, r.tipo), h("td", {}, r.exibicao), h("td", {}, r.ttl),
+      h("td", {}, PODE ? h("span", {},
+        h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => iniciarEdicao(r)}, "Editar"), " ",
+        r.protegido ? h("small", {class: "mudo"}, "essencial")
+          : h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedirRemocao(r)}, "Remover")) : "")));
+  }
+}
+function desenharVersoes() {
+  const corpo = document.getElementById("versoes");
+  corpo.replaceChildren();
+  for (const v of dados.historico) {
+    const e = ESTADOS_VERSAO[v.estado] || [v.estado, "neutro"];
+    corpo.append(h("tr", {}, h("td", {}, "v" + v.versao), h("td", {}, v.serial),
+      h("td", {}, h("span", {class: "selo " + e[1]}, e[0])),
+      h("td", {}, v.origem + (v.restaura_versao ? " de v" + v.restaura_versao : "")),
+      h("td", {}, h("small", {}, v.descricao || "")), h("td", {}, v.autor), h("td", {}, fmtData(v.criada_em)),
+      h("td", {}, h("small", {}, v.validacao || "")),
+      h("td", {}, PODE && v.estado === "anterior"
+        ? h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedirRestauracao(v)}, "Restaurar") : "")));
+  }
+}
+function confirmar(titulo, texto, aoConfirmar) {
+  const dlg = document.getElementById("confirmar-dns");
+  document.getElementById("cd-titulo").textContent = titulo;
+  document.getElementById("cd-texto").textContent = texto;
+  dlg.returnValue = "nao";
+  dlg.onclose = () => { if (dlg.returnValue === "sim") aoConfirmar(); };
+  dlg.showModal();
+}
+function idem() {
+  return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64).padEnd(8, "0");
+}
+async function enviar(url, campos, rotulo) {
+  ocupado = true; desenharRegistros(); desenharVersoes();
+  document.getElementById("r-erro") && (document.getElementById("r-erro").textContent = "");
+  try {
+    const t = await post(url, {...campos, idem: idem()});
+    notificar("info", "Tarefa #" + t.id + " solicitada: " + rotulo);
+    for (let i = 0; i < 90; i++) {
+      const s = await api("/api/tarefas/" + t.id + "/");
+      if (["concluida", "falha", "resultado_desconhecido"].includes(s.estado)) {
+        notificar({concluida: "ok", falha: "erro", resultado_desconhecido: "aviso"}[s.estado], "#" + t.id + " " + rotulo + ": " + s.detalhe);
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    cancelarEdicao();
+  } catch (e) {
+    const alvo = document.getElementById("r-erro");
+    if (alvo) alvo.textContent = e.message;
+    notificar("erro", e.message);
+  }
+  ocupado = false; await carregar(); atualizarOperacoes();
+}
+function lerForm() {
+  return {nome: document.getElementById("r-nome").value.trim(), tipo: document.getElementById("r-tipo").value,
+    valor: document.getElementById("r-valor").value.trim(), prio: document.getElementById("r-prio").value,
+    ttl: document.getElementById("r-ttl").value};
+}
+function ajustarTipo() {
+  const t = document.getElementById("r-tipo").value;
+  document.getElementById("l-prio").hidden = t !== "MX";
+  document.getElementById("r-valor").placeholder = {A: "192.168.100.50", CNAME: "site", MX: "correio", TXT: "texto", PTR: "site"}[t];
+  document.getElementById("r-nome").placeholder = t === "PTR" ? "50" : t === "MX" ? "@" : "teste";
+}
+function iniciarEdicao(r) {
+  editando = r;
+  document.getElementById("form-titulo").textContent = "Editar " + r.fqdn + " " + r.tipo;
+  document.getElementById("r-nome").value = r.nome; document.getElementById("r-tipo").value = r.tipo;
+  document.getElementById("r-valor").value = r.valor; document.getElementById("r-ttl").value = r.ttl;
+  document.getElementById("r-prio").value = r.prio ?? 10;
+  document.getElementById("r-nome").disabled = document.getElementById("r-tipo").disabled = !!r.protegido;
+  document.getElementById("r-enviar").textContent = "Salvar…"; document.getElementById("r-cancelar").hidden = false;
+  ajustarTipo(); document.getElementById("form-reg").scrollIntoView({behavior: "smooth"});
+}
+function cancelarEdicao() {
+  editando = null;
+  const f = document.getElementById("form-reg");
+  if (!f) return;
+  f.reset(); document.getElementById("r-nome").disabled = document.getElementById("r-tipo").disabled = false;
+  document.getElementById("form-titulo").textContent = "Novo registro";
+  document.getElementById("r-enviar").textContent = "Criar…"; document.getElementById("r-cancelar").hidden = true;
+  ajustarTipo();
+}
+function pedirRemocao(r) {
+  confirmar("REMOVER registro", "Servidor " + dados.servidor + ": " + r.fqdn + " " + r.tipo + " " + r.exibicao +
+    " será removido. Será criada uma nova versão; a anterior pode ser restaurada.",
+    () => enviar("/api/dns/registros/" + r.id + "/remover/", {}, "remover " + r.fqdn));
+}
+function pedirRestauracao(v) {
+  confirmar("RESTAURAR versão " + v.versao, "Os registros da versão " + v.versao + " (" + v.registros +
+    " registros) voltarão a valer como uma NOVA versão, com serial maior, validação e verificação.",
+    () => enviar("/api/dns/restaurar/", {versao: String(v.versao)}, "restaurar v" + v.versao));
+}
+function iniciarForm() {
+  const f = document.getElementById("form-reg");
+  if (!f) return;
+  document.getElementById("r-tipo").addEventListener("change", ajustarTipo);
+  document.getElementById("r-cancelar").addEventListener("click", cancelarEdicao);
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const c = lerForm();
+    if (!c.valor) { document.getElementById("r-erro").textContent = "Informe o valor."; return; }
+    const url = editando ? "/api/dns/registros/" + editando.id + "/" : "/api/dns/registros/";
+    confirmar(editando ? "ALTERAR registro" : "CRIAR registro",
+      "Servidor " + dados.servidor + ": " + (editando ? editando.fqdn + " " + editando.tipo + " " + editando.exibicao + " → " : "") +
+      c.nome + " " + c.tipo + " " + c.valor + ". As zonas serão validadas, recarregadas e conferidas por consulta.",
+      () => enviar(url, c, (editando ? "alterar " : "criar ") + c.nome + " " + c.tipo));
+  });
+}
+document.getElementById("form-consulta").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const alvo = document.getElementById("c-res");
+  try {
+    const r = await post("/api/dns/consultar/", {nome: document.getElementById("c-nome").value, tipo: document.getElementById("c-tipo").value,
+      proto: document.getElementById("c-proto").value});
+    alvo.replaceChildren(h("p", {}, h("span", {class: "selo " + (r.rcode === "NOERROR" ? "ok" : "aviso")}, r.rcode),
+      " " + r.nome + " " + r.tipo + " via " + r.proto.toUpperCase() + " em " + r.ms + " ms" +
+      (r.autoritativa ? " · autoritativa" : "")),
+      r.respostas.length ? h("table", {}, h("tbody", {}, ...r.respostas.map((i) => h("tr", {},
+        h("td", {}, i.nome), h("td", {}, i.tipo), h("td", {}, i.ttl), h("td", {}, i.valor)))))
+        : h("p", {class: "mudo"}, r.rcode === "NXDOMAIN" ? "Nome inexistente (resposta negativa)." : "Sem registros deste tipo."));
+  } catch (e) { alvo.replaceChildren(h("p", {class: "campo-erro"}, e.message)); }
+});
+async function atualizarOperacoes() {
+  try {
+    const r = await api("/api/tarefas/?tamanho=25");
+    renderOperacoes(document.getElementById("operacoes"), r.tarefas.filter((o) => o.tipo.startsWith("dns")));
+  } catch (e) { /* o aviso de comunicação já é mostrado por api() */ }
+}
+iniciarForm(); ajustarTipo(); carregar(); atualizarOperacoes();
+</script>
+{% endblock %}

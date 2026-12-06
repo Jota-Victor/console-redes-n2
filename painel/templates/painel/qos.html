@@ -1,0 +1,159 @@
+{% extends "painel/base.html" %}
+{% block titulo %}QoS{% endblock %}
+{% block conteudo %}
+<h2>QoS e banda dinâmica · {{ servidor.nome }} · {{ servidor.ip }}</h2>
+<p id="status" class="status" role="status">Carregando…</p>
+<section class="card" id="bloco-pendente" hidden>
+  <h3>Política aguardando confirmação</h3>
+  <p id="pend-texto"></p>
+  {% if pode.qos %}<button class="btn" type="button" id="btn-confirmar">Confirmar política</button>{% endif %}
+  <p class="mudo">Sem confirmação, o <em>agente do servidor</em> (não o console) reverte sozinho para a política anterior. É o que protege o acesso
+    ao painel caso a regra seja ruim.</p>
+</section>
+<section class="card">
+  <h3>Política em vigor</h3>
+  <div class="rolagem"><table><tbody id="resumo"></tbody></table></div>
+  <div class="rolagem" style="margin-top:8px"><table>
+    <thead><tr><th>Classe</th><th>Prioridade</th><th>Garantido</th><th>Teto</th><th>Captura (filtros)</th><th>Enviado</th><th>Descartes</th></tr></thead>
+    <tbody id="classes"></tbody></table></div>
+  <p class="mudo">Garantido (rate): banda reservada à classe. Teto (ceil): quanto ela pode tomar emprestado quando as outras não usam.
+    Prioridade menor = atendida primeiro quando há disputa. As respostas do SSH (22) e do console (8443) entram sempre na classe prioritária.</p>
+</section>
+{% if pode.qos %}
+<section class="card" style="margin-top:12px">
+  <h3>Aplicar política</h3>
+  <form id="form-qos" class="linha" novalidate>
+    <label>Modelo<select id="q-preset">
+      <option value="classes">Classes com banda dinâmica (HTB + fq_codel)</option>
+      <option value="fila_unica">Fila única (linha de base do experimento)</option>
+    </select></label>
+    <label>Capacidade do enlace (kbit/s)<input id="q-link" type="number" min="2000" max="1000000" value="20000"></label>
+    <label>Garantido da classe prioritária (kbit/s)<input id="q-prio" type="number" min="1" placeholder="20% do enlace"></label>
+    <label>Teto da classe volume (kbit/s)<input id="q-vol" type="number" min="1" placeholder="60% do enlace"></label>
+    <label class="check"><input type="checkbox" id="q-janela" checked> Exigir confirmação em <span id="q-seg">60</span> s (senão reverte)</label>
+    <button class="btn" type="submit">Aplicar…</button>
+    <button class="btn sec" type="button" id="btn-remover">Remover política…</button>
+  </form>
+  <p class="campo-erro" id="q-erro" role="alert"></p>
+  <p class="mudo">A capacidade do enlace é um limite <em>configurado</em> do experimento (o enlace virtual do VirtualBox não tem
+    velocidade própria); as classes dividem essa capacidade. Portas do experimento: volume 5301, interativo TCP 5302, interativo UDP 5303
+    (<code>tools/qos_medidor.py</code>).</p>
+</section>
+{% else %}
+<p class="alerta aviso" style="margin-top:12px">Seu perfil ({{ papel }}) permite apenas consultar o QoS.</p>
+{% endif %}
+<section class="card" style="margin-top:12px">
+  <h3>Versões</h3>
+  <div class="rolagem"><table>
+    <thead><tr><th>Versão</th><th>Estado</th><th>Origem</th><th>Mudança</th><th>Autor</th><th>Quando</th><th>Validação</th><th></th></tr></thead>
+    <tbody id="versoes"></tbody></table></div>
+</section>
+<section class="card" style="margin-top:12px"><h3>Operações recentes</h3>
+  <ul class="ops" id="operacoes" aria-live="polite"></ul></section>
+<dialog id="confirmar-qos" aria-labelledby="cd-titulo">
+  <h3 id="cd-titulo">Confirmar</h3>
+  <p id="cd-texto"></p>
+  <form method="dialog"><button class="btn sec" value="nao">Cancelar</button>
+    <button class="btn" value="sim">Confirmar</button></form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+const PODE = {{ pode.qos|yesno:"true,false" }};
+const ESTADOS_VERSAO = {atual: ["● Atual", "ok"], anterior: ["○ Anterior", "neutro"], recusada: ["✖ Recusada", "erro"],
+  revertida: ["↩ Revertida", "aviso"], incerta: ["? Incerta", "aviso"], aplicando: ["↻ Aplicando", "info"], pendente: ["⏳ Pendente", "info"]};
+let dados = null, ocupado = false;
+const rotuloFiltro = (f) => f.proto === "icmp" ? "ICMP" : f.proto.toUpperCase() + " " + (f.lado === "origem" ? "origem" : "destino") + " " + f.porta + (f.protegido ? " (protegido)" : "");
+
+async function carregar() {
+  try { dados = await api("/api/qos/"); } catch (e) { document.getElementById("status").textContent = e.message; return; }
+  const ag = dados.agente || {}, c = dados.config;
+  document.getElementById("q-seg") && (document.getElementById("q-seg").textContent = dados.janela_padrao_s);
+  document.getElementById("status").textContent = "Versão " + dados.versao_atual + " em vigor" + (c ? " · " + (c.modo === "classes" ? "classes com banda dinâmica" : "fila única") : " · sem política (tráfego sem classes)");
+  const pend = ag.pendente;
+  document.getElementById("bloco-pendente").hidden = !(dados.pendente && pend);
+  if (dados.pendente && pend) document.getElementById("pend-texto").textContent = "A versão " + dados.pendente.versao + " está instalada. Faltam " + pend.restam_s + " s para a reversão automática.";
+  const linhas = [["Interface (rede interna)", ag.erro ? "indisponível (" + ag.erro + ")" : ag.interface || "não encontrada"],
+    ["Raiz HTB no tc", ag.tc ? (ag.tc.raiz_htb ? "instalada" : "ausente") : "—"],
+    ["tc confere com a política", ag.erro ? "—" : ag.confere ? "sim" : "NÃO — reaplique ou restaure"]];
+  if (ag.revertida) linhas.push(["Última reversão automática", "versão " + ag.revertida.id + " às " + fmtData(ag.revertida.hora || null)]);
+  document.getElementById("resumo").replaceChildren(...linhas.map(([k, v]) => h("tr", {}, h("th", {scope: "row"}, k), h("td", {}, v))));
+  const cc = document.getElementById("classes");
+  cc.replaceChildren();
+  const tcPor = {};
+  ((ag.tc && ag.tc.classes) || []).forEach((x) => { tcPor[x.classid] = x; });
+  if (!c) cc.append(h("tr", {}, h("td", {colspan: 7, class: "vazio"}, "Sem classes: todo o tráfego usa a fila padrão do sistema.")));
+  else c.classes.forEach((k, i) => {
+    const t = tcPor["1:" + ["10", "20", "30", "40", "50", "60", "70", "80"][i]] || {};
+    cc.append(h("tr", {}, h("td", {}, h("strong", {}, k.id), h("br"), h("small", {}, k.nome || "")), h("td", {}, k.prio), h("td", {}, k.garantido_kbit + " kbit/s"),
+      h("td", {}, k.teto_kbit + " kbit/s"), h("td", {}, k.padrao ? "tudo o que não casar" : (k.filtros || []).map(rotuloFiltro).join(" · ") || "—"),
+      h("td", {}, t.bytes != null ? fmtBytes(t.bytes) : "—"), h("td", {}, t.descartes != null ? t.descartes : "—")));
+  });
+  const cv = document.getElementById("versoes");
+  cv.replaceChildren();
+  for (const v of dados.historico) {
+    const e = ESTADOS_VERSAO[v.estado] || [v.estado, "neutro"];
+    cv.append(h("tr", {}, h("td", {}, "v" + v.versao), h("td", {}, h("span", {class: "selo " + e[1]}, e[0])),
+      h("td", {}, v.origem + (v.restaura_versao ? " de v" + v.restaura_versao : "")), h("td", {}, h("small", {}, v.descricao || v.modo)),
+      h("td", {}, v.autor), h("td", {}, fmtData(v.criada_em)), h("td", {}, h("small", {}, v.validacao || "")),
+      h("td", {}, PODE && v.estado === "anterior" ? h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedirRestauracao(v)}, "Restaurar") : "")));
+  }
+}
+function confirmar(titulo, texto, aoConfirmar) {
+  const dlg = document.getElementById("confirmar-qos");
+  document.getElementById("cd-titulo").textContent = titulo;
+  document.getElementById("cd-texto").textContent = texto;
+  dlg.returnValue = "nao";
+  dlg.onclose = () => { if (dlg.returnValue === "sim") aoConfirmar(); };
+  dlg.showModal();
+}
+const idem = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64).padEnd(8, "0");
+async function enviar(url, campos, rotulo) {
+  ocupado = true;
+  const er = document.getElementById("q-erro");
+  if (er) er.textContent = "";
+  try {
+    const t = await post(url, {...campos, idem: idem()});
+    notificar("info", "Tarefa #" + t.id + " solicitada: " + rotulo);
+    for (let i = 0; i < 90; i++) {
+      const s = await api("/api/tarefas/" + t.id + "/");
+      if (["concluida", "falha", "resultado_desconhecido"].includes(s.estado)) {
+        notificar({concluida: "ok", falha: "erro", resultado_desconhecido: "aviso"}[s.estado], "#" + t.id + " " + rotulo + ": " + s.detalhe);
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  } catch (e) { if (er) er.textContent = e.message; notificar("erro", e.message); }
+  ocupado = false; await carregar(); atualizarOperacoes();
+}
+function pedirRestauracao(v) {
+  confirmar("RESTAURAR versão " + v.versao, "A política da versão " + v.versao + " voltará a valer como uma NOVA versão, com a mesma janela de confirmação.",
+    () => enviar("/api/qos/restaurar/", {versao: String(v.versao)}, "restaurar v" + v.versao));
+}
+if (PODE) {
+  document.getElementById("form-qos").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const c = {preset: document.getElementById("q-preset").value, link_kbit: document.getElementById("q-link").value,
+      prioritaria_kbit: document.getElementById("q-prio").value, volume_teto_kbit: document.getElementById("q-vol").value,
+      sem_janela: document.getElementById("q-janela").checked ? "0" : "1"};
+    confirmar("APLICAR política de QoS", "Servidor {{ servidor.ip }}: modelo '" + c.preset + "', enlace de " + c.link_kbit + " kbit/s" +
+      (c.sem_janela === "1" ? ", SEM janela de confirmação." : ". Você terá " + dados.janela_padrao_s + " s para confirmar; senão o agente reverte.") +
+      " O tráfego do SSH e do console fica protegido na classe prioritária.", () => enviar("/api/qos/aplicar/", c, "aplicar QoS (" + c.preset + ")"));
+  });
+  document.getElementById("btn-remover").addEventListener("click", () => confirmar("REMOVER política",
+    "Todas as classes e filtros serão removidos da interface interna; o tráfego volta a usar a fila padrão do sistema.",
+    () => enviar("/api/qos/remover/", {}, "remover política")));
+  document.getElementById("btn-confirmar").addEventListener("click", async () => {
+    try { const r = await post("/api/qos/confirmar/", {}); notificar("ok", "Política v" + r.versao + " confirmada."); } catch (e) { notificar("erro", e.message); }
+    carregar(); atualizarOperacoes();
+  });
+}
+async function atualizarOperacoes() {
+  try {
+    const r = await api("/api/tarefas/?tamanho=25");
+    renderOperacoes(document.getElementById("operacoes"), r.tarefas.filter((o) => o.tipo.startsWith("qos")));
+  } catch (e) { /* aviso já mostrado */ }
+}
+carregar(); atualizarOperacoes(); sondar(carregar, 3000);
+</script>
+{% endblock %}

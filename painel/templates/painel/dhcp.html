@@ -1,0 +1,204 @@
+{% extends "painel/base.html" %}
+{% block titulo %}DHCP{% endblock %}
+{% block conteudo %}
+<h2>DHCP interno · {{ servidor.nome }} · {{ servidor.ip }}</h2>
+<p id="status" class="status" role="status">Carregando…</p>
+<section class="card">
+  <h3>Resumo</h3>
+  <div class="rolagem"><table><tbody id="resumo"></tbody></table></div>
+  <p class="mudo">Três conceitos diferentes: <strong>reserva</strong> é uma regra da configuração (MAC → IP);
+    <strong>concessão</strong> é o empréstimo de um IP a um MAC até um prazo; <strong>renovação</strong> é o cliente
+    pedir de novo antes do vencimento. Remover uma reserva não revoga a concessão ativa: o cliente mantém o endereço até vencer.
+    O Kea escuta somente na interface da rede interna e o Debian não é anunciado como gateway.</p>
+</section>
+<section class="card" style="margin-top:12px">
+  <h3>Concessões (lidas do Kea)</h3>
+  <div class="rolagem"><table>
+    <thead><tr><th>Endereço</th><th>MAC</th><th>Nome</th><th>Tipo</th><th>Situação</th><th>Obtida/renovada</th><th>Expira em</th></tr></thead>
+    <tbody id="concessoes"></tbody></table></div>
+</section>
+<section class="card" style="margin-top:12px">
+  <h3>Reservas</h3>
+  <div class="rolagem"><table>
+    <thead><tr><th>MAC</th><th>Endereço</th><th>Nome</th><th>Ações</th></tr></thead>
+    <tbody id="reservas"></tbody></table></div>
+  {% if pode.dhcp %}
+  <h3 style="margin-top:14px" id="form-titulo">Nova reserva</h3>
+  <form id="form-reserva" class="linha" novalidate>
+    <label>MAC<input type="text" id="r-mac" maxlength="17" placeholder="08:00:27:aa:bb:cc" autocomplete="off"></label>
+    <label>Endereço<input type="text" id="r-ip" maxlength="15" placeholder="192.168.100.60" autocomplete="off"></label>
+    <label>Nome<input type="text" id="r-host" maxlength="63" placeholder="cliente" autocomplete="off"></label>
+    <button class="btn" type="submit" id="r-enviar">Criar…</button>
+    <button class="btn sec" type="button" id="r-cancelar" hidden>Cancelar edição</button>
+  </form>
+  <p class="campo-erro" id="r-erro" role="alert"></p>
+  <h3 style="margin-top:14px">Parâmetros da faixa dinâmica</h3>
+  <form id="form-param" class="linha" novalidate>
+    <label>Início<input type="text" id="p-ini" maxlength="15"></label>
+    <label>Fim<input type="text" id="p-fim" maxlength="15"></label>
+    <label>Duração (s)<input type="number" id="p-val" min="60" max="604800"></label>
+    <label>DNS<input type="text" id="p-dns" maxlength="60"></label>
+    <label>Domínio<input type="text" id="p-dom" maxlength="60"></label>
+    <button class="btn" type="submit">Aplicar…</button>
+  </form>
+  <p class="campo-erro" id="p-erro" role="alert"></p>
+  {% else %}
+  <p class="alerta aviso">Seu perfil ({{ papel }}) permite apenas consultar o DHCP.</p>
+  {% endif %}
+</section>
+<section class="card" style="margin-top:12px">
+  <h3>Versões</h3>
+  <div class="rolagem"><table>
+    <thead><tr><th>Versão</th><th>Estado</th><th>Origem</th><th>Mudança</th><th>Autor</th><th>Quando</th><th>Validação</th><th></th></tr></thead>
+    <tbody id="versoes"></tbody></table></div>
+</section>
+<section class="card" style="margin-top:12px"><h3>Operações recentes</h3>
+  <ul class="ops" id="operacoes" aria-live="polite"></ul>
+  <p><a class="btn sec" href="{% url 'logs' %}">Ver logs do Kea</a></p></section>
+<dialog id="confirmar-dhcp" aria-labelledby="cd-titulo">
+  <h3 id="cd-titulo">Confirmar</h3>
+  <p id="cd-texto"></p>
+  <form method="dialog"><button class="btn sec" value="nao">Cancelar</button>
+    <button class="btn" value="sim">Confirmar</button></form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+const PODE = {{ pode.dhcp|yesno:"true,false" }}, SERVIDOR_IP = "{{ servidor.ip }}";
+const ESTADOS_VERSAO = {atual: ["● Atual", "ok"], anterior: ["○ Anterior", "neutro"], recusada: ["✖ Recusada", "erro"],
+  revertida: ["↩ Revertida", "aviso"], incerta: ["? Incerta", "aviso"], aplicando: ["↻ Aplicando", "info"]};
+let dados = null, editando = null, ocupado = false;
+
+async function carregar() {
+  try { dados = await api("/api/dhcp/"); } catch (e) { document.getElementById("status").textContent = e.message; return; }
+  document.getElementById("status").textContent = dados.inicializado
+    ? "Versão " + dados.versao_atual + " em vigor"
+    : "O DHCP ainda não foi inicializado: execute 'manage.py dhcp_inicializar' no servidor.";
+  const ag = dados.agente || {}, c = dados.config;
+  const linhas = [["Rede", dados.rede + " (interface interna; sem gateway anunciado)"]];
+  if (c) linhas.push(["Faixa dinâmica", c.pool.join(" – ")], ["Duração da concessão", c.validade_s + " s"],
+    ["DNS entregue", c.dns.join(", ")], ["Domínio", c.dominio || "—"], ["Endereços fixos fora da faixa", dados.infra.join(", ")]);
+  linhas.push(["Servidor Kea", ag.erro ? "indisponível (" + ag.erro + ")" : (ag.ativo ? "ativo" : "inativo") + " · UDP/67 " + (ag.escutando_udp67 ? "escutando" : "sem socket") + " · interface " + (ag.interface || "?")],
+    ["Arquivo confere com a versão em vigor", ag.erro ? "—" : ag.confere ? "sim" : "NÃO — reaplique ou restaure"]);
+  document.getElementById("resumo").replaceChildren(...linhas.map(([k, v]) => h("tr", {}, h("th", {scope: "row"}, k), h("td", {}, v))));
+  desenhar();
+  if (c && !editandoParam) {
+    document.getElementById("p-ini") && (document.getElementById("p-ini").value = c.pool[0], document.getElementById("p-fim").value = c.pool[1],
+      document.getElementById("p-val").value = c.validade_s, document.getElementById("p-dns").value = c.dns.join(", "),
+      document.getElementById("p-dom").value = c.dominio || "");
+  }
+}
+let editandoParam = false;
+function desenhar() {
+  const cc = document.getElementById("concessoes"), co = (dados.concessoes || {itens: []});
+  cc.replaceChildren();
+  if (!co.itens.length) cc.append(h("tr", {}, h("td", {colspan: 7, class: "vazio"}, co.erro || "Nenhuma concessão registrada ainda.")));
+  for (const x of co.itens) cc.append(h("tr", {}, h("td", {}, x.ip), h("td", {}, x.mac), h("td", {}, x.hostname || "—"), h("td", {}, x.tipo),
+    h("td", {}, h("span", {class: "selo " + (x.ativa ? "ok" : "neutro")}, x.situacao)), h("td", {}, fmtData(x.obtida_ou_renovada_em)),
+    h("td", {}, x.ativa ? idade(x.restam_s) : "—")));
+  const cr = document.getElementById("reservas");
+  cr.replaceChildren();
+  const rs = dados.config ? dados.config.reservas : [];
+  if (!rs.length) cr.append(h("tr", {}, h("td", {colspan: 4, class: "vazio"}, "Sem reservas.")));
+  for (const r of rs) cr.append(h("tr", {}, h("td", {}, r.mac), h("td", {}, r.ip), h("td", {}, r.hostname || "—"),
+    h("td", {}, PODE ? h("span", {},
+      h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => iniciarEdicao(r)}, "Editar"), " ",
+      h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedirRemocao(r)}, "Remover")) : "")));
+  const cv = document.getElementById("versoes");
+  cv.replaceChildren();
+  for (const v of dados.historico) {
+    const e = ESTADOS_VERSAO[v.estado] || [v.estado, "neutro"];
+    cv.append(h("tr", {}, h("td", {}, "v" + v.versao), h("td", {}, h("span", {class: "selo " + e[1]}, e[0])),
+      h("td", {}, v.origem + (v.restaura_versao ? " de v" + v.restaura_versao : "")), h("td", {}, h("small", {}, v.descricao || "")),
+      h("td", {}, v.autor), h("td", {}, fmtData(v.criada_em)), h("td", {}, h("small", {}, v.validacao || "")),
+      h("td", {}, PODE && v.estado === "anterior"
+        ? h("button", {class: "btn pequeno sec", type: "button", disabled: ocupado, onclick: () => pedirRestauracao(v)}, "Restaurar") : "")));
+  }
+}
+function confirmar(titulo, texto, aoConfirmar) {
+  const dlg = document.getElementById("confirmar-dhcp");
+  document.getElementById("cd-titulo").textContent = titulo;
+  document.getElementById("cd-texto").textContent = texto;
+  dlg.returnValue = "nao";
+  dlg.onclose = () => { if (dlg.returnValue === "sim") aoConfirmar(); };
+  dlg.showModal();
+}
+function idem() {
+  return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64).padEnd(8, "0");
+}
+async function enviar(url, campos, rotulo, erroId) {
+  ocupado = true; desenhar();
+  for (const id of ["r-erro", "p-erro"]) { const e = document.getElementById(id); if (e) e.textContent = ""; }
+  try {
+    const t = await post(url, {...campos, idem: idem()});
+    notificar("info", "Tarefa #" + t.id + " solicitada: " + rotulo);
+    for (let i = 0; i < 90; i++) {
+      const s = await api("/api/tarefas/" + t.id + "/");
+      if (["concluida", "falha", "resultado_desconhecido"].includes(s.estado)) {
+        notificar({concluida: "ok", falha: "erro", resultado_desconhecido: "aviso"}[s.estado], "#" + t.id + " " + rotulo + ": " + s.detalhe);
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    cancelarEdicao();
+  } catch (e) {
+    const alvo = document.getElementById(erroId || "r-erro");
+    if (alvo) alvo.textContent = e.message;
+    notificar("erro", e.message);
+  }
+  ocupado = false; editandoParam = false; await carregar(); atualizarOperacoes();
+}
+function iniciarEdicao(r) {
+  editando = r;
+  document.getElementById("form-titulo").textContent = "Editar reserva de " + r.mac;
+  document.getElementById("r-mac").value = r.mac; document.getElementById("r-ip").value = r.ip; document.getElementById("r-host").value = r.hostname || "";
+  document.getElementById("r-enviar").textContent = "Salvar…"; document.getElementById("r-cancelar").hidden = false;
+  document.getElementById("form-reserva").scrollIntoView({behavior: "smooth"});
+}
+function cancelarEdicao() {
+  editando = null;
+  const f = document.getElementById("form-reserva");
+  if (!f) return;
+  f.reset(); document.getElementById("form-titulo").textContent = "Nova reserva";
+  document.getElementById("r-enviar").textContent = "Criar…"; document.getElementById("r-cancelar").hidden = true;
+}
+function pedirRemocao(r) {
+  confirmar("REMOVER reserva", "Servidor " + SERVIDOR_IP + ": a reserva " + r.mac + " → " + r.ip + " será removida da configuração. " +
+    "Uma concessão ativa NÃO é revogada: o cliente mantém o endereço até o vencimento. Será criada uma nova versão.",
+    () => enviar("/api/dhcp/reservas/" + r.id + "/remover/", {}, "remover reserva " + r.mac));
+}
+function pedirRestauracao(v) {
+  confirmar("RESTAURAR versão " + v.versao, "A configuração da versão " + v.versao + " voltará a valer como uma NOVA versão, com validação (kea-dhcp4 -t), reinício e conferência.",
+    () => enviar("/api/dhcp/restaurar/", {versao: String(v.versao)}, "restaurar v" + v.versao));
+}
+function iniciarForms() {
+  const f = document.getElementById("form-reserva");
+  if (!f) return;
+  document.getElementById("r-cancelar").addEventListener("click", cancelarEdicao);
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const c = {mac: document.getElementById("r-mac").value.trim(), ip: document.getElementById("r-ip").value.trim(), hostname: document.getElementById("r-host").value.trim()};
+    if (!c.mac || !c.ip) { document.getElementById("r-erro").textContent = "Informe o MAC e o endereço."; return; }
+    const url = editando ? "/api/dhcp/reservas/" + editando.id + "/" : "/api/dhcp/reservas/";
+    confirmar(editando ? "ALTERAR reserva" : "CRIAR reserva", "Reserva " + c.mac + " → " + c.ip + (c.hostname ? " (" + c.hostname + ")" : "") +
+      ". O arquivo do Kea será validado, o serviço reiniciado e a configuração conferida.", () => enviar(url, c, (editando ? "alterar" : "criar") + " reserva " + c.mac));
+  });
+  const fp = document.getElementById("form-param");
+  for (const id of ["p-ini", "p-fim", "p-val", "p-dns", "p-dom"]) document.getElementById(id).addEventListener("input", () => { editandoParam = true; });
+  fp.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const c = {pool_inicio: document.getElementById("p-ini").value.trim(), pool_fim: document.getElementById("p-fim").value.trim(),
+      validade_s: document.getElementById("p-val").value, dns: document.getElementById("p-dns").value.trim(), dominio: document.getElementById("p-dom").value.trim()};
+    confirmar("ALTERAR parâmetros", "Faixa " + c.pool_inicio + " – " + c.pool_fim + ", concessão de " + c.validade_s + " s, DNS " + c.dns +
+      ". A faixa não pode conter endereços fixos nem reservados.", () => enviar("/api/dhcp/parametros/", c, "parâmetros da faixa", "p-erro"));
+  });
+}
+async function atualizarOperacoes() {
+  try {
+    const r = await api("/api/tarefas/?tamanho=25");
+    renderOperacoes(document.getElementById("operacoes"), r.tarefas.filter((o) => o.tipo.startsWith("dhcp")));
+  } catch (e) { /* aviso já mostrado por api() */ }
+}
+iniciarForms(); carregar(); atualizarOperacoes(); sondar(carregar, 10000);
+</script>
+{% endblock %}
