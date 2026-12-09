@@ -1,0 +1,10 @@
+Evidência : T-DNS-02c
+Descrição : registro some depois de restaurar a verso anterior
+Versão    : e7ab0f5 (commit e7ab0f5)
+Ambiente  : vboxuser@Ubuntu-Cliente · Ubuntu 26.04.1 LTS · kernel 7.0.0-30-generic
+Data/hora : 2026-12-06T02:56:57+00:00
+Ação      : dig +short @192.168.100.10 teste.empresa.test
+--- saída ---
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

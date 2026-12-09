@@ -90,7 +90,7 @@
 ### 9:00 – 10:00 — Repositório, documentação e limites
 
 1. **GitHub** na tag `entrega-final-n2`: ler **URL, tag e hash** (`git rev-parse HEAD`). Mostrar `README.md`, `docs/` (requisitos, infraestrutura, arquitetura, **6 ADRs**, testes e rastreabilidade, operação, guia de execução), `evidencias/`, `tools/`.
-2. **Testes:** *"296 testes automáticos com simuladores — **isso é nível A**. O que valida o requisito é o nível C, manual, e está em `evidencias/` com versão, ambiente, ação e resultado."*
+2. **Testes:** *"301 testes automáticos com simuladores — **isso é nível A**. O que valida o requisito é o nível C, manual, e está em `evidencias/` com versão, ambiente, ação e resultado."*
 3. **Limites (diga em voz alta):** um único host físico (sem alta disponibilidade); no máximo **2 ambientes simultâneos** e **1 por usuário** (9,8 GiB de RAM); o clone leva **minutos** (disco do notebook); QoS medido em rede **virtual** (o gargalo de 20 Mbit/s é imposto pelo `tc`); só o sentido Debian→Ubuntu é moldado; **sessões efetivamente testadas: ____** (preencher com o número real).
 4. **Encerrar:** *"Obrigado. Posso mostrar qualquer evidência ou o código de um componente."*
 

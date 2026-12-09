@@ -330,7 +330,7 @@ def agregar(resultados):
     saida["rotulo"] = f"{base} (mediana de {len(resultados)})"
     for fase in saida["fases"]:
         for canal, metricas in saida["fases"][fase].items():
-            for chave in metricas:
+            for chave in (metricas if isinstance(metricas, dict) else ()):
                 valores = [r["fases"][fase][canal][chave] for r in resultados]
                 if all(isinstance(x, (int, float)) or x is None for x in valores):
                     metricas[chave] = _mediana_de(valores)

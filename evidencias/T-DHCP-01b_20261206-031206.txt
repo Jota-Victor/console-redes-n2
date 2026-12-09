@@ -1,0 +1,21 @@
+Evidência : T-DHCP-01b
+Descrição : DNS recebido por DHCP
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : vboxuser@Ubuntu-Cliente · Ubuntu 26.04.1 LTS · kernel 7.0.0-30-generic
+Data/hora : 2026-12-06T03:12:06+00:00
+Ação      : resolvectl status
+--- saída ---
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s3)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.100.10
+       DNS Servers: 192.168.100.10
+        DNS Domain: empresa.test
+     Default Route: yes
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

@@ -1,0 +1,44 @@
+Evidência : T-EXT-01-tc-filtros
+Descrição : filtros-por-porta-de-origem
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : administrador@debian-servidor · Debian GNU/Linux 13 (trixie) · kernel 6.12.94+deb13-amd64
+Data/hora : 2026-12-09T11:19:19-03:00
+Ação      : /usr/sbin/tc filter show dev enp0s8
+--- saída ---
+filter parent 1: protocol ip pref 1 u32 chain 0 
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:10 not_in_hw 
+  match 00110000/00ff0000 at 8
+  match 14b70000/ffff0000 at 20
+filter parent 1: protocol ip pref 2 u32 chain 0 
+filter parent 1: protocol ip pref 2 u32 chain 0 fh 801: ht divisor 1 
+filter parent 1: protocol ip pref 2 u32 chain 0 fh 801::800 order 2048 key ht 801 bkt 0 flowid 1:10 not_in_hw 
+  match 00060000/00ff0000 at 8
+  match 14b60000/ffff0000 at 20
+filter parent 1: protocol ip pref 3 u32 chain 0 
+filter parent 1: protocol ip pref 3 u32 chain 0 fh 802: ht divisor 1 
+filter parent 1: protocol ip pref 3 u32 chain 0 fh 802::800 order 2048 key ht 802 bkt 0 flowid 1:10 not_in_hw 
+  match 00110000/00ff0000 at 8
+  match 00350000/ffff0000 at 20
+filter parent 1: protocol ip pref 4 u32 chain 0 
+filter parent 1: protocol ip pref 4 u32 chain 0 fh 803: ht divisor 1 
+filter parent 1: protocol ip pref 4 u32 chain 0 fh 803::800 order 2048 key ht 803 bkt 0 flowid 1:10 not_in_hw 
+  match 00010000/00ff0000 at 8
+filter parent 1: protocol ip pref 5 u32 chain 0 
+filter parent 1: protocol ip pref 5 u32 chain 0 fh 804: ht divisor 1 
+filter parent 1: protocol ip pref 5 u32 chain 0 fh 804::800 order 2048 key ht 804 bkt 0 flowid 1:10 not_in_hw 
+  match 00060000/00ff0000 at 8
+  match 00160000/ffff0000 at 20
+filter parent 1: protocol ip pref 6 u32 chain 0 
+filter parent 1: protocol ip pref 6 u32 chain 0 fh 805: ht divisor 1 
+filter parent 1: protocol ip pref 6 u32 chain 0 fh 805::800 order 2048 key ht 805 bkt 0 flowid 1:10 not_in_hw 
+  match 00060000/00ff0000 at 8
+  match 20fb0000/ffff0000 at 20
+filter parent 1: protocol ip pref 7 u32 chain 0 
+filter parent 1: protocol ip pref 7 u32 chain 0 fh 806: ht divisor 1 
+filter parent 1: protocol ip pref 7 u32 chain 0 fh 806::800 order 2048 key ht 806 bkt 0 flowid 1:30 not_in_hw 
+  match 00060000/00ff0000 at 8
+  match 14b50000/ffff0000 at 20
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

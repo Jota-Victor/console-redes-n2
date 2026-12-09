@@ -100,34 +100,36 @@ No Debian, como root (a interface é `enp0s8` neste ambiente; confirme com `ip -
   (sem shell). Ver ADR-001 e ADR-005.
 - Só o perfil **administrador** tem `gerir_qos`; leitor e operador veem o estado, mas a escrita é negada no backend e auditada.
 
-## 6. Resultados do experimento (**a preencher com a medição real**)
+## 6. Resultados do experimento
 
-> Ambiente: `<data>`, console `<hash do commit>`, enlace `<20000>` kbit/s, 4 fluxos de volume, fase com carga `<30>` s,
-> Debian (2 GiB de RAM) e Ubuntu (4 GiB) no mesmo host VirtualBox 7.2.8; vCPUs conforme `inventario`. Ao preencher, anexar os `.json` em `evidencias/`.
+> Ambiente: 09/12/2026, console `0a8d4e4`, enlace 20000 kbit/s, 4 fluxos de volume, fase com carga de 30 s (e 8 s sem carga), Debian (2 GiB de RAM) e Ubuntu no mesmo host VirtualBox 7.2.8; memória e vCPUs conforme `docs/02-infraestrutura.md`. Os `.json` das medições estão em `evidencias/qos/`.
 
 **Tabela 1 — linha de base (fila única) × classes, com o enlace cheio (mediana das 3 repetições)**
 
 | Métrica | A: fila única | B: classes | B ÷ A |
 |---|---:|---:|---:|
-| Interativo TCP · mediana (ms) | | | |
-| Interativo TCP · p95 (ms) | | | |
-| Interativo TCP · p99 (ms) | | | |
-| Interativo TCP · perda (%) | | | |
-| Interativo UDP · mediana (ms) | | | |
-| Interativo UDP · p95 (ms) | | | |
-| Interativo UDP · perda (%) | | | |
-| Volume · vazão (Mbit/s) | | | |
+| Interativo TCP · mediana (ms) | 73,91 | 0,27 | 0,004× |
+| Interativo TCP · p95 (ms) | 88,86 | 0,49 | 0,006× |
+| Interativo TCP · p99 (ms) | 89,49 | 0,62 | 0,007× |
+| Interativo TCP · perda (%) | 0 | 0 | — |
+| Interativo UDP · mediana (ms) | 73,76 | 0,28 | 0,004× |
+| Interativo UDP · p95 (ms) | 87,95 | 0,54 | 0,006× |
+| Interativo UDP · p99 (ms) | 89,24 | 0,97 | 0,011× |
+| Interativo UDP · perda (%) | 0 | 0 | — |
+| Volume · vazão (Mbit/s) | 19,11 | 17,2 | 0,90× |
 
-**Tabela 2 — H4 (redistribuição):** vazão do volume com classes (interativo desprezível): ______ Mbit/s (garantia 6, teto 18).
+**Tabela 2 — H4 (redistribuição):** vazão do volume com classes (interativo desprezível): **17,2 Mbit/s** (garantia 6, teto 18).
 
 **Tabela 3 — hipóteses**
 
 | Hipótese | Confirmada? | Observação |
 |---|---|---|
-| H1 latência sobe com fila única | | |
-| H2 p95 com classes ≤ 3× o enlace livre | | |
-| H3 vazão do volume ≥ 70 % | | |
-| H4 volume passa da garantia quando o interativo está parado | | |
+| H1 latência sobe com fila única | Sim | Mediana TCP de 73,91 ms com o enlace cheio, contra 0,35 ms sem carga (`classes-1`, fase `sem_carga`). |
+| H2 p95 com classes ≤ 3× o enlace livre | Sim | p95 com classes 0,49 ms (TCP) e 0,54 ms (UDP), contra 0,47 e 0,59 ms sem carga em `classes-1`: cerca de 1,04× e 0,92×. |
+| H3 vazão do volume ≥ 70 % | Sim | 17,2 Mbit/s: 90 % da fila única (19,11) e 86 % do enlace de 20 Mbit/s. |
+| H4 volume passa da garantia quando o interativo está parado | Sim | 17,2 Mbit/s, acima da garantia de 6 Mbit/s e abaixo do teto de 18. |
+
+O reteste depois da reversão automática está em `evidencias/qos/classes-reteste.json`.
 
 ## 7. Limites da medição (ameaças à validade)
 

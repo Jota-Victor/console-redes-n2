@@ -1,0 +1,16 @@
+Evidência : T-EXT-01-tc-fila
+Descrição : tc-com-fila-unica
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : administrador@debian-servidor · Debian GNU/Linux 13 (trixie) · kernel 6.12.94+deb13-amd64
+Data/hora : 2026-12-09T11:07:53-03:00
+Ação      : /usr/sbin/tc -s qdisc show dev enp0s8
+--- saída ---
+qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
+ Sent 305159 bytes 653 pkt (dropped 0, overlimits 184 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo 10: parent 1:10 limit 1000p
+ Sent 305159 bytes 653 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

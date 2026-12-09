@@ -1,0 +1,72 @@
+{
+  "rotulo": "classes-2",
+  "servidor": "192.168.100.10",
+  "porta_base": 5301,
+  "quando": "2026-12-09T14:22:01+00:00",
+  "fases": {
+    "sem_carga": {
+      "duracao_s": 8.0,
+      "interativo_tcp": {
+        "enviadas": 80,
+        "respondidas": 80,
+        "perda_pct": 0.0,
+        "min_ms": 0.29,
+        "p50_ms": 0.4,
+        "p95_ms": 0.56,
+        "p99_ms": 0.91,
+        "max_ms": 1.98,
+        "media_ms": 0.43,
+        "jitter_ms": 0.11
+      },
+      "interativo_udp": {
+        "enviadas": 80,
+        "respondidas": 80,
+        "perda_pct": 0.0,
+        "min_ms": 0.33,
+        "p50_ms": 0.51,
+        "p95_ms": 0.63,
+        "p99_ms": 2.62,
+        "max_ms": 4.94,
+        "media_ms": 0.59,
+        "jitter_ms": 0.15
+      },
+      "volume": {
+        "fluxos": 0,
+        "bytes": 0,
+        "mbit_s": 0.0
+      }
+    },
+    "com_carga": {
+      "duracao_s": 30.0,
+      "interativo_tcp": {
+        "enviadas": 300,
+        "respondidas": 300,
+        "perda_pct": 0.0,
+        "min_ms": 0.15,
+        "p50_ms": 0.27,
+        "p95_ms": 0.49,
+        "p99_ms": 0.62,
+        "max_ms": 1.9,
+        "media_ms": 0.3,
+        "jitter_ms": 0.13
+      },
+      "interativo_udp": {
+        "enviadas": 300,
+        "respondidas": 300,
+        "perda_pct": 0.0,
+        "min_ms": 0.19,
+        "p50_ms": 0.28,
+        "p95_ms": 0.54,
+        "p99_ms": 1.53,
+        "max_ms": 2.14,
+        "media_ms": 0.34,
+        "jitter_ms": 0.14
+      },
+      "volume": {
+        "fluxos": 4,
+        "bytes": 64528672,
+        "mbit_s": 17.2
+      }
+    }
+  }
+}

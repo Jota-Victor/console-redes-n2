@@ -1,0 +1,32 @@
+Evidência : T-DNS-02a
+Descrição : consulta de nome inexistente
+Versão    : e7ab0f5 (commit e7ab0f5)
+Ambiente  : vboxuser@Ubuntu-Cliente · Ubuntu 26.04.1 LTS · kernel 7.0.0-30-generic
+Data/hora : 2026-12-06T02:51:54+00:00
+Ação      : dig @192.168.100.10 inexistente.empresa.test
+--- saída ---
+
+; <<>> DiG 9.20.24-1ubuntu0.3-Ubuntu <<>> @192.168.100.10 inexistente.empresa.test
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 44364
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: f6f176ddc6450a7f010000006b14ce02bda1ea2cd96c0d5c (good)
+;; QUESTION SECTION:
+;inexistente.empresa.test.	IN	A
+
+;; AUTHORITY SECTION:
+empresa.test.		300	IN	SOA	ns1.empresa.test. admin.empresa.test. 2026120506 3600 600 86400 300
+
+;; Query time: 1 msec
+;; SERVER: 192.168.100.10#53(192.168.100.10) (UDP)
+;; WHEN: Sun Dec 06 02:51:54 UTC 2026
+;; MSG SIZE  rcvd: 127
+
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

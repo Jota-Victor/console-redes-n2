@@ -1,0 +1,14 @@
+Evidência : T-EXT-02a-tc
+Descrição : tc-apos-entrada-invalida
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : administrador@debian-servidor · Debian GNU/Linux 13 (trixie) · kernel 6.12.94+deb13-amd64
+Data/hora : 2026-12-09T11:37:42-03:00
+Ação      : /usr/sbin/tc qdisc show dev enp0s8
+--- saída ---
+qdisc htb 1: root refcnt 2 r2q 10 default 0x20 direct_packets_stat 2 direct_qlen 1000
+qdisc fq_codel 30: parent 1:30 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+qdisc fq_codel 10: parent 1:10 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+qdisc fq_codel 20: parent 1:20 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

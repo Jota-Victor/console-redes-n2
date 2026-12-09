@@ -1,0 +1,51 @@
+Evidência : T-VDI-02-04
+Descrição : idempotencia, cota, isolamento e negacoes pela API
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : vboxuser@Ubuntu-Cliente · Ubuntu 26.04.1 LTS · kernel 7.0.0-30-generic
+Data/hora : 2026-12-09T12:50:41+00:00
+Ação      : python3 /home/vboxuser/para-ubuntu/verificar_lab.py --inseguro --esperar --limpar
+--- saída ---
+== Verificação do laboratório em https://192.168.100.10:8443
+
+PASS  login de operador1 (OP1)
+PASS  login de operador2 (OP2)
+PASS  login de leitor1 (LEI)
+PASS  login de admin (ADM)
+PASS  API do laboratório sem sessão responde 401  [401]
+PASS  op1: consulta ao laboratório => 200  [200]
+PASS  o agente do host está disponível  [{'disponivel': True, 'versao_agente': '1', 'virtualbox': '7.2.8r173730'}]
+PASS  catálogo tem a imagem e o perfil pedido  [leve]
+PASS  pré-condição: op1 não tem instância ativa  [[]]
+
+-- T-VDI-02: idempotência, cota e ausência de VM duplicada
+PASS  1ª solicitação aceita (202)  [202]
+PASS  mesma chave: repetição ignorada (200) e MESMA instância  [200 5D3803B2]
+PASS  chave nova do mesmo usuário: recusada pela cota (409 'cota')  [409 cota]
+PASS  exatamente 1 instância registrada para op1  [1]
+
+-- T-VDI-04: isolamento entre usuários
+PASS  op2 não enxerga a instância de op1  [200]
+PASS  op2 tenta desligar a instância de op1 => negado (403/404)  [403]
+PASS  op2 tenta excluir a instância de op1 => negado (403/404)  [403]
+PASS  op2 tenta iniciar a instância de op1 => negado (403/404)  [403]
+PASS  op2 pede a senha *** instância de op1 => negado (403/404)  [403]
+PASS  administrador também NÃO recebe a senha *** outro usuário (403/404)  [403]
+
+-- T-SEG: o backend recusa o que o perfil não permite (a tela escondendo o botão não conta)
+PASS  leitor tenta criar ambiente => 403  [403]
+PASS  leitor tenta criar registro DNS => 403  [403]
+PASS  leitor tenta criar reserva DHCP => 403  [403]
+PASS  leitor tenta aplicar política de QoS => 403 (só administrador)  [403]
+PASS  operador tenta aplicar política de QoS => 403 (só administrador)  [403]
+
+-- Aguardando a instância ficar disponível (até 10 min)
+PASS  instância chegou a 'disponivel'  [disponivel em 65 s (tempo informado pelo console: 59.4 s)]
+PASS  dono recebe os dados de conexão (host, usuário) — a senha *** é impressa aqui  [192.168.100.102:3389 usuário operador1]
+
+-- Limpeza
+PASS  exclusão solicitada  [202]
+
+RESUMO: 0 falha(s)
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

@@ -10,7 +10,7 @@
 |---|---|---|
 | 10 (QoS: o que foi medido) | `[medir]` e `[confirmada?]` | Números **reais** do experimento (`qos_medidor.py comparar`). Sem medição, apresente o slide como protocolo e diga isso. **Nunca** coloque valor esperado. |
 | 13 (Repositório) | `[colar o resultado de git rev-parse HEAD]` | Depois de criar e enviar a tag: `git tag -a entrega-final-n2 -m "Versao apresentada na avaliacao"`, `git push origin entrega-final-n2`, `git rev-parse HEAD`. |
-| 12, 14 e 16 | "296 testes" | Conferir que o número é o da **última** execução da suíte (`evidencias/suite-automatica.txt`). |
+| 12, 14 e 16 | "301 testes" | Conferir que o número é o da **última** execução da suíte (`evidencias/suite-automatica-clone-limpo.txt`). |
 
 ## Mapa de tempo (≤ 10 min)
 
@@ -332,7 +332,7 @@
 
 - TESTES E EVIDÊNCIAS
 - NÍVEL A · AUTOMÁTICO
-- 296
+- 301
 - testes, com simuladores
 - Rodam o código real dos agentes por socket e HTTP, mas systemctl, named, kea, tc e VBoxManage são simulados.
 - NÍVEL B · AMBIENTE REAL
@@ -345,7 +345,7 @@
 
 **O que falar:**
 
-> Tempo na demonstração: 15 s, de 9:00 a 9:15. Seja franco sobre os níveis. O nível A são 296 testes automáticos que passam, mas que usam simuladores para systemctl, named, kea, tc e VBoxManage; eles provam a lógica, a autorização e a recuperação, e rodam o código real dos agentes, mas não provam que o BIND ou o VirtualBox reais se comportam assim. O nível B são os autotestes que rodam nas máquinas de verdade. O nível C são os testes manuais do enunciado, T-DNS, T-DHCP, T-EXT, T-VDI, T-SEG, T-AUD e T-DEP, cada um com um arquivo de evidência em evidencias/. Regra que eu adotei: o que não está registrado lá não foi comprovado, e eu não afirmo. A matriz de rastreabilidade liga cada requisito a um teste e a uma evidência. Antes de apresentar, confira que o número da primeira coluna é o da última execução da suíte.
+> Tempo na demonstração: 15 s, de 9:00 a 9:15. Seja franco sobre os níveis. O nível A são 301 testes automáticos que passam, mas que usam simuladores para systemctl, named, kea, tc e VBoxManage; eles provam a lógica, a autorização e a recuperação, e rodam o código real dos agentes, mas não provam que o BIND ou o VirtualBox reais se comportam assim. O nível B são os autotestes que rodam nas máquinas de verdade. O nível C são os testes manuais do enunciado, T-DNS, T-DHCP, T-EXT, T-VDI, T-SEG, T-AUD e T-DEP, cada um com um arquivo de evidência em evidencias/. Regra que eu adotei: o que não está registrado lá não foi comprovado, e eu não afirmo. A matriz de rastreabilidade liga cada requisito a um teste e a uma evidência. Antes de apresentar, confira que o número da primeira coluna é o da última execução da suíte.
 
 ### Slide 13 — O que foi entregue e onde está
 
@@ -397,13 +397,13 @@
 - FORA DO ESCOPO
 - Sem QoS das sessões do laboratório, sem DNSSEC, sem transferência de zona e sem failover do Kea.
 - SIMULADORES
-- Os 296 testes automáticos usam simuladores e não substituem os testes no ambiente real.
+- Os 301 testes automáticos usam simuladores e não substituem os testes no ambiente real.
 - EVIDÊNCIAS
 - O que não consta em evidencias/ não foi comprovado, e por isso não é afirmado.
 
 **O que falar:**
 
-> Tempo na demonstração: 20 s, de 9:40 a 10:00. Este é o slide da honestidade técnica, e vale pontos. Leia os limites sem se desculpar. Um host físico só: nove vírgula oito gigabytes de RAM, então no máximo dois ambientes ao mesmo tempo e um por usuário, sem alta disponibilidade. Criar um ambiente leva minutos, e por isso a demonstração começa no segundo zero e tem um ambiente pré-criado como plano B. O QoS foi medido numa rede virtual: o gargalo é imposto pelo tc, só no sentido Debian para Ubuntu. Ficaram de fora o QoS das sessões do laboratório, DNSSEC, transferência de zona e failover do Kea. Os 296 testes automáticos usam simuladores. E a regra final: o que não está registrado em evidencias/ não foi comprovado, e não estou afirmando. Se perguntarem pela validação do serviço exclusivo, diga que a escolha foi registrada no Classroom e aguarda a validação do professor, ou informe a data da validação, se já tiver recebido.
+> Tempo na demonstração: 20 s, de 9:40 a 10:00. Este é o slide da honestidade técnica, e vale pontos. Leia os limites sem se desculpar. Um host físico só: nove vírgula oito gigabytes de RAM, então no máximo dois ambientes ao mesmo tempo e um por usuário, sem alta disponibilidade. Criar um ambiente leva minutos, e por isso a demonstração começa no segundo zero e tem um ambiente pré-criado como plano B. O QoS foi medido numa rede virtual: o gargalo é imposto pelo tc, só no sentido Debian para Ubuntu. Ficaram de fora o QoS das sessões do laboratório, DNSSEC, transferência de zona e failover do Kea. Os 301 testes automáticos usam simuladores. E a regra final: o que não está registrado em evidencias/ não foi comprovado, e não estou afirmando. Se perguntarem pela validação do serviço exclusivo, diga que a escolha foi registrada no Classroom e aguarda a validação do professor, ou informe a data da validação, se já tiver recebido.
 
 ### Slide 15 — O que foi feito, por quê e como
 
@@ -469,11 +469,11 @@
 - Falha no meio não pode quebrar nem mentir.
 - Restaurar cria nova versão; resultado desconhecido consulta o serviço real.
 - Testes e implantação
-- 296 testes com simuladores, autotestes e roteiro manual T-*.
+- 301 testes com simuladores, autotestes e roteiro manual T-*.
 - Mostrar o que foi provado e o que não foi.
 - Níveis A, B e C; scripts idempotentes; segredos fora do repositório.
 
 **O que falar:**
 
-> Último slide de conteúdo; use como encerramento e como slide de consulta. Tempo: 45 s se usado. Autorização: três perfis, com a checagem refeita no backend em toda rota; o motivo é que esconder um botão não protege nada. Auditoria: uma trilha de quem fez o quê e com qual resultado, incluindo tentativas negadas, protegida por um gatilho no banco; o ID de correlação liga pedido, tarefa e resultado. Tarefas e idempotência: toda ação longa vira tarefa persistente, com chave de idempotência e recurso exclusivo imposto pelo banco, para não duplicar VM nem ter duas ações disputando o mesmo recurso. Recuperação: versões, reversão automática e reconciliação; quando o resultado é desconhecido, o sistema consulta o serviço real antes de agir. Testes e implantação: 296 testes com simuladores, autotestes no ambiente real e o roteiro manual T-*, em três níveis declarados, com scripts de implantação idempotentes e segredos fora do repositório. Encerre agradecendo e abrindo para perguntas.
+> Último slide de conteúdo; use como encerramento e como slide de consulta. Tempo: 45 s se usado. Autorização: três perfis, com a checagem refeita no backend em toda rota; o motivo é que esconder um botão não protege nada. Auditoria: uma trilha de quem fez o quê e com qual resultado, incluindo tentativas negadas, protegida por um gatilho no banco; o ID de correlação liga pedido, tarefa e resultado. Tarefas e idempotência: toda ação longa vira tarefa persistente, com chave de idempotência e recurso exclusivo imposto pelo banco, para não duplicar VM nem ter duas ações disputando o mesmo recurso. Recuperação: versões, reversão automática e reconciliação; quando o resultado é desconhecido, o sistema consulta o serviço real antes de agir. Testes e implantação: 301 testes com simuladores, autotestes no ambiente real e o roteiro manual T-*, em três níveis declarados, com scripts de implantação idempotentes e segredos fora do repositório. Encerre agradecendo e abrindo para perguntas.
 

@@ -1,0 +1,38 @@
+Evidência : T-EXT-01-tc-classes
+Descrição : tc-com-classes
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : administrador@debian-servidor · Debian GNU/Linux 13 (trixie) · kernel 6.12.94+deb13-amd64
+Data/hora : 2026-12-09T11:16:58-03:00
+Ação      : /usr/sbin/tc -s class show dev enp0s8
+--- saída ---
+class htb 1:1 root rate 20Mbit ceil 20Mbit burst 1600b cburst 1600b
+ Sent 172701 bytes 282 pkt (dropped 0, overlimits 43 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 7 borrowed: 0 giants: 0
+ tokens: *** ctokens: ***
+
+class htb 1:10 parent 1:1 leaf 10: prio 0 rate 4Mbit ceil 20Mbit burst 1600b cburst 1600b
+ Sent 172701 bytes 282 pkt (dropped 0, overlimits 43 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 203 borrowed: 7 giants: 0
+ tokens: *** ctokens: ***
+
+class htb 1:20 parent 1:1 leaf 20: prio 1 rate 10Mbit ceil 20Mbit burst 1600b cburst 1600b
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: *** ctokens: ***
+
+class htb 1:30 parent 1:1 leaf 30: prio 2 rate 6Mbit ceil 18Mbit burst 1600b cburst 1600b
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: *** ctokens: ***
+
+class fq_codel 10:1e parent 10: 
+ (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+  deficit 563 count 0 lastcount 0 ldelay 0us
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

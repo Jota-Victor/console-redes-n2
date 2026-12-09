@@ -1,0 +1,61 @@
+Evidência : T-BASE
+Descrição : regressao-da-parte-1
+Versão    : 0a8d4e4 (commit 0a8d4e4)
+Ambiente  : vboxuser@Ubuntu-Cliente · Ubuntu 26.04.1 LTS · kernel 7.0.0-30-generic
+Data/hora : 2026-12-09T15:27:06+00:00
+Ação      : python3 -u /home/vboxuser/para-ubuntu/verificar_console.py
+--- saída ---
+== Verificação do console em https://192.168.100.10:8443
+
+-- 1. Sessão e métricas reais
+PASS  API sem sessão responde 401  [401]
+PASS  login do perfil adm
+PASS  métricas CPU/memória/disco/uptime  [cpu=1.6% mem=19.2%]
+PASS  coleta atualizada (não desatualizada)  [idade=1.9s]
+PASS  7 serviços com estado e teste de protocolo
+
+-- 2. HTTP
+PASS  teste HTTP: código, duração, instante e ponto de medição  [200 0.8 ms 2026-12-09T15:27:29+00:00 Debian (backend) → http://site.empresa.test/]
+
+-- 3. FTP, download e publicação HTTP
+PASS  envio pelo painel (FTP real)  [226 Transfer complete.]
+PASS  arquivo aparece na listagem
+PASS  download idêntico ao enviado (SHA-256)
+PASS  publicação HTTP localizada e idêntica  [http://site.empresa.test/arquivos/verificacao_822b0b.txt]
+PASS  tipo não permitido é recusado
+
+-- 4. E-mail: envio, leitura, resposta e Enviados
+PASS  SMTP aceitou, entregue ao destinatário e cópia em Enviados  [250 2.0.0 Ok: queued as 3480F20935]
+PASS  IMAP lista a mensagem na caixa do suporte
+PASS  IMAP abre a mensagem
+PASS  resposta enviada
+PASS  login do perfil adm
+PASS  Enviados persiste após nova sessão
+PASS  destinatário fora do domínio é recusado
+
+-- 5. SSH: identificar, alterar e restaurar o hostname
+PASS  identificação por SSH (chave do servidor verificada)  [SHA256:XA5wMhWFXTbBSS44eSq6FT2RN2UXmpUTfakmKdaIkmg]
+PASS  hostname alterado e confirmado  [debian-servidor -> servidor-n2-teste]
+PASS  hostname restaurado ao valor original  [servidor-n2-teste -> debian-servidor]
+PASS  nome inválido é recusado
+
+-- 6. Logs e tratamento de erro
+PASS  logs do Apache (limite de linhas)  [/var/log/apache2/access.log]
+PASS  serviço de log inexistente é recusado sem detalhes internos
+
+-- 7. Permissões no backend (rotas acessadas diretamente)
+PASS  login do perfil lei
+PASS  login do perfil op
+PASS  leitor: upload => 403
+PASS  leitor: envio de e-mail => 403
+PASS  leitor: alterar hostname => 403
+PASS  leitor: conta de e-mail não autorizada => 403
+PASS  leitor: consulta permitida => 200
+PASS  operador: conta de e-mail não autorizada => 403
+PASS  operador: alterar hostname => 403
+PASS  POST sem token *** => 403
+
+RESUMO: 0 falha(s)
+--- fim ---
+Código de saída: 0
+Resultado (preencher à mão: APROVADO / REPROVADO e por quê): 

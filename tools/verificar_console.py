@@ -114,8 +114,8 @@ def main():
         f"idade={j['coleta']['idade_s']}s",
     )
     ck(
-        "5 serviços com estado e teste de protocolo",
-        len(j["servicos"]) == 5 and all(s["teste"]["ok"] for s in j["servicos"]),
+        "7 serviços com estado e teste de protocolo",
+        len(j["servicos"]) == 7 and all(s["teste"]["ok"] for s in j["servicos"]),
     )
 
     print("\n-- 2. HTTP")

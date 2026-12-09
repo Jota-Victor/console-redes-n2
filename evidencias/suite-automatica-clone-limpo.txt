@@ -1,0 +1,1991 @@
+Creating test database for alias 'default'...
+/tmp/clone-limpo/venv/lib/python3.13/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/clone-limpo/staticfiles/
+  mw_instance = middleware(adapted_handler)
+2026-12-09 13:03:30,563 WARNING django.request: Too Many Requests: /login/
+...2026-12-09 13:03:49,878 WARNING django.request: Too Many Requests: /login/
+....2026-12-09 13:04:03,663 WARNING django.request: Too Many Requests: /login/
+..2026-12-09 13:04:07,744 WARNING django.request: Unauthorized: /api/visao-geral/
+.2026-12-09 13:04:09,739 WARNING django.request: Unauthorized: /api/ssh/hostname/alterar/
+.2026-12-09 13:04:11,730 WARNING django.request: Unauthorized: /api/auditoria/
+..2026-12-09 13:04:15,772 WARNING django.request: Unauthorized: /api/auditoria/
+.2026-12-09 13:04:17,838 WARNING django.request: Bad Request: /api/usuarios/3/
+2026-12-09 13:04:17,840 WARNING django.request: Not Found: /api/usuarios/99999/
+2026-12-09 13:04:17,842 WARNING django.request: Method Not Allowed (GET): /api/usuarios/3/
+..2026-12-09 13:04:22,247 WARNING django.request: Bad Request: /api/usuarios/3/
+.2026-12-09 13:04:24,319 WARNING django.request: Bad Request: /api/usuarios/3/
+..2026-12-09 13:04:29,993 WARNING django.request: Unauthorized: /api/auditoria/
+...2026-12-09 13:04:39,949 WARNING django.request: Unauthorized: /api/auditoria/
+.2026-12-09 13:04:42,806 WARNING django.request: Forbidden: /api/usuarios/1/
+2026-12-09 13:04:42,809 WARNING django.request: Forbidden: /api/usuarios/1/
+2026-12-09 13:04:43,214 WARNING django.request: Forbidden: /api/usuarios/1/
+2026-12-09 13:04:43,218 WARNING django.request: Forbidden: /api/usuarios/1/
+.2026-12-09 13:04:45,201 WARNING django.request: Bad Request: /api/usuarios/3/
+..2026-12-09 13:04:50,825 WARNING django.request: Forbidden: /api/usuarios/
+2026-12-09 13:04:50,828 WARNING django.request: Forbidden: /api/usuarios/novo/
+2026-12-09 13:04:50,834 WARNING django.request: Forbidden: /usuarios/
+2026-12-09 13:04:51,238 WARNING django.request: Forbidden: /api/usuarios/
+2026-12-09 13:04:51,241 WARNING django.request: Forbidden: /api/usuarios/novo/
+2026-12-09 13:04:51,247 WARNING django.request: Forbidden: /usuarios/
+.2026-12-09 13:04:53,304 WARNING django.request: Bad Request: /api/usuarios/novo/
+2026-12-09 13:04:53,307 WARNING django.request: Bad Request: /api/usuarios/novo/
+2026-12-09 13:04:53,310 WARNING django.request: Bad Request: /api/usuarios/novo/
+2026-12-09 13:04:53,313 WARNING django.request: Bad Request: /api/usuarios/novo/
+2026-12-09 13:04:53,317 WARNING django.request: Bad Request: /api/usuarios/novo/
+2026-12-09 13:04:53,320 WARNING django.request: Bad Request: /api/usuarios/novo/
+2026-12-09 13:04:53,323 WARNING django.request: Conflict: /api/usuarios/novo/
+2026-12-09 13:04:53,326 WARNING django.request: Conflict: /api/usuarios/novo/
+2026-12-09 13:04:53,329 WARNING django.request: Bad Request: /api/usuarios/novo/
+.2026-12-09 13:04:53,870 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+.2026-12-09 13:04:53,871 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:04:53,876 INFO console-agente: uid=1007 op=status alvo=dhcp ok=True erro=- ms=3
+.2026-12-09 13:04:53,877 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,878 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,878 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,878 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,879 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,879 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,879 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,880 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,880 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,881 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,881 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,882 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,882 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,882 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,883 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,883 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,883 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,884 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,884 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,885 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,885 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,886 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,886 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,886 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,887 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,887 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,888 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,888 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:04:53,888 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+.2026-12-09 13:04:54,434 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=544
+2026-12-09 13:04:54,443 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+2026-12-09 13:04:54,456 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=12
+.2026-12-09 13:05:00,551 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=aplicacao ms=6093
+.2026-12-09 13:05:01,091 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+.2026-12-09 13:05:01,093 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=id_invalido ms=0
+2026-12-09 13:05:01,093 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=id_invalido ms=0
+2026-12-09 13:05:01,093 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=id_invalido ms=0
+2026-12-09 13:05:01,094 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=id_invalido ms=0
+.2026-12-09 13:05:01,094 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:05:01,102 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=validacao ms=6
+.2026-12-09 13:05:01,887 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=288
+..2026-12-09 13:05:01,889 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,890 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,890 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,890 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,891 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,891 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,891 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,892 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,892 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,893 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,893 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,893 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,894 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,894 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,894 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,895 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,895 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,895 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,896 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,896 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:05:01,896 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+.2026-12-09 13:05:02,196 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=298
+2026-12-09 13:05:02,246 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=49
+.2026-12-09 13:05:02,373 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=125
+2026-12-09 13:05:02,836 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=aplicacao ms=462
+.2026-12-09 13:05:02,950 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=112
+.2026-12-09 13:05:02,951 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=janela_invalida ms=0
+2026-12-09 13:05:02,951 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=janela_invalida ms=0
+2026-12-09 13:05:02,952 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=janela_invalida ms=0
+2026-12-09 13:05:02,952 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=janela_invalida ms=0
+.2026-12-09 13:05:03,222 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=269
+2026-12-09 13:05:03,269 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=45
+2026-12-09 13:05:03,271 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=pendente ms=1
+2026-12-09 13:05:03,272 INFO console-agente: uid=1007 op=qos_confirmar alvo=None ok=True erro=- ms=0
+2026-12-09 13:05:03,318 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=45
+2026-12-09 13:05:03,319 INFO console-agente: uid=1007 op=qos_confirmar alvo=None ok=False erro=nada_pendente ms=0
+.2026-12-09 13:05:03,597 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=277
+2026-12-09 13:05:03,623 WARNING console-agente: QoS q-67 revertida: sem confirmação no prazo
+2026-12-09 13:05:03,673 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=49
+.2026-12-09 13:05:03,954 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=280
+2026-12-09 13:05:03,982 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=26
+2026-12-09 13:05:04,009 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=26
+.2026-12-09 13:05:04,290 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=280
+2026-12-09 13:05:05,318 WARNING console-agente: QoS q-71 revertida: sem confirmação no prazo
+.2026-12-09 13:05:06,415 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=121
+2026-12-09 13:05:06,705 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=289
+2026-12-09 13:05:07,830 WARNING console-agente: QoS q-73 revertida: sem confirmação no prazo
+2026-12-09 13:05:08,758 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=51
+.2026-12-09 13:05:09,031 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=271
+2026-12-09 13:05:09,152 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=120
+.....2026-12-09 13:05:16,759 ERROR django.request: Bad Gateway: /api/arquivos/
+.2026-12-09 13:05:18,415 WARNING django.request: Bad Request: /api/auditoria/
+2026-12-09 13:05:18,418 WARNING django.request: Bad Request: /api/auditoria/
+2026-12-09 13:05:18,423 WARNING django.request: Bad Request: /api/auditoria/
+2026-12-09 13:05:18,426 WARNING django.request: Bad Request: /api/auditoria/
+2026-12-09 13:05:18,429 WARNING django.request: Bad Request: /api/auditoria/
+.2026-12-09 13:05:20,019 WARNING django.request: Forbidden: /api/auditoria/
+2026-12-09 13:05:20,025 WARNING django.request: Forbidden: /auditoria/
+..2026-12-09 13:05:23,682 WARNING django.request: Forbidden: /api/ssh/hostname/alterar/
+......2026-12-09 13:05:32,756 WARNING django.request: Unauthorized: /api/auditoria/
+..2026-12-09 13:05:35,212 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=True erro=- ms=8
+.2026-12-09 13:05:35,222 INFO console-agente: uid=1007 op=config_aplicar alvo=dovecot.mail_max_userip_connections ok=False erro=aplicacao ms=8
+.2026-12-09 13:05:35,224 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:35,229 INFO console-agente: uid=1007 op=config_ler alvo=postfix.message_size_limit ok=True erro=- ms=5
+2026-12-09 13:05:35,235 INFO console-agente: uid=1007 op=config_ler alvo=dovecot.mail_max_userip_connections ok=True erro=- ms=5
+2026-12-09 13:05:35,242 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=5
+.2026-12-09 13:05:35,251 INFO console-agente: uid=1007 op=config_aplicar alvo=postfix.message_size_limit ok=False erro=validacao ms=7
+.2026-12-09 13:05:35,266 INFO console-agente: uid=1007 op=config_aplicar alvo=postfix.message_size_limit ok=True erro=- ms=14
+2026-12-09 13:05:35,277 INFO console-agente: uid=1007 op=config_restaurar alvo=postfix.message_size_limit ok=True erro=- ms=10
+2026-12-09 13:05:35,286 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=True erro=- ms=8
+2026-12-09 13:05:35,296 INFO console-agente: uid=1007 op=config_restaurar alvo=ssh.MaxAuthTries ok=True erro=- ms=9
+2026-12-09 13:05:35,297 ERROR console-agente: falha em config_restaurar ssh.MaxAuthTries
+Traceback (most recent call last):
+  File "/tmp/clone-limpo/agente/console_agente.py", line 348, in _config
+    self._restaurar_snapshot(parametro, id_)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/clone-limpo/agente/console_agente.py", line 264, in _restaurar_snapshot
+    with open(os.path.join(pasta, "manifesto.json")) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cfg-6hynz_74/backups/ssh.MaxAuthTries/inexistente/manifesto.json'
+2026-12-09 13:05:35,298 INFO console-agente: uid=1007 op=config_restaurar alvo=ssh.MaxAuthTries ok=False erro=interno ms=1
+.2026-12-09 13:05:35,302 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=validacao ms=3
+.2026-12-09 13:05:35,303 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=valor_invalido ms=0
+2026-12-09 13:05:35,304 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=valor_invalido ms=0
+2026-12-09 13:05:35,304 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=valor_invalido ms=0
+2026-12-09 13:05:35,304 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=valor_invalido ms=0
+2026-12-09 13:05:35,305 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=valor_invalido ms=0
+2026-12-09 13:05:35,305 INFO console-agente: uid=1007 op=config_aplicar alvo=../../etc/passwd ok=False erro=parametro_invalido ms=0
+2026-12-09 13:05:35,305 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.PermitRootLogin ok=False erro=parametro_invalido ms=0
+2026-12-09 13:05:35,305 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=id_invalido ms=0
+.2026-12-09 13:05:35,310 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=3
+.2026-12-09 13:05:35,315 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=3
+.Found 301 test(s).
+System check identified no issues (0 silenced).
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+.2026-12-09 13:05:38,679 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=3
+2026-12-09 13:05:38,693 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=True erro=- ms=9
+2026-12-09 13:05:38,701 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=7
+2026-12-09 13:05:38,712 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=10
+2026-12-09 13:05:38,725 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=7
+2026-12-09 13:05:38,745 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=True erro=- ms=10
+2026-12-09 13:05:38,749 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=3
+2026-12-09 13:05:38,757 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=7
+2026-12-09 13:05:38,769 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=5
+.2026-12-09 13:05:40,374 WARNING django.request: Bad Request: /api/configuracao/ssh.MaxAuthTries/
+2026-12-09 13:05:40,376 WARNING django.request: Not Found: /api/configuracao/ssh.PermitRootLogin/
+2026-12-09 13:05:40,379 WARNING django.request: Bad Request: /api/configuracao/ssh.MaxAuthTries/restaurar/
+2026-12-09 13:05:40,381 WARNING django.request: Not Found: /api/configuracoes/dns/
+2026-12-09 13:05:40,382 WARNING django.request: Method Not Allowed (GET): /api/configuracao/ssh.MaxAuthTries/
+.2026-12-09 13:05:42,008 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:42,014 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=2
+2026-12-09 13:05:42,022 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=6
+2026-12-09 13:05:42,022 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:42,038 WARNING django.request: Conflict: /api/configuracao/vsftpd.max_clients/
+.2026-12-09 13:05:43,769 WARNING django.request: Forbidden: /api/configuracao/ssh.MaxAuthTries/
+2026-12-09 13:05:43,776 WARNING django.request: Forbidden: /api/configuracao/ssh.MaxAuthTries/restaurar/
+2026-12-09 13:05:43,784 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=5
+2026-12-09 13:05:43,790 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=4
+2026-12-09 13:05:44,210 WARNING django.request: Forbidden: /api/configuracao/ssh.MaxAuthTries/
+2026-12-09 13:05:44,215 WARNING django.request: Forbidden: /api/configuracao/ssh.MaxAuthTries/restaurar/
+2026-12-09 13:05:44,220 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=3
+2026-12-09 13:05:44,234 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=8
+.2026-12-09 13:05:45,516 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=3
+.2026-12-09 13:05:46,768 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=3
+2026-12-09 13:05:46,781 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=True erro=- ms=10
+2026-12-09 13:05:46,786 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=3
+2026-12-09 13:05:46,793 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=6
+2026-12-09 13:05:46,805 INFO console-agente: uid=1007 op=config_restaurar alvo=ssh.MaxAuthTries ok=True erro=- ms=11
+2026-12-09 13:05:46,813 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=4
+.2026-12-09 13:05:48,132 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=8
+2026-12-09 13:05:48,147 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=True erro=- ms=12
+2026-12-09 13:05:48,156 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=7
+2026-12-09 13:05:48,164 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=7
+2026-12-09 13:05:48,176 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=8
+.2026-12-09 13:05:49,488 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:49,493 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=3
+2026-12-09 13:05:49,500 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+.2026-12-09 13:05:50,764 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:50,773 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=6
+2026-12-09 13:05:50,781 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=6
+2026-12-09 13:05:50,781 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:50,791 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=2
+2026-12-09 13:05:50,796 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=3
+2026-12-09 13:05:50,796 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+.2026-12-09 13:05:52,005 INFO console-agente: uid=1007 op=config_ler alvo=postfix.message_size_limit ok=True erro=- ms=7
+2026-12-09 13:05:52,025 INFO console-agente: uid=1007 op=config_aplicar alvo=postfix.message_size_limit ok=True erro=- ms=16
+2026-12-09 13:05:52,033 INFO console-agente: uid=1007 op=status alvo=postfix ok=True erro=- ms=7
+2026-12-09 13:05:52,038 INFO console-agente: uid=1007 op=config_ler alvo=postfix.message_size_limit ok=True erro=- ms=4
+2026-12-09 13:05:52,065 INFO console-agente: uid=1007 op=config_aplicar alvo=postfix.message_size_limit ok=True erro=- ms=19
+2026-12-09 13:05:52,069 INFO console-agente: uid=1007 op=status alvo=postfix ok=True erro=- ms=3
+2026-12-09 13:05:52,124 INFO console-agente: uid=1007 op=config_ler alvo=postfix.message_size_limit ok=True erro=- ms=54
+.2026-12-09 13:05:53,397 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:53,405 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=5
+2026-12-09 13:05:53,413 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=6
+2026-12-09 13:05:53,414 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+2026-12-09 13:05:53,423 INFO console-agente: uid=1007 op=config_aplicar alvo=vsftpd.max_clients ok=True erro=- ms=2
+2026-12-09 13:05:53,429 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=5
+2026-12-09 13:05:53,430 INFO console-agente: uid=1007 op=config_ler alvo=vsftpd.max_clients ok=True erro=- ms=0
+.2026-12-09 13:05:54,690 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=7
+2026-12-09 13:05:54,701 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=validacao ms=2
+.2026-12-09 13:05:55,966 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=8
+2026-12-09 13:05:55,986 INFO console-agente: uid=1007 op=config_aplicar alvo=ssh.MaxAuthTries ok=False erro=validacao ms=7
+2026-12-09 13:05:56,001 INFO console-agente: uid=1007 op=config_ler alvo=ssh.MaxAuthTries ok=True erro=- ms=7
+...2026-12-09 13:05:59,819 INFO console-agente: uid=1007 op=config_ler alvo=dovecot.mail_max_userip_connections ok=True erro=- ms=3
+2026-12-09 13:05:59,836 INFO console-agente: uid=1007 op=config_aplicar alvo=dovecot.mail_max_userip_connections ok=True erro=- ms=13
+2026-12-09 13:05:59,844 INFO console-agente: uid=1007 op=status alvo=dovecot ok=True erro=- ms=6
+2026-12-09 13:05:59,857 INFO console-agente: uid=1007 op=config_restaurar alvo=dovecot.mail_max_userip_connections ok=True erro=- ms=12
+2026-12-09 13:05:59,869 INFO console-agente: uid=1007 op=config_ler alvo=dovecot.mail_max_userip_connections ok=True erro=- ms=7
+.2026-12-09 13:06:02,121 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=539
+2026-12-09 13:06:02,131 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+.2026-12-09 13:06:04,009 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=542
+2026-12-09 13:06:04,019 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+2026-12-09 13:06:04,022 WARNING django.request: Unauthorized: /api/dhcp/
+2026-12-09 13:06:04,438 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:04,438 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:04,445 WARNING django.request: Forbidden: /api/dhcp/reservas/
+2026-12-09 13:06:04,450 WARNING django.request: Forbidden: /api/dhcp/reservas/87e65975/
+2026-12-09 13:06:04,454 WARNING django.request: Forbidden: /api/dhcp/reservas/87e65975/remover/
+2026-12-09 13:06:04,459 WARNING django.request: Forbidden: /api/dhcp/parametros/
+2026-12-09 13:06:04,464 WARNING django.request: Forbidden: /api/dhcp/restaurar/
+.2026-12-09 13:06:06,215 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=536
+2026-12-09 13:06:06,223 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=7
+2026-12-09 13:06:06,227 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:06,776 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=540
+2026-12-09 13:06:06,785 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:06,789 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:06,790 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:06,790 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:06:08,592 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=543
+2026-12-09 13:06:08,601 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+2026-12-09 13:06:08,604 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:08,608 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:09,150 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=539
+2026-12-09 13:06:09,157 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=6
+2026-12-09 13:06:09,163 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:09,167 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:09,709 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=539
+2026-12-09 13:06:09,719 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:10,271 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=542
+2026-12-09 13:06:10,283 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+.2026-12-09 13:06:12,037 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=542
+2026-12-09 13:06:12,047 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+2026-12-09 13:06:12,053 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:12,054 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:12,056 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:12,058 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:12,060 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:06:13,865 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+2026-12-09 13:06:13,873 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=7
+2026-12-09 13:06:13,877 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:13,881 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:14,428 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=545
+2026-12-09 13:06:14,440 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+.2026-12-09 13:06:16,198 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=546
+2026-12-09 13:06:16,206 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+.2026-12-09 13:06:17,949 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+2026-12-09 13:06:17,961 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=11
+2026-12-09 13:06:17,965 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:17,967 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:17,972 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:18,522 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=547
+2026-12-09 13:06:18,534 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+.2026-12-09 13:06:20,290 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=540
+2026-12-09 13:06:20,299 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:20,303 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:20,307 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:20,313 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=validacao ms=3
+.criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+2026-12-09 13:06:22,064 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=541
+2026-12-09 13:06:22,079 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=14
+2026-12-09 13:06:22,083 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:06:23,909 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=540
+2026-12-09 13:06:23,922 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=12
+2026-12-09 13:06:24,357 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:24,361 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:24,906 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=542
+2026-12-09 13:06:24,918 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+2026-12-09 13:06:24,932 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:24,934 WARNING django.request: Conflict: /api/dhcp/reservas/
+2026-12-09 13:06:24,939 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:24,941 WARNING django.request: Conflict: /api/dhcp/reservas/
+2026-12-09 13:06:24,947 WARNING django.request: Bad Request: /api/dhcp/reservas/
+.2026-12-09 13:06:26,703 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=542
+2026-12-09 13:06:26,712 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+.2026-12-09 13:06:28,536 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+2026-12-09 13:06:28,546 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+.2026-12-09 13:06:30,710 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=541
+2026-12-09 13:06:30,720 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+2026-12-09 13:06:31,268 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=540
+2026-12-09 13:06:31,278 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+.2026-12-09 13:06:33,117 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=570
+2026-12-09 13:06:33,129 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=11
+2026-12-09 13:06:33,676 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=543
+2026-12-09 13:06:33,687 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+.2026-12-09 13:06:35,461 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=549
+2026-12-09 13:06:35,472 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+2026-12-09 13:06:35,489 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+.2026-12-09 13:06:37,288 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=541
+2026-12-09 13:06:37,298 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=9
+2026-12-09 13:06:37,301 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:37,305 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:37,850 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=543
+2026-12-09 13:06:37,862 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=11
+2026-12-09 13:06:38,412 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+2026-12-09 13:06:38,423 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+.2026-12-09 13:06:40,178 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=545
+2026-12-09 13:06:40,187 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:40,200 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:40,201 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:40,211 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+2026-12-09 13:06:40,212 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:06:41,974 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=546
+2026-12-09 13:06:41,985 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+2026-12-09 13:06:41,988 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:41,992 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:48,088 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=False erro=aplicacao ms=6093
+.2026-12-09 13:06:49,828 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=537
+2026-12-09 13:06:49,836 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=7
+2026-12-09 13:06:49,849 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=10
+2026-12-09 13:06:49,858 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=8
+.2026-12-09 13:06:51,597 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=539
+2026-12-09 13:06:51,605 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=7
+.2026-12-09 13:06:53,420 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=543
+2026-12-09 13:06:53,429 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=6
+2026-12-09 13:06:53,431 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:53,431 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:06:55,167 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=543
+2026-12-09 13:06:55,175 INFO console-agente: uid=1007 op=dhcp_estado alvo=None ok=True erro=- ms=7
+2026-12-09 13:06:55,179 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:55,184 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:06:55,728 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=541
+2026-12-09 13:06:56,268 INFO console-agente: uid=1007 op=dhcp_aplicar alvo=None ok=True erro=- ms=538
+.2026-12-09 13:06:56,754 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+2026-12-09 13:06:56,757 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+.2026-12-09 13:06:56,760 INFO console-agente: uid=1007 op=status alvo=dns ok=True erro=- ms=1
+.2026-12-09 13:06:56,762 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,762 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,763 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+.2026-12-09 13:06:56,764 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,765 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,765 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,766 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,766 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,766 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,767 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,767 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,767 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,768 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,768 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,769 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,769 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,769 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,770 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,770 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,771 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,771 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+2026-12-09 13:06:56,771 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=entrada_invalida ms=0
+.2026-12-09 13:06:56,776 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+.2026-12-09 13:06:56,794 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=aplicacao ms=15
+2026-12-09 13:06:56,798 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+.2026-12-09 13:06:56,819 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+.2026-12-09 13:06:56,823 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=validacao ms=2
+.2026-12-09 13:06:56,844 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+2026-12-09 13:06:56,845 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,846 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,846 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,847 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,847 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,848 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,848 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=serial_invalido ms=0
+2026-12-09 13:06:56,848 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=id_invalido ms=0
+2026-12-09 13:06:56,849 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=id_invalido ms=0
+.2026-12-09 13:06:56,870 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+....2026-12-09 13:06:58,943 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:06:58,962 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+.2026-12-09 13:07:00,177 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:00,195 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+2026-12-09 13:07:00,215 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:00,236 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+2026-12-09 13:07:00,250 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:00,269 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+.2026-12-09 13:07:01,488 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:01,507 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+.2026-12-09 13:07:02,879 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:02,897 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+2026-12-09 13:07:03,325 WARNING django.request: Bad Request: /api/dns/consultar/
+2026-12-09 13:07:03,328 WARNING django.request: Bad Request: /api/dns/consultar/
+2026-12-09 13:07:03,332 WARNING django.request: Bad Request: /api/dns/consultar/
+2026-12-09 13:07:03,336 WARNING django.request: Bad Request: /api/dns/consultar/
+2026-12-09 13:07:03,341 WARNING django.request: Bad Request: /api/dns/consultar/
+.2026-12-09 13:07:04,545 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:04,567 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+2026-12-09 13:07:04,988 WARNING django.request: Bad Request: /api/dns/registros/
+2026-12-09 13:07:04,993 WARNING django.request: Conflict: /api/dns/registros/
+2026-12-09 13:07:04,999 WARNING django.request: Forbidden: /api/dns/registros/a7e3580c/remover/
+2026-12-09 13:07:05,005 WARNING django.request: Not Found: /api/dns/registros/zzzz/remover/
+2026-12-09 13:07:05,009 WARNING django.request: Bad Request: /api/dns/restaurar/
+.2026-12-09 13:07:06,222 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:06,240 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+2026-12-09 13:07:06,257 WARNING django.request: Unauthorized: /api/dns/
+2026-12-09 13:07:06,257 WARNING django.request: Unauthorized: /api/dns/registros/
+.2026-12-09 13:07:07,649 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:07,669 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+2026-12-09 13:07:07,705 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=4
+2026-12-09 13:07:07,726 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:07,748 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:07,769 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:07,793 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:07,812 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+2026-12-09 13:07:07,830 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:07,851 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+.2026-12-09 13:07:09,107 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:09,125 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+.2026-12-09 13:07:10,396 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:10,417 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DHCP inicializado: versão 1, 1 reserva(s), faixa 192.168.100.100 – 192.168.100.150.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+.2026-12-09 13:07:11,695 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:11,717 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:11,739 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:11,759 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+.2026-12-09 13:07:13,156 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:13,175 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+.2026-12-09 13:07:14,484 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:14,504 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+2026-12-09 13:07:14,530 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:14,553 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+.2026-12-09 13:07:15,836 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:15,857 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+.2026-12-09 13:07:17,151 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:17,171 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+.2026-12-09 13:07:18,555 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:18,576 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:19,030 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:19,041 WARNING django.request: Forbidden: /api/dns/registros/
+2026-12-09 13:07:19,047 WARNING django.request: Forbidden: /api/dns/registros/73f6ccd1/
+2026-12-09 13:07:19,052 WARNING django.request: Forbidden: /api/dns/registros/73f6ccd1/remover/
+2026-12-09 13:07:19,058 WARNING django.request: Forbidden: /api/dns/restaurar/
+.2026-12-09 13:07:20,350 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:20,373 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+.2026-12-09 13:07:21,730 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:21,756 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=24
+.2026-12-09 13:07:23,163 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:23,186 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+2026-12-09 13:07:23,219 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:23,243 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+2026-12-09 13:07:23,261 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:23,285 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+2026-12-09 13:07:23,299 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:23,320 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+.2026-12-09 13:07:24,615 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:24,637 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+2026-12-09 13:07:25,100 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:25,122 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+.2026-12-09 13:07:26,399 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:26,419 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+.2026-12-09 13:07:28,217 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:28,238 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:28,258 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:28,279 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+.2026-12-09 13:07:29,573 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:29,592 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+2026-12-09 13:07:29,616 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+.2026-12-09 13:07:30,910 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:30,933 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+2026-12-09 13:07:30,956 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:30,962 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=False erro=validacao ms=3
+.2026-12-09 13:07:32,263 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:32,285 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+2026-12-09 13:07:32,310 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:32,329 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+2026-12-09 13:07:32,346 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:32,368 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:32,386 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:32,406 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+.2026-12-09 13:07:33,834 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:33,853 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+2026-12-09 13:07:33,876 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:33,895 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=16
+2026-12-09 13:07:33,911 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:33,934 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+.2026-12-09 13:07:35,229 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:35,250 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+2026-12-09 13:07:35,274 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:35,299 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=22
+2026-12-09 13:07:35,322 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:35,346 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+2026-12-09 13:07:35,370 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:35,394 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=22
+2026-12-09 13:07:35,424 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:35,449 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=22
+.2026-12-09 13:07:36,754 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:36,780 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=24
+.2026-12-09 13:07:38,188 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:38,211 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+2026-12-09 13:07:38,242 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+2026-12-09 13:07:38,263 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+.2026-12-09 13:07:39,570 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=2
+2026-12-09 13:07:39,594 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=21
+.2026-12-09 13:07:40,864 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:40,884 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+2026-12-09 13:07:40,907 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:40,923 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=14
+2026-12-09 13:07:41,948 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=14
+.2026-12-09 13:07:43,334 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:43,355 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=19
+.2026-12-09 13:07:45,675 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:45,696 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=18
+2026-12-09 13:07:45,719 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=1
+2026-12-09 13:07:45,741 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=20
+2026-12-09 13:07:45,763 INFO console-agente: uid=1007 op=dns_aplicar alvo=None ok=True erro=- ms=17
+2026-12-09 13:07:45,770 INFO console-agente: uid=1007 op=dns_estado alvo=None ok=True erro=- ms=3
+.2026-12-09 13:07:47,919 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> base_em_uso (168 ms)
+.2026-12-09 13:07:48,283 INFO lab-agente: 127.0.0.1 POST /v1/imagem/checksum -> ok (29 ms)
+.2026-12-09 13:07:48,285 INFO lab-agente: 127.0.0.1 POST /v1/imagem/checksum -> base_desconhecida (1 ms)
+2026-12-09 13:07:49,241 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (455 ms)
+2026-12-09 13:07:49,382 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (140 ms)
+.2026-12-09 13:07:49,524 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ja_existe (141 ms)
+2026-12-09 13:07:50,348 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (462 ms)
+2026-12-09 13:07:50,780 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (436 ms)
+2026-12-09 13:07:50,922 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> entrada_invalida (141 ms)
+2026-12-09 13:07:51,060 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> entrada_invalida (136 ms)
+2026-12-09 13:07:51,198 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> entrada_invalida (137 ms)
+2026-12-09 13:07:51,337 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> rede_desconhecida (137 ms)
+2026-12-09 13:07:51,480 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> entrada_invalida (141 ms)
+2026-12-09 13:07:51,621 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> entrada_invalida (139 ms)
+2026-12-09 13:07:51,908 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (286 ms)
+2026-12-09 13:07:52,036 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> vm_ligada (126 ms)
+.2026-12-09 13:07:52,211 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (174 ms)
+2026-12-09 13:07:53,466 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (424 ms)
+2026-12-09 13:07:53,907 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (446 ms)
+2026-12-09 13:07:54,409 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (441 ms)
+2026-12-09 13:07:54,860 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (449 ms)
+2026-12-09 13:07:55,309 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (447 ms)
+2026-12-09 13:07:55,514 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> vbox_erro (203 ms)
+..2026-12-09 13:07:55,813 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> nao_autenticado (1 ms)
+.2026-12-09 13:07:57,817 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> entrada_invalida (0 ms)
+2026-12-09 13:07:57,818 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> entrada_invalida (0 ms)
+2026-12-09 13:07:57,819 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> entrada_invalida (0 ms)
+2026-12-09 13:07:57,820 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> base_desconhecida (0 ms)
+2026-12-09 13:07:57,821 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> entrada_invalida (0 ms)
+.2026-12-09 13:07:57,823 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> entrada_invalida (1 ms)
+2026-12-09 13:07:58,806 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (483 ms)
+2026-12-09 13:07:58,953 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> uuid_diferente (146 ms)
+2026-12-09 13:07:59,099 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> dono_diferente (144 ms)
+2026-12-09 13:07:59,100 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> entrada_invalida (0 ms)
+2026-12-09 13:07:59,101 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> entrada_invalida (0 ms)
+2026-12-09 13:07:59,102 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> entrada_invalida (0 ms)
+2026-12-09 13:07:59,244 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> protegida (140 ms)
+2026-12-09 13:07:59,560 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (314 ms)
+2026-12-09 13:07:59,700 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> vm_ligada (144 ms)
+.2026-12-09 13:08:00,127 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (431 ms)
+2026-12-09 13:08:00,641 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (443 ms)
+2026-12-09 13:08:00,963 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (320 ms)
+2026-12-09 13:08:01,255 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (291 ms)
+2026-12-09 13:08:01,500 INFO lab-agente: 127.0.0.1 GET /v1/metricas -> ok (243 ms)
+.2026-12-09 13:08:02,259 INFO lab-agente: 127.0.0.1 GET /v1/estado -> origem_negada (0 ms)
+2026-12-09 13:08:02,762 INFO lab-agente: 127.0.0.1 POST /v1/shell -> operacao_desconhecida (0 ms)
+2026-12-09 13:08:02,763 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> json_invalido (0 ms)
+.2026-12-09 13:08:02,764 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> corpo_invalido (0 ms)
+2026-12-09 13:08:03,294 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (28 ms)
+2026-12-09 13:08:03,296 INFO lab-agente: 127.0.0.1 GET /v1/estado -> repeticao (0 ms)
+2026-12-09 13:08:03,296 INFO lab-agente: 127.0.0.1 GET /v1/estado -> pedido_expirado (0 ms)
+.2026-12-09 13:08:03,798 INFO lab-agente: 127.0.0.1 GET /v1/estado -> nao_autenticado (0 ms)
+2026-12-09 13:08:03,799 INFO lab-agente: 127.0.0.1 GET /v1/estado -> nao_autenticado (0 ms)
+2026-12-09 13:08:03,800 INFO lab-agente: 127.0.0.1 GET /v1/estado -> nao_autenticado (0 ms)
+.2026-12-09 13:08:03,829 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (28 ms)
+.criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+DNS inicializado: versão 1, serial 2026120900, 9 registros.
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+2026-12-09 13:08:08,322 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (27 ms)
+.2026-12-09 13:08:11,473 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (141 ms)
+2026-12-09 13:08:11,917 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (427 ms)
+2026-12-09 13:08:12,292 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (374 ms)
+2026-12-09 13:08:12,656 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (362 ms)
+2026-12-09 13:08:12,783 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:12,784 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+2026-12-09 13:08:12,957 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (171 ms)
+2026-12-09 13:08:13,112 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (135 ms)
+2026-12-09 13:08:13,140 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (30 ms)
+2026-12-09 13:08:13,176 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (32 ms)
+2026-12-09 13:08:13,188 WARNING django.request: Forbidden: /api/lab/instancias/A23828F5/conexao/
+2026-12-09 13:08:13,194 WARNING django.request: Forbidden: /api/lab/instancias/A23828F5/desligar/
+2026-12-09 13:08:13,201 WARNING django.request: Forbidden: /api/lab/instancias/A23828F5/excluir/
+2026-12-09 13:08:13,207 WARNING django.request: Forbidden: /api/lab/instancias/A23828F5/iniciar/
+2026-12-09 13:08:13,481 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (266 ms)
+2026-12-09 13:08:13,484 WARNING django.request: Conflict: /api/lab/instancias/
+2026-12-09 13:08:13,489 WARNING django.request: Bad Request: /api/lab/instancias/
+.2026-12-09 13:08:15,764 INFO lab-agente: 127.0.0.1 GET /v1/metricas -> ok (30 ms)
+2026-12-09 13:08:15,886 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (125 ms)
+2026-12-09 13:08:16,264 ERROR django.request: Bad Gateway: /api/lab/indicadores/
+.2026-12-09 13:08:18,529 WARNING django.request: Unauthorized: /api/lab/
+2026-12-09 13:08:18,990 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (29 ms)
+2026-12-09 13:08:18,995 WARNING django.request: Forbidden: /api/lab/instancias/
+.2026-12-09 13:08:21,202 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (131 ms)
+2026-12-09 13:08:21,668 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (456 ms)
+2026-12-09 13:08:22,110 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (445 ms)
+2026-12-09 13:08:22,384 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (274 ms)
+2026-12-09 13:08:22,586 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:22,589 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (204 ms)
+2026-12-09 13:08:22,800 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (211 ms)
+2026-12-09 13:08:23,104 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (296 ms)
+2026-12-09 13:08:23,531 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (415 ms)
+2026-12-09 13:08:23,947 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (413 ms)
+2026-12-09 13:08:24,272 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (321 ms)
+2026-12-09 13:08:24,401 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (129 ms)
+2026-12-09 13:08:24,402 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:24,593 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (189 ms)
+.2026-12-09 13:08:26,656 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (135 ms)
+2026-12-09 13:08:27,093 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (426 ms)
+2026-12-09 13:08:27,515 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (425 ms)
+2026-12-09 13:08:27,873 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (357 ms)
+2026-12-09 13:08:28,007 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:08:28,008 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:28,194 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (184 ms)
+2026-12-09 13:08:28,453 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (252 ms)
+2026-12-09 13:08:28,728 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (273 ms)
+..2026-12-09 13:08:32,909 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (137 ms)
+2026-12-09 13:08:33,350 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (435 ms)
+2026-12-09 13:08:33,796 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (443 ms)
+2026-12-09 13:08:34,142 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (345 ms)
+2026-12-09 13:08:34,294 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (151 ms)
+2026-12-09 13:08:34,295 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:34,504 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (207 ms)
+2026-12-09 13:08:34,818 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (301 ms)
+2026-12-09 13:08:34,959 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (140 ms)
+2026-12-09 13:08:35,159 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (147 ms)
+2026-12-09 13:08:35,359 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (148 ms)
+2026-12-09 13:08:35,569 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (158 ms)
+2026-12-09 13:08:35,765 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (144 ms)
+2026-12-09 13:08:35,970 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (153 ms)
+2026-12-09 13:08:36,295 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (320 ms)
+2026-12-09 13:08:36,441 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (144 ms)
+.2026-12-09 13:08:38,765 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (133 ms)
+2026-12-09 13:08:39,225 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (447 ms)
+2026-12-09 13:08:39,690 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (463 ms)
+2026-12-09 13:08:40,008 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (315 ms)
+2026-12-09 13:08:40,143 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:40,148 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (143 ms)
+2026-12-09 13:08:40,341 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (196 ms)
+2026-12-09 13:08:40,637 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (286 ms)
+.2026-12-09 13:08:42,796 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (148 ms)
+2026-12-09 13:08:43,272 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (467 ms)
+2026-12-09 13:08:43,735 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (461 ms)
+2026-12-09 13:08:44,049 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (310 ms)
+2026-12-09 13:08:44,191 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (140 ms)
+2026-12-09 13:08:44,191 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:44,377 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (183 ms)
+.2026-12-09 13:08:46,601 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (153 ms)
+2026-12-09 13:08:47,090 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (480 ms)
+2026-12-09 13:08:47,566 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (480 ms)
+2026-12-09 13:08:47,913 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (341 ms)
+2026-12-09 13:08:48,055 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:48,056 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (147 ms)
+2026-12-09 13:08:48,254 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (145 ms)
+2026-12-09 13:08:48,444 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (138 ms)
+2026-12-09 13:08:48,626 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (129 ms)
+2026-12-09 13:08:48,813 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (134 ms)
+2026-12-09 13:08:48,998 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:08:49,173 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (122 ms)
+2026-12-09 13:08:49,351 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (125 ms)
+2026-12-09 13:08:49,529 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (125 ms)
+2026-12-09 13:08:49,721 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (139 ms)
+2026-12-09 13:08:49,906 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (131 ms)
+2026-12-09 13:08:50,090 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (132 ms)
+2026-12-09 13:08:50,291 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (148 ms)
+2026-12-09 13:08:50,474 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (129 ms)
+2026-12-09 13:08:50,659 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (132 ms)
+2026-12-09 13:08:50,852 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (141 ms)
+2026-12-09 13:08:51,035 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+2026-12-09 13:08:51,247 INFO lab-agente: 127.0.0.1 POST /v1/vm/buscar -> ok (210 ms)
+2026-12-09 13:08:51,601 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (353 ms)
+2026-12-09 13:08:51,729 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (121 ms)
+2026-12-09 13:08:52,157 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (417 ms)
+2026-12-09 13:08:52,610 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (451 ms)
+2026-12-09 13:08:52,920 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (302 ms)
+2026-12-09 13:08:53,055 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:08:53,055 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:53,241 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (183 ms)
+.2026-12-09 13:08:55,291 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (133 ms)
+2026-12-09 13:08:55,705 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (403 ms)
+2026-12-09 13:08:56,062 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (361 ms)
+2026-12-09 13:08:56,323 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (260 ms)
+2026-12-09 13:08:56,453 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:56,458 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:08:56,632 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (177 ms)
+2026-12-09 13:08:56,907 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (268 ms)
+2026-12-09 13:08:57,055 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (146 ms)
+2026-12-09 13:08:57,333 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (277 ms)
+2026-12-09 13:08:57,876 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (534 ms)
+2026-12-09 13:08:58,273 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (401 ms)
+2026-12-09 13:08:58,572 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (297 ms)
+2026-12-09 13:08:58,714 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:08:58,715 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (143 ms)
+2026-12-09 13:08:58,907 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (191 ms)
+.2026-12-09 13:09:01,000 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (136 ms)
+2026-12-09 13:09:01,424 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (416 ms)
+2026-12-09 13:09:01,806 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (381 ms)
+2026-12-09 13:09:02,072 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (270 ms)
+2026-12-09 13:09:02,195 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:02,196 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (124 ms)
+2026-12-09 13:09:02,369 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (172 ms)
+.2026-12-09 13:09:02,548 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (172 ms)
+2026-12-09 13:09:04,656 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (134 ms)
+2026-12-09 13:09:05,078 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (413 ms)
+2026-12-09 13:09:05,446 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (370 ms)
+2026-12-09 13:09:05,736 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (290 ms)
+2026-12-09 13:09:05,865 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:05,866 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (132 ms)
+2026-12-09 13:09:06,042 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (175 ms)
+2026-12-09 13:09:06,172 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (123 ms)
+2026-12-09 13:09:06,510 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (340 ms)
+2026-12-09 13:09:06,644 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (131 ms)
+2026-12-09 13:09:07,064 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (412 ms)
+2026-12-09 13:09:07,429 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (369 ms)
+2026-12-09 13:09:07,793 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (363 ms)
+2026-12-09 13:09:07,920 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:07,921 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+.2026-12-09 13:09:08,098 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (176 ms)
+2026-12-09 13:09:10,144 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (128 ms)
+2026-12-09 13:09:10,562 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (406 ms)
+2026-12-09 13:09:10,931 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (367 ms)
+2026-12-09 13:09:11,080 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> vbox_erro (146 ms)
+2026-12-09 13:09:11,278 INFO lab-agente: 127.0.0.1 POST /v1/vm/buscar -> ok (201 ms)
+2026-12-09 13:09:11,474 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (201 ms)
+.2026-12-09 13:09:13,572 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (136 ms)
+2026-12-09 13:09:13,754 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> vbox_erro (175 ms)
+2026-12-09 13:09:13,774 INFO lab-agente: 127.0.0.1 POST /v1/vm/buscar -> ok (25 ms)
+2026-12-09 13:09:13,909 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (128 ms)
+2026-12-09 13:09:14,309 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (396 ms)
+2026-12-09 13:09:14,682 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (375 ms)
+2026-12-09 13:09:14,959 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (276 ms)
+2026-12-09 13:09:15,078 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (119 ms)
+2026-12-09 13:09:15,079 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:15,254 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (173 ms)
+.2026-12-09 13:09:17,320 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (135 ms)
+2026-12-09 13:09:17,796 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (469 ms)
+2026-12-09 13:09:18,161 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (364 ms)
+2026-12-09 13:09:18,430 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (272 ms)
+2026-12-09 13:09:18,551 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (121 ms)
+2026-12-09 13:09:18,552 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:18,729 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (175 ms)
+2026-12-09 13:09:18,872 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (136 ms)
+.2026-12-09 13:09:19,184 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> vbox_erro (315 ms)
+2026-12-09 13:09:21,098 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (124 ms)
+2026-12-09 13:09:21,526 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (416 ms)
+2026-12-09 13:09:21,906 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (377 ms)
+2026-12-09 13:09:22,190 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (283 ms)
+2026-12-09 13:09:22,310 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (124 ms)
+2026-12-09 13:09:22,311 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:22,500 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (187 ms)
+2026-12-09 13:09:22,788 INFO lab-agente: 127.0.0.1 GET /v1/metricas -> ok (274 ms)
+2026-12-09 13:09:23,046 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (258 ms)
+2026-12-09 13:09:23,283 INFO lab-agente: 127.0.0.1 GET /v1/metricas -> ok (234 ms)
+.2026-12-09 13:09:23,575 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (290 ms)
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+2026-12-09 13:09:25,537 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (137 ms)
+2026-12-09 13:09:26,073 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (532 ms)
+2026-12-09 13:09:26,475 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (405 ms)
+2026-12-09 13:09:26,745 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (269 ms)
+2026-12-09 13:09:26,877 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:26,880 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:09:27,072 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (192 ms)
+2026-12-09 13:09:27,384 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (301 ms)
+2026-12-09 13:09:27,575 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (193 ms)
+2026-12-09 13:09:27,850 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (267 ms)
+2026-12-09 13:09:28,313 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (453 ms)
+2026-12-09 13:09:28,711 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (402 ms)
+2026-12-09 13:09:28,981 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (270 ms)
+2026-12-09 13:09:29,102 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:29,105 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (123 ms)
+2026-12-09 13:09:29,284 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (180 ms)
+2026-12-09 13:09:29,681 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (392 ms)
+2026-12-09 13:09:29,969 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (284 ms)
+2026-12-09 13:09:30,100 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:09:30,481 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (377 ms)
+2026-12-09 13:09:30,762 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (274 ms)
+2026-12-09 13:09:30,885 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:09:30,890 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+2026-12-09 13:09:33,141 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (132 ms)
+2026-12-09 13:09:33,616 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (471 ms)
+2026-12-09 13:09:34,037 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (423 ms)
+2026-12-09 13:09:34,327 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (289 ms)
+2026-12-09 13:09:34,457 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (128 ms)
+2026-12-09 13:09:34,458 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:34,646 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (186 ms)
+2026-12-09 13:09:34,934 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (279 ms)
+..2026-12-09 13:09:36,933 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (132 ms)
+.2026-12-09 13:09:41,045 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (137 ms)
+2026-12-09 13:09:41,454 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (406 ms)
+2026-12-09 13:09:41,810 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (359 ms)
+2026-12-09 13:09:42,085 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (274 ms)
+2026-12-09 13:09:42,201 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (120 ms)
+2026-12-09 13:09:42,202 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+.2026-12-09 13:09:42,390 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (186 ms)
+2026-12-09 13:09:44,429 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (128 ms)
+2026-12-09 13:09:44,837 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (404 ms)
+2026-12-09 13:09:45,208 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (376 ms)
+2026-12-09 13:09:45,472 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (264 ms)
+2026-12-09 13:09:45,602 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:45,608 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (135 ms)
+2026-12-09 13:09:45,786 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (181 ms)
+2026-12-09 13:09:46,073 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (275 ms)
+2026-12-09 13:09:46,196 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (125 ms)
+.2026-12-09 13:09:48,392 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (134 ms)
+2026-12-09 13:09:48,817 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (417 ms)
+2026-12-09 13:09:49,212 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (397 ms)
+2026-12-09 13:09:49,503 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (290 ms)
+2026-12-09 13:09:49,637 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:49,638 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (134 ms)
+2026-12-09 13:09:49,823 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (133 ms)
+2026-12-09 13:09:50,010 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (135 ms)
+2026-12-09 13:09:50,191 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (129 ms)
+2026-12-09 13:09:50,373 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (131 ms)
+2026-12-09 13:09:50,544 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (118 ms)
+2026-12-09 13:09:50,720 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (123 ms)
+2026-12-09 13:09:50,913 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (140 ms)
+2026-12-09 13:09:51,101 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (135 ms)
+2026-12-09 13:09:51,298 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (145 ms)
+2026-12-09 13:09:51,480 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+2026-12-09 13:09:51,653 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (122 ms)
+2026-12-09 13:09:51,855 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (149 ms)
+2026-12-09 13:09:52,086 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (178 ms)
+2026-12-09 13:09:52,286 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (147 ms)
+2026-12-09 13:09:52,471 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (131 ms)
+2026-12-09 13:09:52,689 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (165 ms)
+2026-12-09 13:09:52,884 INFO lab-agente: 127.0.0.1 POST /v1/vm/buscar -> ok (193 ms)
+2026-12-09 13:09:53,263 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (377 ms)
+.2026-12-09 13:09:55,157 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (142 ms)
+2026-12-09 13:09:55,608 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (441 ms)
+2026-12-09 13:09:56,004 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (398 ms)
+2026-12-09 13:09:56,294 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (289 ms)
+2026-12-09 13:09:56,429 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:09:56,430 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (140 ms)
+2026-12-09 13:09:56,615 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (183 ms)
+2026-12-09 13:09:56,660 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (34 ms)
+.2026-12-09 13:09:58,941 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (126 ms)
+2026-12-09 13:09:59,370 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (413 ms)
+2026-12-09 13:09:59,727 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (355 ms)
+2026-12-09 13:09:59,996 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (266 ms)
+2026-12-09 13:10:00,117 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (120 ms)
+2026-12-09 13:10:00,118 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:00,290 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (170 ms)
+.2026-12-09 13:10:02,369 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (128 ms)
+2026-12-09 13:10:03,013 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (639 ms)
+2026-12-09 13:10:03,432 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (424 ms)
+2026-12-09 13:10:03,726 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (293 ms)
+2026-12-09 13:10:03,854 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:03,860 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (138 ms)
+2026-12-09 13:10:04,054 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (197 ms)
+.2026-12-09 13:10:06,164 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (137 ms)
+2026-12-09 13:10:06,576 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (404 ms)
+2026-12-09 13:10:06,953 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (381 ms)
+2026-12-09 13:10:07,237 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (283 ms)
+2026-12-09 13:10:07,357 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:07,358 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (124 ms)
+2026-12-09 13:10:07,586 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:07,586 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (177 ms)
+2026-12-09 13:10:07,780 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:07,781 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (143 ms)
+2026-12-09 13:10:07,970 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:07,971 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (138 ms)
+2026-12-09 13:10:08,149 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:08,149 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (127 ms)
+2026-12-09 13:10:08,326 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:08,327 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (126 ms)
+2026-12-09 13:10:08,521 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:08,522 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (143 ms)
+2026-12-09 13:10:08,707 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:08,707 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (134 ms)
+2026-12-09 13:10:08,891 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:08,891 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (132 ms)
+2026-12-09 13:10:09,079 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:09,080 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (137 ms)
+2026-12-09 13:10:09,268 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:09,269 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (137 ms)
+2026-12-09 13:10:09,456 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:09,456 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (136 ms)
+2026-12-09 13:10:09,633 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (125 ms)
+2026-12-09 13:10:09,634 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:09,818 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (131 ms)
+2026-12-09 13:10:09,818 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:10,022 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:10,023 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (152 ms)
+2026-12-09 13:10:10,205 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:10,205 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (131 ms)
+2026-12-09 13:10:10,388 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:10,393 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (136 ms)
+2026-12-09 13:10:10,594 INFO lab-agente: 127.0.0.1 POST /v1/vm/buscar -> ok (204 ms)
+2026-12-09 13:10:10,937 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (341 ms)
+.2026-12-09 13:10:12,944 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (135 ms)
+2026-12-09 13:10:13,367 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (414 ms)
+2026-12-09 13:10:13,732 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (364 ms)
+2026-12-09 13:10:14,006 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (272 ms)
+2026-12-09 13:10:14,127 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (119 ms)
+2026-12-09 13:10:14,128 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:14,301 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (171 ms)
+.2026-12-09 13:10:16,362 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (118 ms)
+2026-12-09 13:10:16,751 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (379 ms)
+2026-12-09 13:10:17,135 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (383 ms)
+2026-12-09 13:10:17,399 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (262 ms)
+2026-12-09 13:10:17,559 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (159 ms)
+2026-12-09 13:10:17,560 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:17,767 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (205 ms)
+2026-12-09 13:10:18,024 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (250 ms)
+2026-12-09 13:10:18,426 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (393 ms)
+2026-12-09 13:10:18,828 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (399 ms)
+2026-12-09 13:10:19,107 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (276 ms)
+2026-12-09 13:10:19,236 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (128 ms)
+2026-12-09 13:10:19,237 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:19,424 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (185 ms)
+2026-12-09 13:10:19,557 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+2026-12-09 13:10:19,588 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (30 ms)
+.2026-12-09 13:10:21,855 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (122 ms)
+2026-12-09 13:10:23,017 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (140 ms)
+2026-12-09 13:10:24,815 ERROR lab-agente: erro interno em POST /v1/vm/clonar
+Traceback (most recent call last):
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 585, in _tratar
+    self._responder(200, {"ok": True, "dados": resultado})
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 537, in _responder
+    self.wfile.write(bruto)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+2026-12-09 13:10:24,816 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> erro_interno (2950 ms)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48374)
+Traceback (most recent call last):
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 585, in _tratar
+    self._responder(200, {"ok": True, "dados": resultado})
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 537, in _responder
+    self.wfile.write(bruto)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 436, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 424, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 600, in do_POST
+    self._tratar("POST")
+    ~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 592, in _tratar
+    self._responder(500, {"ok": False, "erro": "erro_interno", "mensagem": "Erro interno do agente (veja o log)."})
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/clone-limpo/painel/tests/../../lab-host/lab_agent.py", line 536, in _responder
+    self.end_headers()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 538, in end_headers
+    self.flush_headers()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-12-09 13:10:26,463 INFO lab-agente: 127.0.0.1 POST /v1/vm/buscar -> ok (237 ms)
+2026-12-09 13:10:26,674 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (210 ms)
+2026-12-09 13:10:26,805 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (125 ms)
+2026-12-09 13:10:27,269 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (456 ms)
+2026-12-09 13:10:27,754 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (483 ms)
+2026-12-09 13:10:28,034 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (277 ms)
+2026-12-09 13:10:28,165 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (129 ms)
+2026-12-09 13:10:28,166 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:28,369 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (201 ms)
+.2026-12-09 13:10:30,846 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=61
+2026-12-09 13:10:31,387 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=530
+2026-12-09 13:10:31,461 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=73
+2026-12-09 13:10:31,559 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=86
+2026-12-09 13:10:31,562 INFO console-agente: uid=1007 op=qos_confirmar alvo=None ok=True erro=- ms=0
+2026-12-09 13:10:31,572 WARNING django.request: Conflict: /api/qos/confirmar/
+2026-12-09 13:10:31,578 WARNING django.request: Bad Request: /api/qos/aplicar/
+.2026-12-09 13:10:32,926 WARNING django.request: Unauthorized: /api/qos/
+2026-12-09 13:10:33,385 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=51
+2026-12-09 13:10:33,441 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=52
+2026-12-09 13:10:33,448 WARNING django.request: Forbidden: /api/qos/aplicar/
+2026-12-09 13:10:33,453 WARNING django.request: Forbidden: /api/qos/remover/
+2026-12-09 13:10:33,457 WARNING django.request: Forbidden: /api/qos/restaurar/
+2026-12-09 13:10:33,462 WARNING django.request: Forbidden: /api/qos/confirmar/
+2026-12-09 13:10:33,913 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=45
+2026-12-09 13:10:33,919 WARNING django.request: Forbidden: /api/qos/aplicar/
+2026-12-09 13:10:33,923 WARNING django.request: Forbidden: /api/qos/remover/
+2026-12-09 13:10:33,927 WARNING django.request: Forbidden: /api/qos/restaurar/
+2026-12-09 13:10:33,931 WARNING django.request: Forbidden: /api/qos/confirmar/
+.2026-12-09 13:10:35,179 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=48
+2026-12-09 13:10:35,571 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=384
+2026-12-09 13:10:35,619 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=46
+2026-12-09 13:10:35,670 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=46
+2026-12-09 13:10:35,720 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=47
+.2026-12-09 13:10:36,971 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=50
+2026-12-09 13:10:37,090 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=111
+2026-12-09 13:10:37,139 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=47
+.2026-12-09 13:10:38,468 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=49
+2026-12-09 13:10:38,878 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=402
+2026-12-09 13:10:38,933 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=53
+2026-12-09 13:10:38,986 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=49
+2026-12-09 13:10:38,988 INFO console-agente: uid=1007 op=qos_confirmar alvo=None ok=True erro=- ms=0
+.2026-12-09 13:10:42,913 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=46
+2026-12-09 13:10:43,305 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=383
+2026-12-09 13:10:43,357 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=51
+.2026-12-09 13:10:44,629 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=51
+.  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+2026-12-09 13:10:45,871 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=47
+2026-12-09 13:10:46,289 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=409
+2026-12-09 13:10:46,342 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=52
+2026-12-09 13:10:46,381 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=26
+2026-12-09 13:10:46,433 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=50
+2026-12-09 13:10:46,841 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=395
+2026-12-09 13:10:46,897 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=54
+2026-12-09 13:10:46,961 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=58
+2026-12-09 13:10:46,963 INFO console-agente: uid=1007 op=qos_confirmar alvo=None ok=True erro=- ms=0
+.2026-12-09 13:10:48,297 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=56
+2026-12-09 13:10:48,445 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=137
+2026-12-09 13:10:48,502 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=55
+2026-12-09 13:10:48,560 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=51
+2026-12-09 13:10:48,585 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=24
+2026-12-09 13:10:48,648 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=59
+.2026-12-09 13:10:49,921 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=48
+2026-12-09 13:10:50,291 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=362
+2026-12-09 13:10:50,341 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=48
+2026-12-09 13:10:52,320 WARNING console-agente: QoS v2-t1 revertida: sem confirmação no prazo
+2026-12-09 13:10:53,592 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=46
+2026-12-09 13:10:53,648 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=52
+.2026-12-09 13:10:54,904 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=51
+2026-12-09 13:10:55,326 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=414
+2026-12-09 13:10:55,382 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=54
+2026-12-09 13:10:55,441 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=54
+.2026-12-09 13:10:56,710 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=46
+2026-12-09 13:10:56,877 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=159
+2026-12-09 13:10:56,941 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=62
+2026-12-09 13:10:57,504 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=False erro=aplicacao ms=548
+.2026-12-09 13:10:58,908 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=50
+2026-12-09 13:10:59,286 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=370
+2026-12-09 13:10:59,311 INFO console-agente: uid=1007 op=qos_aplicar alvo=None ok=True erro=- ms=24
+.2026-12-09 13:11:00,667 INFO console-agente: uid=1007 op=qos_estado alvo=None ok=True erro=- ms=56
+..2026-12-09 13:11:04,157 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=6
+2026-12-09 13:11:04,161 INFO console-agente: uid=1007 op=stop alvo=ssh ok=True erro=- ms=2
+2026-12-09 13:11:04,169 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=7
+2026-12-09 13:11:04,186 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=7
+2026-12-09 13:11:04,190 INFO console-agente: uid=1007 op=start alvo=ssh ok=True erro=- ms=2
+2026-12-09 13:11:04,194 INFO console-agente: uid=1007 op=status alvo=ssh ok=True erro=- ms=3
+.2026-12-09 13:11:05,911 WARNING django.request: Method Not Allowed (GET): /api/servicos/apache/parar/
+2026-12-09 13:11:05,917 WARNING django.request: Not Found: /api/servicos/console/parar/
+2026-12-09 13:11:05,921 WARNING django.request: Bad Request: /api/servicos/apache/desligar/
+2026-12-09 13:11:05,926 INFO console-agente: uid=1007 op=ping alvo=None ok=True erro=- ms=0
+.2026-12-09 13:11:07,688 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:07,690 INFO console-agente: uid=1007 op=restart alvo=apache ok=True erro=- ms=1
+2026-12-09 13:11:07,696 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+.2026-12-09 13:11:09,377 WARNING django.request: Forbidden: /api/servicos/apache/reiniciar/
+2026-12-09 13:11:09,803 WARNING django.request: Forbidden: /api/servicos/ssh/parar/
+2026-12-09 13:11:09,808 WARNING django.request: Forbidden: /api/servicos/ssh/reiniciar/
+2026-12-09 13:11:09,820 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+2026-12-09 13:11:09,823 INFO console-agente: uid=1007 op=restart alvo=apache ok=True erro=- ms=1
+2026-12-09 13:11:09,827 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+.2026-12-09 13:11:11,493 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:11,499 WARNING django.request: Bad Request: /api/tarefas/1/reconciliar/
+.2026-12-09 13:11:12,821 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=4
+2026-12-09 13:11:12,823 INFO console-agente: uid=1007 op=restart alvo=apache ok=True erro=- ms=1
+2026-12-09 13:11:12,829 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=4
+.2026-12-09 13:11:14,054 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=4
+2026-12-09 13:11:14,056 INFO console-agente: uid=1007 op=stop alvo=apache ok=True erro=- ms=1
+2026-12-09 13:11:14,061 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,069 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=8
+2026-12-09 13:11:14,074 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,081 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,088 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,093 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,100 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,109 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,116 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,124 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,132 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,140 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,148 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,156 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,164 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,170 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+2026-12-09 13:11:14,174 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,182 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,190 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,194 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,200 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+2026-12-09 13:11:14,204 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,210 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+2026-12-09 13:11:14,218 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,224 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+2026-12-09 13:11:14,228 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,236 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,246 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=9
+2026-12-09 13:11:14,253 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,257 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,265 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,274 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=8
+2026-12-09 13:11:14,281 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,285 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,289 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,293 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,297 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,301 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,309 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,317 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,325 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,333 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,341 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,349 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,357 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,361 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,365 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,369 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,373 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,381 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,389 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,393 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,397 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,405 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,409 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,413 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,421 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,425 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,433 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,441 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,449 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,457 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,461 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,469 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,478 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=8
+2026-12-09 13:11:14,485 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,489 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,497 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,501 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,505 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,513 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,521 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,529 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,537 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,545 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,549 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,557 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,565 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,573 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,581 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,589 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,598 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,606 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,614 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,622 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,630 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,638 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,646 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,654 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,657 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,666 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,669 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,674 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,682 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,688 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=5
+2026-12-09 13:11:14,696 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,704 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,712 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,720 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,728 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,736 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,744 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,752 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,760 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,769 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=8
+2026-12-09 13:11:14,777 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,785 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,793 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,802 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,866 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=63
+2026-12-09 13:11:14,869 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,873 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,881 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,888 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,892 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,896 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,900 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,909 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,917 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,930 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=12
+2026-12-09 13:11:14,940 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=8
+2026-12-09 13:11:14,953 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=11
+2026-12-09 13:11:14,960 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,965 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=4
+2026-12-09 13:11:14,969 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,973 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,980 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:14,988 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:14,992 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:14,996 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:15,001 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=4
+2026-12-09 13:11:15,008 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+2026-12-09 13:11:15,012 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:15,016 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=3
+2026-12-09 13:11:15,024 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:15,032 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:15,040 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:15,048 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:15,056 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:15,064 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+.2026-12-09 13:11:16,321 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=7
+2026-12-09 13:11:16,323 INFO console-agente: uid=1007 op=start alvo=apache ok=False erro=falhou ms=1
+.2026-12-09 13:11:17,649 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=7
+2026-12-09 13:11:17,653 INFO console-agente: uid=1007 op=stop alvo=vsftpd ok=True erro=- ms=3
+2026-12-09 13:11:17,661 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=6
+2026-12-09 13:11:17,673 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=6
+2026-12-09 13:11:17,681 INFO console-agente: uid=1007 op=start alvo=vsftpd ok=True erro=- ms=6
+2026-12-09 13:11:17,685 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=3
+.2026-12-09 13:11:19,041 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=6
+..2026-12-09 13:11:21,692 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=3
+2026-12-09 13:11:21,695 INFO console-agente: uid=1007 op=stop alvo=vsftpd ok=True erro=- ms=1
+2026-12-09 13:11:21,699 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=3
+...2026-12-09 13:11:25,539 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=3
+2026-12-09 13:11:28,544 INFO console-agente: uid=1007 op=stop alvo=vsftpd ok=True erro=- ms=3003
+2026-12-09 13:11:29,749 INFO console-agente: uid=1007 op=status alvo=vsftpd ok=True erro=- ms=3
+.2026-12-09 13:11:30,250 INFO console-agente: uid=1007 op=stop alvo=vsftpd ok=True erro=- ms=1
+2026-12-09 13:11:30,252 INFO console-agente: uid=1007 op=start alvo=vsftpd ok=True erro=- ms=1
+.2026-12-09 13:11:30,253 WARNING console-agente: recusado: uid=1007 não autorizado
+..2026-12-09 13:11:30,757 INFO console-agente: uid=1007 op=ping alvo=None ok=True erro=- ms=0
+2026-12-09 13:11:30,761 INFO console-agente: uid=1007 op=status alvo=apache ok=True erro=- ms=4
+.2026-12-09 13:11:30,763 INFO console-agente: uid=1007 op=disable alvo=apache ok=False erro=operacao_invalida ms=0
+2026-12-09 13:11:30,763 INFO console-agente: uid=1007 op=stop alvo=console ok=False erro=servico_invalido ms=0
+2026-12-09 13:11:30,763 INFO console-agente: uid=1007 op=stop alvo=apache2.service ok=False erro=servico_invalido ms=0
+2026-12-09 13:11:30,764 INFO console-agente: uid=1007 op=stop alvo=x; rm -rf / ok=False erro=servico_invalido ms=0
+2026-12-09 13:11:30,764 INFO console-agente: uid=1007 op=stop alvo=['apache'] ok=False erro=servico_invalido ms=0
+2026-12-09 13:11:30,765 INFO console-agente: uid=1007 op=stop alvo=None ok=False erro=servico_invalido ms=0
+.2026-12-09 13:11:31,770 INFO console-agente: uid=1007 op=restart alvo=apache ok=False erro=timeout ms=1003
+.2026-12-09 13:11:32,271 INFO console-agente: uid=1007 op=status alvo=dovecot ok=False erro=unidade_ausente ms=2
+2026-12-09 13:11:32,273 INFO console-agente: uid=1007 op=start alvo=apache ok=False erro=falhou ms=1
+.2026-12-09 13:11:33,980 WARNING django.request: Bad Request: /api/tarefas/
+2026-12-09 13:11:33,982 WARNING django.request: Bad Request: /api/tarefas/
+.2026-12-09 13:11:35,229 WARNING django.request: Conflict: /api/ssh/hostname/alterar/
+.2026-12-09 13:11:36,464 WARNING django.request: Not Found: /api/tarefas/1/
+.2026-12-09 13:11:37,738 WARNING django.request: Unauthorized: /api/tarefas/
+....2026-12-09 13:11:37,759 ERROR painel.tarefas: erro inesperado na tarefa 4 (teste)
+Traceback (most recent call last):
+  File "/tmp/clone-limpo/painel/tarefas.py", line 167, in _executar
+    resultado = funcao(t)
+  File "/usr/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1228, in _execute_mock_call
+    raise effect
+RuntimeError: segredo-interno
+..2026-12-09 13:11:37,770 WARNING painel.tarefas: 2 tarefa(s) ativa(s) reconciliada(s) na partida
+.....2026-12-09 13:11:37,787 ERROR painel.operacoes: erro inesperado em x
+Traceback (most recent call last):
+  File "/tmp/clone-limpo/painel/integracao/operacoes.py", line 53, in registrar
+    yield op
+  File "/tmp/clone-limpo/painel/tests/test_tarefas.py", line 147, in test_excecao_inesperada_nao_vaza_detalhe
+    raise RuntimeError("caminho/secreto")
+RuntimeError: caminho/secreto
+........................................../tmp/clone-limpo/venv/lib/python3.13/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/clone-limpo/staticfiles/
+  mw_instance = middleware(adapted_handler)
+2026-12-09 13:11:47,912 WARNING django.request: Unauthorized: /api/lab/
+2026-12-09 13:11:47,948 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (28 ms)
+2026-12-09 13:11:48,092 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (130 ms)
+2026-12-09 13:11:48,632 INFO lab-agente: 127.0.0.1 POST /v1/vm/clonar -> ok (533 ms)
+2026-12-09 13:11:49,004 INFO lab-agente: 127.0.0.1 POST /v1/vm/configurar -> ok (372 ms)
+2026-12-09 13:11:49,298 INFO lab-agente: 127.0.0.1 POST /v1/vm/iniciar -> ok (291 ms)
+2026-12-09 13:11:49,420 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (121 ms)
+2026-12-09 13:11:49,420 INFO console-agente: uid=1007 op=dhcp_concessoes alvo=None ok=True erro=- ms=0
+2026-12-09 13:11:49,590 INFO lab-agente: 127.0.0.1 POST /v1/vm/limpar-identidade -> ok (167 ms)
+2026-12-09 13:11:49,853 WARNING django.request: Conflict: /api/lab/instancias/
+2026-12-09 13:11:49,853 INFO lab-agente: 127.0.0.1 GET /v1/inventario -> ok (241 ms)
+2026-12-09 13:11:49,888 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (29 ms)
+2026-12-09 13:11:49,925 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (30 ms)
+2026-12-09 13:11:49,933 WARNING django.request: Forbidden: /api/lab/instancias/2946A929/desligar/
+2026-12-09 13:11:49,941 WARNING django.request: Forbidden: /api/lab/instancias/2946A929/excluir/
+2026-12-09 13:11:49,949 WARNING django.request: Forbidden: /api/lab/instancias/2946A929/iniciar/
+2026-12-09 13:11:49,956 WARNING django.request: Forbidden: /api/lab/instancias/2946A929/conexao/
+2026-12-09 13:11:49,964 WARNING django.request: Forbidden: /api/lab/instancias/2946A929/conexao/
+2026-12-09 13:11:49,971 WARNING django.request: Forbidden: /api/lab/instancias/
+2026-12-09 13:11:49,977 WARNING django.request: Forbidden: /api/dns/registros/
+2026-12-09 13:11:49,983 WARNING django.request: Forbidden: /api/dhcp/reservas/
+2026-12-09 13:11:49,990 WARNING django.request: Forbidden: /api/qos/aplicar/
+2026-12-09 13:11:49,996 WARNING django.request: Forbidden: /api/qos/aplicar/
+2026-12-09 13:11:50,027 INFO lab-agente: 127.0.0.1 GET /v1/estado -> ok (24 ms)
+2026-12-09 13:11:50,312 INFO lab-agente: 127.0.0.1 POST /v1/vm/desligar -> ok (263 ms)
+2026-12-09 13:11:50,439 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (125 ms)
+2026-12-09 13:11:53,588 INFO lab-agente: 127.0.0.1 POST /v1/vm/consultar -> ok (130 ms)
+2026-12-09 13:11:53,792 INFO lab-agente: 127.0.0.1 POST /v1/vm/excluir -> ok (201 ms)
+.
+----------------------------------------------------------------------
+Ran 301 tests in 508.202s
+
+OK
+Destroying test database for alias 'default'...
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+criado: administrador -> enviar_arquivo, enviar_email, alterar_hostname, operar_servico, alterar_configuracao, gerir_dns, gerir_dhcp, gerir_qos, usar_lab
+criado: operador -> enviar_arquivo, enviar_email, operar_servico, gerir_dns, gerir_dhcp, usar_lab
+criado: leitor -> somente consulta
+Catálogo pronto: Linux Desktop (Xfce + xrdp) v1 · base BASE-LINUX-v1 · SHA-256 não registrado
+  perfil leve: 1 vCPU / 1024 MiB
+  perfil padrao: 2 vCPU / 2048 MiB
