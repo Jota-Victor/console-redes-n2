@@ -112,7 +112,7 @@ flowchart TD
 1. **Debian-Servidor:** criar VM (Debian 64-bit, 2 GiB, 20 GiB); instalar Debian 13 mínimo + SSH; placa 1 NAT com redirecionamento
    `127.0.0.1:2222 → 22`; placa 2 rede interna `lab`; configurar `enp0s8` como `192.168.100.10/24`; instalar e configurar os serviços da N1
    (Apache, vsftpd, Postfix, Dovecot) conforme o roteiro da N1; depois seguir `docs/guia-execucao.md` (console, agente, DNS, DHCP, host-only).
-2. **Ubuntu-Cliente:** criar VM (Ubuntu 64-bit, 4 GiB, 25 GiB); instalar Ubuntu 26.04 LTS desktop (usuário `vboxuser`); placa 1 rede interna `lab`;
+2. **Ubuntu-Cliente:** criar VM (Ubuntu 64-bit, 2 GiB, 1 vCPU, 25 GiB); instalar Ubuntu 26.04 LTS desktop (usuário `vboxuser`); placa 1 rede interna `lab`;
    importar o certificado do console; guardar a chave SSH usada para entrar no Debian.
 3. **Windows:** instalar VirtualBox 7.2.8 e Python 3.9+; `configurar-hostonly.ps1`, `instalar-agente.ps1`, `criar-base.ps1` (guia, seções 4–7).
 4. **Preservar o acesso pelo console da VM** antes de qualquer mudança de rede (a janela do VirtualBox continua funcionando sem rede).

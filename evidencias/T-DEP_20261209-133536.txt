@@ -1,0 +1,15 @@
+Evidência : T-DEP
+Descrição : clone limpo: migrate, check e testes
+Versão    : entrega-final-n2 (commit ef61840)
+Ambiente  : administrador@debian-servidor · Debian GNU/Linux 13 (trixie) · kernel 6.12.94+deb13-amd64
+Data/hora : 2026-12-09T13:35:36-03:00
+Ação      : bash -c cd /tmp/clone-limpo && export CONSOLE_SECRET_KEY=*** CONSOLE_DB=/tmp/clone-limpo/teste2.sqlite3 && ./venv/bin/python manage.py migrate --noinput 2>&1 | tail -2 && ./venv/bin/python manage.py check && ./venv/bin/python manage.py test painel 2>&1 | grep -E "^(Ran|OK|FAILED)"
+--- saída ---
+  Applying painel.0007_dns_dhcp_qos_lab... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+Ran 301 tests in 500.634s
+OK
+--- fim ---
+Código de saída: 0
+Resultado: APROVADO. Clone limpo na versão ef61840 (tag entrega-final-n2): migrações até a 0007, manage check sem problemas e 301 testes OK.

@@ -22,7 +22,7 @@ Cada evidência indica **versão, ambiente, ação e resultado** (item 11 do enu
 | T-EXT-01 / 02 | `T-EXT-01.md` · `T-EXT-02.md` · `T-EXT-01-tc-classes_20261209-111658.txt` · `T-EXT-01-tc-fila_20261209-110753.txt` · `T-EXT-01-tc-filtros_20261209-111919.txt` · `T-EXT-02a-tc_20261209-113742.txt` · `T-EXT-02b_20261209-114258.txt` · `qos/` | 09/12/2026 | `0a8d4e4` | aprovado |
 | T-SEG | `T-SEG.md` | 09/12/2026 | `0a8d4e4` | aprovado |
 | T-AUD | `T-AUD.md` | 09/12/2026 | `0a8d4e4` | aprovado com ressalvas |
-| T-DEP | `suite-automatica-clone-limpo.txt` | 09/12/2026 | `0a8d4e4` | 301 testes OK (repetir na versão final) |
+| T-DEP | `T-DEP_20261209-133536.txt` · `suite-automatica-clone-limpo.txt` | 09/12/2026 | `ef61840` (tag `entrega-final-n2`) | aprovado: 301 testes OK |
 
 > As capturas ficam em `img/` (48 imagens), citadas nas fichas `T-*.md`. `suite-automatica.txt` é a rodada anterior (296 testes), mantida como histórico.
 > As evidências foram gravadas na versão indicada; a tag final só acrescenta documentos e correções de ferramentas.

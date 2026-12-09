@@ -85,7 +85,7 @@ Comandos completos e a máquina de cada um estão no `docs/guia-execucao.md` (se
 | **T-EXT-02** | RF-EXT-02/05 | idem | Soma de garantias > enlace (recusa); aplicar sem confirmar (reversão automática); reaplicar e confirmar | Recusa; reversão sem intervenção; reteste ok | APROVADO: recusa de 30000 kbit/s, reversão automática em 60 s, reaplicada e reteste medido. Ver `evidencias/T-EXT-02.md`. | `T-EXT-02_*.txt` | §10 |
 | **T-SEG** | RF-SEG-01 | `leitor1` | Leitor tenta criar registro DNS, aplicar QoS, criar ambiente; operador tenta QoS | Backend recusa (403), registra a tentativa, sem expor segredo | APROVADO: ações recusadas (403/401) e registradas. Ver `evidencias/T-SEG.md`. | `T-SEG_*.txt` | §11 |
 | **T-AUD** | RF-AUD-01 | — | Executar uma operação, sair, entrar e abrir a Auditoria | Trilha consultável e ligada ao resultado e à correlação | APROVADO com ressalvas (campos de detalhe e horário imprecisos). Ver `evidencias/T-AUD.md`. | `T-AUD_*.txt` | §11 |
-| **T-DEP** | RNF-06 | clone limpo do repositório | Seguir `docs/06-operacao.md` §1 em diretório isolado | Dependências, migrações, testes e saúde reproduzidos | Rodado em clone limpo na versão `0a8d4e4`: migrações até 0007, `manage check` limpo, 301 testes OK; repetido na versão final. | `T-DEP_*.txt` | §13 |
+| **T-DEP** | RNF-06 | clone limpo do repositório | Seguir `docs/06-operacao.md` §1 em diretório isolado | Dependências, migrações, testes e saúde reproduzidos | APROVADO: clone limpo na versão `ef61840` (tag `entrega-final-n2`): migrações até 0007, `manage check` limpo, 301 testes OK em 500 s. | `T-DEP_*.txt` | §13 |
 
 ## 5.5 Resultados do nível A (suíte automática)
 
